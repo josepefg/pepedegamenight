@@ -639,3 +639,13 @@ table.dataTable tbody tr:hover {
 .award-description { margin: 8px 0; line-height: 1.5; }
 .award-criteria { color: #94a3b8; font-size: .9rem; margin: 5px 0; }
 .award-card > strong { display: block; margin-top: 14px; }
+
+/* Aparência consistente para campos de texto e edição. */
+input:not([type]), input[type="text"], input[type="search"],
+input[type="password"], input[type="date"], textarea {
+  font: inherit; color: var(--text); background: var(--background);
+  border: 1px solid var(--border); border-radius: 6px;
+  padding: 8px; min-width: 0; max-width: 100%;
+}
+textarea { width: 100%; min-height: 88px; resize: vertical; }
+textarea:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
