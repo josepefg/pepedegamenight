@@ -649,3 +649,15 @@ input[type="password"], input[type="date"], textarea {
 }
 textarea { width: 100%; min-height: 88px; resize: vertical; }
 textarea:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+/* Histórico público de premiações */
+.history-controls {display:flex;flex-wrap:wrap;gap:16px;align-items:end;}
+.history-controls label {display:flex;flex-direction:column;gap:6px;flex:1 1 200px;min-width:0;}
+.history-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;}
+.podium-card {margin:0;min-width:0;}
+.podium-rank {border-left:4px solid var(--border);padding:8px 12px;margin:10px 0;background:var(--surface-light);border-radius:6px;}
+.podium-rank h4 {margin:0 0 8px;}
+.rank-1 {border-color:#facc15;}.rank-2 {border-color:#cbd5e1;}.rank-3 {border-color:#cd9868;}
+.podium-entry {display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;padding:4px 0;overflow-wrap:anywhere;}
+.podium-entry span:last-child {margin-left:auto;font-variant-numeric:tabular-nums;}
+.history-note {color:var(--muted);font-size:.85rem;}

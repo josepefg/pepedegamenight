@@ -1,4 +1,4 @@
-import {renderPublication} from './publication-admin.js?v=37';
+import {renderPublication} from './publication-admin.js?v=38';
 import { seasons, seasonWarning, saveSeasons, saveSeason, selectSeason, snapshot, reopenSeason, resetSeasons, seasonContext, freezeSeason } from '../seasons.js?v=35.2';
 import { store, playerName, locationName } from '../data.js?v=35.2';
 import { registry } from '../award-registry.js?v=35.2';
