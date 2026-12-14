@@ -33,7 +33,7 @@ import {
   renderPlayers,
   renderGames,
   renderGamePlayer
-} from "./views/general.js?v=27";
+} from "./views/general.js?v=28";
 
 import {
   renderMechanics,
@@ -474,6 +474,7 @@ export async function startApp({adminViews = null} = {}) {
     Object.assign(VIEWS, adminViews);
     navigation = [
       {id:"awards", label:"Premiações", views:[["fama","Hall da Fama"],["vergonha","Hall da Vergonha"]]},
+      {id:"registry", label:"Cadastros", views:[["casais","Casais e Solo"]]},
       {id:"quality", label:"Qualidade dos dados", views:[["qualidade","Auditoria e revisões"]]}
     ];
     activeGroup = "awards";

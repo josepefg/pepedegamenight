@@ -2,8 +2,8 @@ import { reviews, saveReview, undoReview, saveRule, removeRule, importReviews } 
 import { rebuildPlays } from "../data.js";
 import { audit, coverageForAward } from '../quality.js';
 import { store, playerName } from '../data.js';
-import { AWARDS } from '../awards-config.js';
-import { awardRanking } from '../awards-engine.js';
+import { AWARDS } from '../awards-config.js?v=28';
+import { awardRanking } from '../awards-engine.js?v=28';
 import { notice, simpleTable, renderTable, textColumn, numberColumn } from '../ui.js';
 import { el, pct } from '../utils.js';
 function renderAwards(ctx,category){
@@ -12,11 +12,11 @@ function renderAwards(ctx,category){
   const rows=awardRanking(a,ctx.filteredPlays,ctx.filters.minPlays);
   const card=document.createElement('section');card.className='award-card';
   const title=document.createElement('h3');title.textContent=`${a.icon} ${a.name}`;card.append(title);
-  const desc=document.createElement('p');desc.textContent=`Indicador: ${a.metric} | Escopo: ${a.scope} | Mínimo: ${a.minPlays}`;card.append(desc);
+  const desc=document.createElement('p');desc.textContent=`${a.competitor==='couple'?'Casal / solo | Agregação: '+a.aggregation:'Individual'} | Indicador: ${a.metric} | Escopo: ${a.scope} | Mínimo: ${a.minPlays}`;card.append(desc);
   const fmt=v=>['winrate','loserate'].includes(a.metric)?pct(v):Number(v.toFixed(2)).toLocaleString('pt-BR');
   const winner=document.createElement('strong');winner.textContent=rows.length?rows.filter(r=>r.rank===1).map(r=>`${r.player}${r.context?' — '+r.context:''} (${fmt(r.value)})`).join(' / '):'Sem concorrentes elegíveis';card.append(winner);
-  for(const r of rows.filter(r=>r.rank===1)){const c=coverageForAward(a,ctx.filteredPlays,r.playerId,r.gameId);const line=document.createElement('p');line.textContent=`${r.player}: cobertura ${c.valid}/${c.total} (${c.total?pct(c.valid/c.total):'—'}); ${c.total-c.valid} fora do cálculo de cobertura.`;card.append(line);}
-  if(rows.length){const details=document.createElement('details');const summary=document.createElement('summary');summary.textContent='Ranking completo';details.append(summary,simpleTable([{title:'Posição',data:'rank'},{title:'Jogador',data:'player'},{title:'Contexto',data:'context'},{title:'Valor',data:'value',format:fmt}],rows));card.append(details);}
+  for(const r of rows.filter(r=>r.rank===1)){for(const id of r.playerIds??[r.playerId]){const c=coverageForAward(a,ctx.filteredPlays,id,r.gameId);const line=document.createElement('p');line.textContent=`${playerName(id)}: cobertura ${c.valid}/${c.total} (${c.total?pct(c.valid/c.total):'—'}); ${c.total-c.valid} fora do cálculo de cobertura.`;card.append(line);}}
+  if(rows.length){const details=document.createElement('details');const summary=document.createElement('summary');summary.textContent='Ranking completo';details.append(summary,simpleTable([{title:'Posição',data:'rank'},{title:'Concorrente',data:'player'},{title:'Contexto',data:'context'},{title:'Valor',data:'value',format:fmt}],rows));card.append(details);}
   el('viewContent').append(card);
  }
 }

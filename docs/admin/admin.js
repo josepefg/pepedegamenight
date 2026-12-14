@@ -1,4 +1,4 @@
-import { login, logout, sessionExpiry } from './auth.js?v=27';
+import { login, logout, sessionExpiry } from './auth.js?v=28';
 const el=id=>document.getElementById(id);
 const end=()=>{logout();location.reload();};
 let started=false;
@@ -7,9 +7,11 @@ async function openAdmin(){
  started=true;el('loginPanel').hidden=true;el('adminPanel').hidden=false;
  setTimeout(end,Math.max(0,sessionExpiry()-Date.now()));
  try{
-  const [{startApp},{renderFame,renderShame,renderQuality}]=await Promise.all([import('../js/app.js?v=27'),import('../js/views/awards.js')]);
+  const [{startApp},{renderFame,renderShame,renderQuality}]=await Promise.all([import('../js/app.js?v=28'),import('../js/views/awards.js?v=28')]);
   if(!sessionExpiry()){end();return;}
-  await startApp({adminViews:{fama:renderFame,vergonha:renderShame,qualidade:renderQuality}});
+  const [{loadCouples},{renderCouples}]=await Promise.all([import('../js/couples.js'),import('../js/views/couples.js?v=28')]);
+  await loadCouples();
+  await startApp({adminViews:{fama:renderFame,vergonha:renderShame,qualidade:renderQuality,casais:renderCouples}});
  }catch(e){el('status').textContent='Erro ao iniciar administração: '+e.message;console.error(e);}
 }
 el('logoutButton').onclick=end;

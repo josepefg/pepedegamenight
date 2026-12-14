@@ -16,4 +16,4 @@ export const AWARDS = [
  ['never','shame','🪦','Never Give Up','lossStreak','game',1],
  ['failed','shame','💣','Mission Failed','losses','cooperative',1],
  ['boss','shame','🐉','The Final Boss Victim','losses','opponent',1]
-].map(([id,category,icon,name,metric,scope,minPlays])=>({id,category,icon,name,metric,scope,minPlays,direction:'desc'}));
+].map(([id,category,icon,name,metric,scope,minPlays])=>({id,category,icon,name,metric,scope,minPlays,direction:'desc',competitor:['marathon','explorer','team','failed'].includes(id)?'couple':'individual',aggregation:'min',allowSolo:true}));

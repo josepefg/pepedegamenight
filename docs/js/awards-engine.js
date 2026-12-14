@@ -1,3 +1,4 @@
+import { couples } from './couples.js';
 import { aggregatePlayers, aggregateAdjustedWinrate, aggregateGames, summarize } from './statistics.js';
 import { playerName, gameName } from './data.js';
 export function streaks(plays,id) {
@@ -23,6 +24,22 @@ export function awardRanking(award,plays,min=0) {
    const key=JSON.stringify([loser.id,winner.id]); const r=map.get(key)||{playerId:loser.id,player:playerName(loser.id),context:playerName(winner.id),losses:0,plays:0,known:0};r.losses++;r.plays++;r.known++;map.set(key,r);
   } rows=[...map.values()];
  } else rows=collect(selected);
+ if(award.competitor==='couple'){
+  if(!['all','competitive','cooperative'].includes(award.scope))throw Error('Escopo não suportado para casal');
+  const totals=aggregatePlayers(plays), byId=new Map(rows.map(r=>[r.playerId,r]));
+  const metric=award.metric;
+  const eligible=r=>r&&(metric==='totalHours'?r.timedPlays:metric==='averageWeight'?r.weightCoverage:['wins','losses','winrate','loserate','winStreak','lossStreak'].includes(metric)?r.known:r.plays)>=award.minPlays&&Number.isFinite(r[metric]);
+  const grouped=[];
+  for(const c of couples.couples.filter(c=>c.active&&(c.type!=='solo'||award.allowSolo!==false))){
+   const members=c.playerIds.map(id=>byId.get(id));
+   if(!members.every(eligible)||!c.playerIds.every(id=>(totals.get(id)?.plays||0)>=min))continue;
+   const values=members.map(r=>metric==='totalHours'?selected.filter(p=>p.playerIds.includes(r.playerId)).reduce((n,p)=>n+(p.duration??0),0)/60:r[metric]);
+   let value;switch(award.aggregation){case 'min':value=Math.min(...values);break;case 'max':value=Math.max(...values);break;case 'avg':value=values.reduce((a,b)=>a+b,0)/values.length;break;case 'sum':value=values.reduce((a,b)=>a+b,0);break;default:throw Error('Agregação não suportada');}
+   if(value<=0)continue;
+   grouped.push({player:c.name,playerIds:c.playerIds,context:members.map((r,i)=>`${r.player}: ${Number(values[i].toFixed(2)).toLocaleString('pt-BR')}`).join(' / '),value});
+  }
+  grouped.sort((a,b)=>(award.direction==='asc'?1:-1)*(a.value-b.value)||a.player.localeCompare(b.player));let rank=0,prev;return grouped.map((r,i)=>{if(r.value!==prev)rank=i+1;prev=r.value;return {...r,rank};});
+ }
  const totals=aggregatePlayers(plays);
  const metric=award.metric;
  rows=rows.filter(r=> (totals.get(r.playerId)?.plays||0)>=min && (metric==='averageWeight'?r.weightCoverage:['winrate','loserate','wins','losses','winStreak','lossStreak','performanceIndex','lossIndex'].includes(metric)?r.known:r.plays)>=award.minPlays && Number.isFinite(r[metric]) && r[metric]>0);
