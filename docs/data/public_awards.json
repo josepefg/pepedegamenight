@@ -96,6 +96,530 @@
           ]
         }
       ]
+    },
+    {
+      "id": "2badad22-b1f4-4bd4-a6c5-e3b026dc775b",
+      "name": "Game Time Awards 2026 - teste",
+      "start": "2026-01-01",
+      "end": "2026-12-12",
+      "publishedAt": "2026-12-14T22:57:51.767Z",
+      "awards": [
+        {
+          "id": "champion",
+          "name": "Game Time Champion",
+          "icon": "🏆",
+          "category": "fame",
+          "description": "Premia o jogador com mais vitórias competitivas.",
+          "metric": "wins",
+          "podiumComplete": true,
+          "rows": [
+            {
+              "rank": 1,
+              "player": "Letícia Rocha",
+              "context": "",
+              "value": 16
+            },
+            {
+              "rank": 1,
+              "player": "Lucas",
+              "context": "",
+              "value": 16
+            },
+            {
+              "rank": 3,
+              "player": "Davi Pinheiro",
+              "context": "",
+              "value": 13
+            }
+          ]
+        },
+        {
+          "id": "mastermind",
+          "name": "The Mastermind",
+          "icon": "👑",
+          "category": "fame",
+          "description": "Premia o jogador com a maior proporção entre vitórias obtidas e esperadas, considerando o número de participantes.",
+          "metric": "performanceIndex",
+          "podiumComplete": true,
+          "rows": [
+            {
+              "rank": 1,
+              "player": "Lucas",
+              "context": "",
+              "value": 129.45205479452054
+            },
+            {
+              "rank": 2,
+              "player": "Letícia Rocha",
+              "context": "",
+              "value": 74.36553216604369
+            },
+            {
+              "rank": 3,
+              "player": "Davi Pinheiro",
+              "context": "",
+              "value": 57.83985835136731
+            }
+          ]
+        },
+        {
+          "id": "specialist",
+          "name": "The Specialist",
+          "icon": "🎯",
+          "category": "fame",
+          "description": "Reconhece o jogador com a maior taxa de vitórias competitivas em um jogo específico.",
+          "metric": "winrate",
+          "podiumComplete": true,
+          "rows": []
+        },
+        {
+          "id": "unstoppable",
+          "name": "Unstoppable",
+          "icon": "🔥",
+          "category": "fame",
+          "description": "Premia a maior sequência consecutiva de vitórias competitivas.",
+          "metric": "winStreak",
+          "podiumComplete": true,
+          "rows": [
+            {
+              "rank": 1,
+              "player": "Liege",
+              "context": "",
+              "value": 4
+            },
+            {
+              "rank": 2,
+              "player": "Alessandro",
+              "context": "",
+              "value": 3
+            },
+            {
+              "rank": 2,
+              "player": "Lucas",
+              "context": "",
+              "value": 3
+            },
+            {
+              "rank": 2,
+              "player": "Raiane",
+              "context": "",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "id": "heavy",
+          "name": "Heavy Gamer",
+          "icon": "🧠",
+          "category": "fame",
+          "description": "Reconhece o jogador com a maior complexidade média dos jogos disputados.",
+          "metric": "averageWeight",
+          "podiumComplete": true,
+          "rows": [
+            {
+              "rank": 1,
+              "player": "Raiane",
+              "context": "",
+              "value": 1.4565881720430105
+            },
+            {
+              "rank": 2,
+              "player": "Bruno Silveira",
+              "context": "",
+              "value": 1.4380384615384614
+            },
+            {
+              "rank": 3,
+              "player": "Liege",
+              "context": "",
+              "value": 1.4374124999999998
+            }
+          ]
+        },
+        {
+          "id": "marathon",
+          "name": "Marathon Gamer",
+          "icon": "⏳",
+          "category": "fame",
+          "description": "Premia o casal ou solo que mais dedicou tempo aos jogos de tabuleiro.",
+          "metric": "totalHours",
+          "podiumComplete": true,
+          "rows": [
+            {
+              "rank": 1,
+              "player": "Lucas e Ane",
+              "context": "Lucas: 63,75 / Raiane: 58,63",
+              "value": 58.63333333333333
+            },
+            {
+              "rank": 2,
+              "player": "Letícia e Davi",
+              "context": "Letícia Rocha: 42,6 / Davi Pinheiro: 54,15",
+              "value": 42.6
+            },
+            {
+              "rank": 3,
+              "player": "Liege e Bruno",
+              "context": "Liege: 28,02 / Bruno Silveira: 27,43",
+              "value": 27.433333333333334
+            }
+          ]
+        },
+        {
+          "id": "explorer",
+          "name": "The Explorer",
+          "icon": "🎲",
+          "category": "fame",
+          "description": "Reconhece o casal ou solo que explorou a maior variedade de jogos diferentes.",
+          "metric": "uniqueGames",
+          "podiumComplete": true,
+          "rows": [
+            {
+              "rank": 1,
+              "player": "Letícia e Davi",
+              "context": "Letícia Rocha: 45 / Davi Pinheiro: 51",
+              "value": 45
+            },
+            {
+              "rank": 2,
+              "player": "Lucas e Ane",
+              "context": "Lucas: 39 / Raiane: 36",
+              "value": 36
+            },
+            {
+              "rank": 3,
+              "player": "Liege e Bruno",
+              "context": "Liege: 28 / Bruno Silveira: 28",
+              "value": 28
+            }
+          ]
+        },
+        {
+          "id": "team",
+          "name": "Team Player",
+          "icon": "🤝",
+          "category": "fame",
+          "description": "Premia o casal ou solo com mais vitórias cooperativas.",
+          "metric": "wins",
+          "podiumComplete": true,
+          "rows": [
+            {
+              "rank": 1,
+              "player": "Lucas e Ane",
+              "context": "Lucas: 47 / Raiane: 43",
+              "value": 43
+            },
+            {
+              "rank": 2,
+              "player": "Letícia e Davi",
+              "context": "Letícia Rocha: 16 / Davi Pinheiro: 22",
+              "value": 16
+            },
+            {
+              "rank": 3,
+              "player": "Liege e Bruno",
+              "context": "Liege: 8 / Bruno Silveira: 7",
+              "value": 7
+            }
+          ]
+        },
+        {
+          "id": "raspberry",
+          "name": "Framboesa de Ouro",
+          "icon": "🏆",
+          "category": "shame",
+          "description": "Premia o jogador com mais derrotas competitivas.",
+          "metric": "losses",
+          "podiumComplete": true,
+          "rows": [
+            {
+              "rank": 1,
+              "player": "Davi Pinheiro",
+              "context": "",
+              "value": 52
+            },
+            {
+              "rank": 2,
+              "player": "Letícia Rocha",
+              "context": "",
+              "value": 49
+            },
+            {
+              "rank": 3,
+              "player": "Raiane",
+              "context": "",
+              "value": 33
+            }
+          ]
+        },
+        {
+          "id": "ultimate",
+          "name": "The Ultimate Loser",
+          "icon": "💀",
+          "category": "shame",
+          "description": "Reconhece o jogador com a maior proporção entre derrotas obtidas e esperadas, considerando o número de participantes.",
+          "metric": "lossIndex",
+          "podiumComplete": true,
+          "rows": [
+            {
+              "rank": 1,
+              "player": "Davi Pinheiro",
+              "context": "",
+              "value": 112.78868532553558
+            },
+            {
+              "rank": 2,
+              "player": "Letícia Rocha",
+              "context": "",
+              "value": 107.7758548666229
+            },
+            {
+              "rank": 3,
+              "player": "Lucas",
+              "context": "",
+              "value": 91.48514851485149
+            }
+          ]
+        },
+        {
+          "id": "titanic",
+          "name": "The Titanic",
+          "icon": "📉",
+          "category": "shame",
+          "description": "Premia a maior sequência consecutiva de derrotas competitivas.",
+          "metric": "lossStreak",
+          "podiumComplete": true,
+          "rows": [
+            {
+              "rank": 1,
+              "player": "Raiane",
+              "context": "",
+              "value": 14
+            },
+            {
+              "rank": 2,
+              "player": "Bruno Silveira",
+              "context": "",
+              "value": 11
+            },
+            {
+              "rank": 3,
+              "player": "Davi Pinheiro",
+              "context": "",
+              "value": 10
+            },
+            {
+              "rank": 3,
+              "player": "Letícia Rocha",
+              "context": "",
+              "value": 10
+            }
+          ]
+        },
+        {
+          "id": "spoon",
+          "name": "Colher de Pau",
+          "icon": "🥄",
+          "category": "shame",
+          "description": "Premia o jogador com a maior proporção de derrotas competitivas.",
+          "metric": "loserate",
+          "podiumComplete": true,
+          "rows": [
+            {
+              "rank": 1,
+              "player": "Bruno Silveira",
+              "context": "",
+              "value": 0.8125
+            },
+            {
+              "rank": 2,
+              "player": "Raiane",
+              "context": "",
+              "value": 0.8048780487804879
+            },
+            {
+              "rank": 3,
+              "player": "Davi Pinheiro",
+              "context": "",
+              "value": 0.8
+            }
+          ]
+        },
+        {
+          "id": "nemesis",
+          "name": "The Nemesis",
+          "icon": "🧱",
+          "category": "shame",
+          "description": "Reconhece o jogador com mais derrotas em um jogo específico.",
+          "metric": "losses",
+          "podiumComplete": true,
+          "rows": [
+            {
+              "rank": 1,
+              "player": "Davi Pinheiro",
+              "context": "Kluster",
+              "value": 5
+            },
+            {
+              "rank": 2,
+              "player": "Davi Pinheiro",
+              "context": "Coup: Deluxe Edition",
+              "value": 4
+            },
+            {
+              "rank": 2,
+              "player": "Letícia Rocha",
+              "context": "Coup: Deluxe Edition",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "id": "never",
+          "name": "Never Give Up",
+          "icon": "🪦",
+          "category": "shame",
+          "description": "Premia a maior sequência de derrotas em um mesmo jogo competitivo.",
+          "metric": "lossStreak",
+          "podiumComplete": true,
+          "rows": [
+            {
+              "rank": 1,
+              "player": "Davi Pinheiro",
+              "context": "Coup: Deluxe Edition",
+              "value": 4
+            },
+            {
+              "rank": 1,
+              "player": "Davi Pinheiro",
+              "context": "Kluster",
+              "value": 4
+            },
+            {
+              "rank": 1,
+              "player": "Letícia Rocha",
+              "context": "Coup: Deluxe Edition",
+              "value": 4
+            }
+          ]
+        },
+        {
+          "id": "failed",
+          "name": "Mission Failed",
+          "icon": "💣",
+          "category": "shame",
+          "description": "Premia o casal ou solo com mais derrotas cooperativas.",
+          "metric": "losses",
+          "podiumComplete": true,
+          "rows": [
+            {
+              "rank": 1,
+              "player": "Lucas e Ane",
+              "context": "Lucas: 19 / Raiane: 15",
+              "value": 15
+            },
+            {
+              "rank": 2,
+              "player": "Letícia e Davi",
+              "context": "Letícia Rocha: 11 / Davi Pinheiro: 14",
+              "value": 11
+            },
+            {
+              "rank": 3,
+              "player": "Liege e Bruno",
+              "context": "Liege: 6 / Bruno Silveira: 6",
+              "value": 6
+            }
+          ]
+        },
+        {
+          "id": "boss",
+          "name": "The Final Boss Victim",
+          "icon": "🐉",
+          "category": "shame",
+          "description": "Reconhece o jogador que mais perdeu diante de um mesmo adversário vencedor.",
+          "metric": "losses",
+          "podiumComplete": true,
+          "rows": [
+            {
+              "rank": 1,
+              "player": "Davi Pinheiro",
+              "context": "Josepe Franco Gerent",
+              "value": 19
+            },
+            {
+              "rank": 1,
+              "player": "Letícia Rocha",
+              "context": "Josepe Franco Gerent",
+              "value": 19
+            },
+            {
+              "rank": 3,
+              "player": "Davi Pinheiro",
+              "context": "Denise Soledade Jornada",
+              "value": 15
+            }
+          ]
+        },
+        {
+          "id": "ba0e73eb-0eaf-4cb6-9f11-e911442d1621",
+          "name": "Teste",
+          "icon": "🎯",
+          "category": "fame",
+          "description": "testestestestes",
+          "metric": "winrate",
+          "podiumComplete": true,
+          "rows": [
+            {
+              "rank": 1,
+              "player": "Alessandro",
+              "context": "",
+              "value": 0.3684210526315789
+            },
+            {
+              "rank": 2,
+              "player": "Liege",
+              "context": "",
+              "value": 0.34375
+            },
+            {
+              "rank": 3,
+              "player": "Lucas",
+              "context": "",
+              "value": 0.3404255319148936
+            }
+          ]
+        },
+        {
+          "id": "19248550-a96d-4814-98b8-3443abb0115d",
+          "name": "teste2",
+          "icon": "🏆",
+          "category": "fame",
+          "description": "teste2",
+          "metric": "performanceIndex",
+          "podiumComplete": true,
+          "rows": [
+            {
+              "rank": 1,
+              "player": "Alessandro",
+              "context": "",
+              "value": 130.43478260869566
+            },
+            {
+              "rank": 2,
+              "player": "Lucas",
+              "context": "",
+              "value": 129.45205479452054
+            },
+            {
+              "rank": 3,
+              "player": "Liege",
+              "context": "",
+              "value": 120.00000000000001
+            }
+          ]
+        }
+      ]
     }
   ]
 }
