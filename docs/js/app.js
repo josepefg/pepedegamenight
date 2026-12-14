@@ -270,6 +270,7 @@ function buildFilterOptions() {
 /* SINCRONIZAÇÃO DOS FILTROS */
 
 function syncUI() {
+  el("fQuality").value = filters.qualityMode;
   for (const [id, key] of MULTI_FIELDS) {
     for (const option of el(id).options) {
       option.selected = filters[key].includes(
@@ -296,7 +297,7 @@ function syncUI() {
 }
 
 function readUI() {
-  const values = {};
+  const values = { qualityMode: el("fQuality").value };
 
   for (const [id, key] of MULTI_FIELDS) {
     values[key] = [...el(id).selectedOptions]
@@ -360,7 +361,7 @@ function render() {
 
   el("status").textContent =
     `${result.filteredTotal} de ${result.total} partidas | ` +
-    `Base: ${result.baseTotal}`;
+    `Base: ${result.baseTotal} | Excluídas por qualidade: ${result.qualityExcluded}`;
 
   try {
     const view = VIEWS[filters.view];

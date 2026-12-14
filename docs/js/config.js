@@ -20,6 +20,7 @@ export const CONFIG = {
     includeCoop: true,
 
     minPlays: 0,
+    qualityMode: "all",
 
     mechanics: [],
     categories: [],

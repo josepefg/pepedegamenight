@@ -1,3 +1,4 @@
+import { audit } from "./quality.js";
 
 import { CONFIG } from "./config.js";
 
@@ -177,10 +178,18 @@ export function applyFilters(
   plays,
   f = filters
 ) {
-  const basePlays = plays.filter(
+  const baseBeforeQuality = plays.filter(
     play => passesBaseFilters(play, f)
   );
 
+  const auditPlays = baseBeforeQuality.filter(play => passesAdvancedFilters(play, f));
+  const excluded = new Set();
+  if (f.qualityMode === "noErrors" || f.qualityMode === "clean") {
+    for (const issue of audit(baseBeforeQuality)) {
+      if (issue.severity === "Erro" || (f.qualityMode === "clean" && issue.severity === "Alerta")) excluded.add(issue.play);
+    }
+  }
+  const basePlays = baseBeforeQuality.filter(play => !excluded.has(play));
   const filteredPlays = basePlays.filter(
     play => passesAdvancedFilters(play, f)
   );
@@ -188,6 +197,8 @@ export function applyFilters(
   return {
     basePlays,
     filteredPlays,
+    auditPlays,
+    qualityExcluded: auditPlays.length - filteredPlays.length,
 
     total: plays.length,
     baseTotal: basePlays.length,

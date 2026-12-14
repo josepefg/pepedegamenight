@@ -21,6 +21,7 @@ function renderAwards(ctx,category){
 export const renderFame=ctx=>renderAwards(ctx,'fame');
 export const renderShame=ctx=>renderAwards(ctx,'shame');
 export function renderQuality(ctx){
+ notice('A auditoria ignora o filtro global de qualidade para permitir revisar partidas excluídas. Os demais filtros globais continuam ativos, salvo Todo o histórico.');
  const root=el('viewContent'), controls=document.createElement('section');controls.className='panel';root.append(controls);
  const options=[['integrity','Integridade'],['result','Resultados'],['classification','Classificação'],['multiple','Múltiplos vencedores'],['teams','Equipes'],['score','Pontuação e ranking'],['duration','Duração'],['bgg','BGG']];
  const selected=new Set(['integrity','result','classification','multiple','teams','score']);
@@ -36,7 +37,7 @@ export function renderQuality(ctx){
  const body=document.createElement('div');root.append(body);let visible=[];
  const columns=[['Data','date'],['Local','location'],['ID','id'],['Status','severity'],['Ocorrência','issue'],['Jogadores / resultado / pontos / posição / equipe','players'],['Sugestão','fix']];
  const flatten=r=>({game:r.play.gameName,date:r.play.dateTime,location:r.play.locationName,id:r.play.id,severity:r.severity,issue:r.issue,fix:r.fix,players:r.play.participants.map(p=>`${playerName(p.id)}: ${p.result}; ${p.score??'—'}; ${p.rank??'—'}; ${p.team||'—'}`).join(' | ')});
- function draw(){body.replaceChildren();const plays=all?store.plays:ctx.filteredPlays;const issues=audit(plays);visible=issues.filter(r=>selected.has(r.type)&&severities.has(r.severity)).map(flatten);
+ function draw(){body.replaceChildren();const plays=all?store.plays:ctx.auditPlays;const issues=audit(plays);visible=issues.filter(r=>selected.has(r.type)&&severities.has(r.severity)).map(flatten);
  const errors=new Set(issues.filter(r=>r.severity==='Erro').map(r=>r.play.id));const warnings=new Set(issues.filter(r=>r.severity==='Alerta').map(r=>r.play.id));
  notice(`${plays.length} partidas analisadas | ${errors.size} com erro | ${warnings.size} com alerta | ${plays.length?pct(plays.filter(p=>p.results.valid).length/plays.length):'—'} com resultado aceito (inclui derrotas presumidas) | ${visible.length} ocorrências exibidas`,body);
  const priority={Erro:0,Alerta:1,'Exceção':2};visible.sort((a,b)=>priority[a.severity]-priority[b.severity]||String(a.date).localeCompare(String(b.date)));

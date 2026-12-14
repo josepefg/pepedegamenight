@@ -191,6 +191,16 @@
         </div>
 
         <div class="filter-field">
+          <label for="fQuality">Qualidade das partidas</label>
+          <select id="fQuality">
+            <option value="all">Todas as partidas</option>
+            <option value="noErrors">Excluir erros</option>
+            <option value="clean">Sem erros ou alertas</option>
+          </select>
+          <small>O modo restritivo inclui alertas de duração e BGG.</small>
+        </div>
+
+        <div class="filter-field">
 
           <label for="fMinPlays">
             Mínimo de partidas
@@ -448,7 +458,7 @@
 
   <script
     type="module"
-    src="./js/app.js?v=23"
+    src="./js/app.js?v=24"
   ></script>
 
 </body>
