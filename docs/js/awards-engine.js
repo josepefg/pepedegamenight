@@ -1,4 +1,4 @@
-import { isEligible } from './eligibility.js?v=31';
+import { isEligible } from './eligibility.js?v=32';
 import { couples } from './couples.js';
 import { aggregatePlayers, aggregateAdjustedWinrate, aggregateGames, summarize } from './statistics.js';
 import { playerName, gameName } from './data.js';

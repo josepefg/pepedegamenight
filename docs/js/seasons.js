@@ -1,7 +1,7 @@
 import { store } from './data.js';
-import { eligibility, validateEligibility } from './eligibility.js?v=31';
+import { eligibility, validateEligibility } from './eligibility.js?v=32';
 import { couples, validateCouples } from './couples.js';
-import { AWARDS } from './awards-config.js?v=31';
+import { AWARDS } from './awards-config.js?v=32';
 import { applyFilters } from './filters.js';
 import { CONFIG } from './config.js';
 const KEY='game-time-seasons-v1';

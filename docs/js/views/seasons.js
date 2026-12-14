@@ -1,6 +1,6 @@
 import { seasons, seasonWarning, saveSeasons, saveSeason, selectSeason, snapshot, reopenSeason, resetSeasons, seasonContext } from '../seasons.js';
 import { store, playerName, locationName } from '../data.js';
-import { AWARDS } from '../awards-config.js?v=31';
+import { AWARDS } from '../awards-config.js?v=32';
 import { el } from '../utils.js';
 import { notice } from '../ui.js';
 export function renderSeasons(){

@@ -1,4 +1,4 @@
-import { login, logout, sessionExpiry } from './auth.js?v=31';
+import { login, logout, sessionExpiry } from './auth.js?v=32';
 const el=id=>document.getElementById(id);
 const end=()=>{logout();location.reload();};
 let started=false;
@@ -7,14 +7,15 @@ async function openAdmin(){
  started=true;el('loginPanel').hidden=true;el('adminPanel').hidden=false;
  setTimeout(end,Math.max(0,sessionExpiry()-Date.now()));
  try{
-  const [{startApp},{renderFame,renderShame,renderQuality}]=await Promise.all([import('../js/app.js?v=31'),import('../js/views/awards.js?v=31')]);
+  const [{startApp},{renderFame,renderShame,renderQuality}]=await Promise.all([import('../js/app.js?v=32'),import('../js/views/awards.js?v=32')]);
   if(!sessionExpiry()){end();return;}
-  const [{loadCouples},{renderCouples}]=await Promise.all([import('../js/couples.js'),import('../js/views/couples.js?v=31')]);
-  const [{loadEligibility},{renderPlayerRegistry}]=await Promise.all([import('../js/eligibility.js?v=31'),import('../js/views/players-registry.js?v=31')]);
+  const [{loadCouples},{renderCouples}]=await Promise.all([import('../js/couples.js'),import('../js/views/couples.js?v=32')]);
+  const [{loadEligibility},{renderPlayerRegistry}]=await Promise.all([import('../js/eligibility.js?v=32'),import('../js/views/players-registry.js?v=32')]);
   await Promise.all([loadCouples(),loadEligibility()]);
   const [{loadSeasons},{renderSeasons}]=await Promise.all([import('../js/seasons.js'),import('../js/views/seasons.js')]);
   await loadSeasons();
-  await startApp({adminViews:{fama:renderFame,vergonha:renderShame,qualidade:renderQuality,casais:renderCouples,elegibilidade:renderPlayerRegistry,temporadas:renderSeasons}});
+  const {renderDataCenter}=await import('../js/views/data-center.js?v=32');
+  await startApp({adminViews:{fama:renderFame,vergonha:renderShame,qualidade:renderQuality,casais:renderCouples,elegibilidade:renderPlayerRegistry,temporadas:renderSeasons,dados:renderDataCenter}});
  }catch(e){el('status').textContent='Erro ao iniciar administração: '+e.message;console.error(e);}
 }
 el('logoutButton').onclick=end;

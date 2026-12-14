@@ -1,7 +1,7 @@
 const KEY='game-time-reviews-v1';
 export let reviews={version:1,playReviews:{},gameRules:[],history:[]};
 export function fingerprint(p){return JSON.stringify([p.gameRefId,p.scoringSetting,p.manualWinner,p.usesTeams,p.playerScores]);}
-function validate(x){if(x?.version!==1||!x.playReviews||typeof x.playReviews!=='object'||Array.isArray(x.playReviews)||!Array.isArray(x.gameRules)||!Array.isArray(x.history))throw Error('Formato de revisões inválido');return x;}
+export function validate(x){if(x?.version!==1||!x.playReviews||typeof x.playReviews!=='object'||Array.isArray(x.playReviews)||!Array.isArray(x.gameRules)||!Array.isArray(x.history))throw Error('Formato de revisões inválido');return x;}
 export async function loadReviews(){try{const r=await fetch(new URL('../data/reviews.json',import.meta.url),{cache:'no-store'});if(r.ok)reviews=validate(await r.json());else if(r.status!==404)throw Error('HTTP '+r.status);}catch(e){console.warn(e);}
 try{const local=localStorage.getItem(KEY);if(local)reviews=validate(JSON.parse(local));}catch(e){console.warn(e);}}
 export function getReview(p){const r=reviews.playReviews[p.uuid??p.id];return r&&r.fingerprint===fingerprint(p)?r:null;}
