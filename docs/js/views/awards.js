@@ -1,17 +1,18 @@
-import { selectedSeason, seasons, selectSeason, seasonContext } from '../seasons.js';
+import { selectedSeason, seasons, selectSeason, seasonContext } from '../seasons.js?v=33';
 import { reviews, saveReview, undoReview, saveRule, removeRule, importReviews } from "../reviews.js";
 import { rebuildPlays } from "../data.js";
 import { audit, coverageForAward } from '../quality.js';
 import { store, playerName } from '../data.js';
-import { AWARDS } from '../awards-config.js?v=32.1';
-import { awardRanking } from '../awards-engine.js?v=32.1';
+import { registry } from '../award-registry.js?v=33';
+import { awardRanking } from '../awards-engine.js?v=33';
 import { notice, simpleTable, renderTable, textColumn, numberColumn } from '../ui.js';
 import { el, pct } from '../utils.js';
 function renderAwards(ctx,category){
  const selector=document.createElement('select');selector.setAttribute('aria-label','Temporada');for(const [id,name] of [['','Simulação com filtros gerais'],...seasons.seasons.map(s=>[s.id,s.name])]){const o=document.createElement('option');o.value=id;o.textContent=name;selector.append(o);}selector.value=seasons.selectedId??'';selector.onchange=()=>{selectSeason(selector.value||null);ctx.refresh();};el('viewContent').append(selector);
  const season=selectedSeason();if(season){const scoped=seasonContext(season);ctx={...ctx,...scoped};notice(`${season.name}: ${season.start} a ${season.end} | ${ctx.filteredPlays.length} partidas. Filtros gerais ignorados; resultados dinâmicos, inclusive após encerramento.`);}
  notice('Premiações calculadas sobre as partidas filtradas, incluindo todos os participantes dessas partidas nos cálculos. Somente concorrentes ativos são classificados; casais exigem todos os integrantes ativos. Empates compartilham posição.');
- for(const a of AWARDS.filter(x=>x.category===category&&(!season||season.awardIds.includes(x.id)))){
+ if(season&&season.awardIds.some(id=>!registry.awards.some(a=>a.id===id)))notice('Há prêmios vinculados ausentes do cadastro. Confira a Central de Dados.');
+ for(const a of registry.awards.filter(x=>x.category===category&&(season?season.awardIds.includes(x.id):x.active))){
   const rows=awardRanking(a,ctx.filteredPlays,ctx.filters.minPlays,ctx.competition);
   const card=document.createElement('section');card.className='award-card';
   const title=document.createElement('h3');title.textContent=`${a.icon} ${a.name}`;card.append(title);

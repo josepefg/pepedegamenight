@@ -1,5 +1,5 @@
 // metric: field produced by the engine; scope: competitive, cooperative or all.
-export const AWARDS = [
+export const DEFAULT_AWARDS = [
  ['champion','fame','🏆','Game Time Champion','wins','competitive',1, 'Premia o jogador com mais vitórias competitivas.'],
  ['mastermind','fame','👑','The Mastermind','performanceIndex','adjusted',30, 'Premia o jogador com a maior proporção entre vitórias obtidas e esperadas, considerando o número de participantes.'],
  ['specialist','fame','🎯','The Specialist','winrate','game',10, 'Reconhece o jogador com a maior taxa de vitórias competitivas em um jogo específico.'],
@@ -16,4 +16,4 @@ export const AWARDS = [
  ['never','shame','🪦','Never Give Up','lossStreak','game',1, 'Premia a maior sequência de derrotas em um mesmo jogo competitivo.'],
  ['failed','shame','💣','Mission Failed','losses','cooperative',1, 'Premia o casal ou solo com mais derrotas cooperativas.'],
  ['boss','shame','🐉','The Final Boss Victim','losses','opponent',1, 'Reconhece o jogador que mais perdeu diante de um mesmo adversário vencedor.']
-].map(([id,category,icon,name,metric,scope,minPlays,description])=>({id,category,icon,name,metric,scope,minPlays,description,direction:'desc',competitor:['marathon','explorer','team','failed'].includes(id)?'couple':'individual',aggregation:'min',allowSolo:true}));
+].map(([id,category,icon,name,metric,scope,minPlays,description])=>({id,category,icon,name,metric,scope,minPlays,description,active:true,direction:'desc',competitor:['marathon','explorer','team','failed'].includes(id)?'couple':'individual',aggregation:'min',allowSolo:true}));

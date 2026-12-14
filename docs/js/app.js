@@ -33,7 +33,7 @@ import {
   renderPlayers,
   renderGames,
   renderGamePlayer
-} from "./views/general.js?v=32.1";
+} from "./views/general.js?v=33";
 
 import {
   renderMechanics,
@@ -335,7 +335,7 @@ function render() {
   clearView();
 
   if (
-    !["dados","temporadas","fama","vergonha"].includes(filters.view) &&
+    !["dados","temporadas","fama","vergonha","premios"].includes(filters.view) &&
     filters.minWeight != null &&
     filters.maxWeight != null &&
     filters.minWeight > filters.maxWeight
@@ -345,7 +345,7 @@ function render() {
   }
 
   if (
-    !["dados","temporadas","fama","vergonha"].includes(filters.view) &&
+    !["dados","temporadas","fama","vergonha","premios"].includes(filters.view) &&
     filters.minPlayers != null &&
     filters.maxPlayers != null &&
     filters.minPlayers > filters.maxPlayers
@@ -477,7 +477,7 @@ export async function startApp({adminViews = null} = {}) {
     navigation = [
       {id:"awards", label:"Premiações", views:[["fama","Hall da Fama"],["vergonha","Hall da Vergonha"]]},
       {id:"seasons", label:"Temporadas", views:[["temporadas","Gestão de temporadas"]]},
-      {id:"registry", label:"Cadastros", views:[["elegibilidade","Jogadores"],["casais","Casais e Solo"]]},
+      {id:"registry", label:"Cadastros", views:[["elegibilidade","Jogadores"],["casais","Casais e Solo"],["premios","Premiações"]]},
       {id:"data", label:"Gestão de Dados", views:[["dados","Central de dados"]]},
       {id:"quality", label:"Qualidade dos dados", views:[["qualidade","Auditoria e revisões"]]}
     ];

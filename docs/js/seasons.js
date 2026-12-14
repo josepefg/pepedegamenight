@@ -1,7 +1,7 @@
 import { store } from './data.js';
-import { eligibility, validateEligibility } from './eligibility.js?v=32.1';
+import { eligibility, validateEligibility } from './eligibility.js?v=33';
 import { couples, validateCouples } from './couples.js';
-import { AWARDS } from './awards-config.js?v=32.1';
+
 import { applyFilters } from './filters.js';
 import { CONFIG } from './config.js';
 const KEY='game-time-seasons-v1';
@@ -12,7 +12,7 @@ const idsOK=a=>Array.isArray(a)&&a.every(x=>typeof x==='string'&&x.length)&&new 
 export function validateSeasons(d){
  if(d?.version!==1||!Array.isArray(d.seasons))throw Error('Arquivo de temporadas inválido.');
  const ids=new Set();for(const s of d.seasons){
- if(typeof s.id!=='string'||!s.id||ids.has(s.id)||typeof s.name!=='string'||!s.name.trim()||!dateOK(s.start)||!dateOK(s.end)||s.start>s.end||(s.ceremony&&(!dateOK(s.ceremony)||s.ceremony<s.end))||!['draft','active','closed'].includes(s.status)||!idsOK(s.locations)||!idsOK(s.playerIds)||!idsOK(s.awardIds)||s.awardIds.some(id=>!AWARDS.some(a=>a.id===id))||!['all','noErrors','clean'].includes(s.qualityMode)||typeof s.notes!=='string')throw Error('Temporada inválida: '+s.name);
+ if(typeof s.id!=='string'||!s.id||ids.has(s.id)||typeof s.name!=='string'||!s.name.trim()||!dateOK(s.start)||!dateOK(s.end)||s.start>s.end||(s.ceremony&&(!dateOK(s.ceremony)||s.ceremony<s.end))||!['draft','active','closed'].includes(s.status)||!idsOK(s.locations)||!idsOK(s.playerIds)||!idsOK(s.awardIds)||!['all','noErrors','clean'].includes(s.qualityMode)||typeof s.notes!=='string')throw Error('Temporada inválida: '+s.name);
  validateEligibility(s.eligibility);validateCouples(s.couples);ids.add(s.id);
  }if(d.selectedId!==null&&!ids.has(d.selectedId))throw Error('Temporada selecionada inválida.');return structuredClone(d);
 }
