@@ -16,7 +16,7 @@ async function openAdmin(){
   const {loadAwards}=await import('../js/award-registry.js?v=35');
   await loadAwards();
   await loadSeasons();
-  const {renderAwardRegistry}=await import('../js/views/award-registry.js?v=35');
+  const {renderAwardRegistry}=await import('../js/views/award-registry.js?v=35.1');
   const {renderDataCenter}=await import('../js/views/data-center.js?v=35');
   await startApp({adminViews:{fama:renderFame,vergonha:renderShame,qualidade:renderQuality,casais:renderCouples,elegibilidade:renderPlayerRegistry,temporadas:renderSeasons,dados:renderDataCenter,premios:renderAwardRegistry}});
  }catch(e){el('status').textContent='Erro ao iniciar administração: '+e.message;console.error(e);}
