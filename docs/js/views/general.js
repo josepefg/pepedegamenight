@@ -153,15 +153,20 @@ export function renderGames(ctx) {
         );
 
       const top = ranking[0];
+      const leaders = top?.wins > 0
+        ? ranking.filter(row => row.wins === top.wins)
+        : [];
 
       return {
         game: gameName(id),
 
         ...summarize(stats),
 
-        topPlayer: top?.player ?? "—",
+        topPlayer: leaders.map(row => row.player).join(", ") || "—",
         topWins: top?.wins ?? 0,
-        topWinrate: top?.winrate ?? null,
+        topWinrate: leaders.map(row => leaders.length > 1
+          ? `${row.player}: ${pct(row.winrate)}`
+          : pct(row.winrate)).join("; ") || "—",
 
         details: ranking.filter(
           row => row.plays >= ctx.filters.minPlays
@@ -179,7 +184,7 @@ export function renderGames(ctx) {
       numberColumn("Jogadores únicos", "uniquePlayers"),
       textColumn("Top vencedor", "topPlayer"),
       numberColumn("Vitórias (top)", "topWins"),
-      percentColumn("Winrate (top)", "topWinrate")
+      textColumn("Winrate (top)", "topWinrate")
     ],
 
     order: [[1, "desc"]],

@@ -1,4 +1,4 @@
-import { login, logout, sessionExpiry } from './auth.js';
+import { login, logout, sessionExpiry } from './auth.js?v=27';
 const el=id=>document.getElementById(id);
 const end=()=>{logout();location.reload();};
 let started=false;
@@ -7,7 +7,7 @@ async function openAdmin(){
  started=true;el('loginPanel').hidden=true;el('adminPanel').hidden=false;
  setTimeout(end,Math.max(0,sessionExpiry()-Date.now()));
  try{
-  const [{startApp},{renderFame,renderShame,renderQuality}]=await Promise.all([import('../js/app.js?v=26'),import('../js/views/awards.js')]);
+  const [{startApp},{renderFame,renderShame,renderQuality}]=await Promise.all([import('../js/app.js?v=27'),import('../js/views/awards.js')]);
   if(!sessionExpiry()){end();return;}
   await startApp({adminViews:{fama:renderFame,vergonha:renderShame,qualidade:renderQuality}});
  }catch(e){el('status').textContent='Erro ao iniciar administração: '+e.message;console.error(e);}

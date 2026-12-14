@@ -1,1 +1,1 @@
-export const AUTH_CONFIG = { username: "admin", passwordHash: "cda494ef7a45496f4fb255096beadf10879820b3a2a5ed3273f4a98bd3e1bc52", sessionHours: 8 };
+export const AUTH_CONFIG = { username: "admin", passwordHash: "32ddf68c015a7e250f879277f41e6b9f4b07160f22b436f7f6a0b9d60149ab91", sessionHours: 8 };
