@@ -33,7 +33,7 @@ import {
   renderPlayers,
   renderGames,
   renderGamePlayer
-} from "./views/general.js?v=34.2";
+} from "./views/general.js?v=34.3";
 
 import {
   renderMechanics,

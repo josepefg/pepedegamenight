@@ -1,5 +1,5 @@
 import {filterAward} from './award-rules.js';
-import { isEligible } from './eligibility.js?v=34.2';
+import { isEligible } from './eligibility.js?v=34.3';
 import { couples } from './couples.js';
 import { aggregatePlayers, aggregateAdjustedWinrate, aggregateGames, summarize } from './statistics.js';
 import { playerName, gameName } from './data.js';
@@ -23,8 +23,8 @@ export function awardRanking(award,plays,min=0,competition={},diagnostics=null) 
  const extra=(subset,id)=>{const p=subset.filter(x=>x.playerIds.includes(id));return {days:new Set(p.map(x=>x.date).filter(Boolean)).size,opponents:new Set(p.flatMap(x=>x.playerIds).filter(x=>x!==id)).size,mechanicsCount:new Set(p.flatMap(x=>x.mechanics)).size,categoriesCount:new Set(p.flatMap(x=>x.categories)).size,mechanicsCoverage:p.filter(x=>x.mechanics.length).length,categoriesCoverage:p.filter(x=>x.categories.length).length};};
  const sample=r=>({totalHours:r.timedPlays,averageMinutes:r.timedPlays,averageWeight:r.weightCoverage,averageRating:r.ratingCoverage,mechanicsCount:r.mechanicsCoverage,categoriesCount:r.categoriesCoverage}[award.metric]??(["wins","losses","winrate","loserate","winStreak","lossStreak","performanceIndex","lossIndex"].includes(award.metric)?r.known:r.plays));
  let rows=[];
- const collect=(subset,context='')=>[...aggregatePlayers(subset)].map(([id,s])=>({playerId:id,player:playerName(id),context,...summarize(s),...streaks(subset,id),...extra(subset,id)}));
- if(award.scope==='adjusted') rows=aggregateAdjustedWinrate(selected).rows.map(r=>({...r,known:r.plays}));
+ const collect=(subset,context='')=>[...aggregatePlayers(subset)].map(([id,s])=>({playerId:id,player:playerName(id),context,...summarize(s),totalHours:s.minutes/60,averageMinutes:s.timedPlays?s.minutes/s.timedPlays:null,averageWeight:s.weights.length?s.weights.reduce((a,b)=>a+b,0)/s.weights.length:null,averageRating:s.ratings.length?s.ratings.reduce((a,b)=>a+b,0)/s.ratings.length:null,...streaks(subset,id),...extra(subset,id)}));
+ if(award.scope==='adjusted') rows=aggregateAdjustedWinrate(selected).rows.map(r=>({...r,known:r.plays,performanceIndex:r.wins/r.expectedWins*100,lossIndex:r.losses/r.expectedLosses*100}));
  else if(award.scope==='game') {for(const [id] of aggregateGames(selected)) rows.push(...collect(selected.filter(p=>p.gameId===id),gameName(id)).map(r=>({...r,gameId:id})));}
  else if(['mechanic','category'].includes(award.scope)){const field=award.scope==='mechanic'?'mechanics':'categories';for(const key of new Set(selected.flatMap(p=>p[field])))rows.push(...collect(selected.filter(p=>p[field].includes(key)),key));}
  else if(award.scope==='opponent') {

@@ -1,10 +1,10 @@
-import {registry,validateAwards,saveAwards,defaults} from '../award-registry.js?v=34.2';
+import {registry,validateAwards,saveAwards,defaults} from '../award-registry.js?v=34.3';
 import {makeZip} from '../zip-export.js';
 import {store,metadataCoverage} from '../data.js';
 import {reviews,validate as validateReviews,importReviews} from '../reviews.js';
 import {couples,validateCouples,saveCouples} from '../couples.js';
-import {eligibility,validateEligibility,saveEligibility} from '../eligibility.js?v=34.2';
-import {seasons,validateSeasons,saveSeasons} from '../seasons.js?v=34.2';
+import {eligibility,validateEligibility,saveEligibility} from '../eligibility.js?v=34.3';
+import {seasons,validateSeasons,saveSeasons} from '../seasons.js?v=34.3';
 import {simpleTable,notice} from '../ui.js';
 const sources=()=>[
  ['reviews.json','Revisões',reviews,validateReviews,importReviews,'game-time-reviews-v1'],

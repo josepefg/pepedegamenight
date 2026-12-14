@@ -1,0 +1,22 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {loadData,store} from '../docs/js/data.js';
+import {DEFAULT_AWARDS} from '../docs/js/awards-config.js';
+import {awardRanking} from '../docs/js/awards-engine.js';
+import {awardRanking as reference} from './reference-engine.mjs';
+const raw=JSON.parse(fs.readFileSync(process.argv[2]||'docs/data/bgstats.json','utf8'));
+globalThis.localStorage={getItem:()=>null};globalThis.fetch=async p=>String(p).includes('bgstats.json')?{ok:true,json:async()=>raw}:{ok:false,status:404};
+await loadData();
+const ids=[...new Set(store.plays.flatMap(p=>p.playerIds))];
+const competition={isEligible:id=>id!==ids[0],couples:{couples:ids.slice(1).map((id,i)=>({name:'C'+i,active:true,type:'solo',playerIds:[id]}))}};
+let changed=0;
+for(const a of DEFAULT_AWARDS){const old=reference(a,store.plays,0,competition),next=awardRanking(a,store.plays,0,competition);const key=r=>JSON.stringify([r.player,r.context]);const m=new Map(old.map(r=>[key(r),r]));assert.equal(old.length,next.length,a.id);let values=0,ranks=0;for(const r of next){const o=m.get(key(r));assert.ok(o,a.id);if(Math.abs(o.value-r.value)>1e-9)values++;if(o.rank!==r.rank)ranks++;assert.ok(Math.abs(o.value-r.value)<= (['performanceIndex','lossIndex'].includes(a.metric)?0.050000001:1e-9),a.id);}changed+=ranks;console.log(a.id, next.length,'valores alterados:',values,'posições alteradas:',ranks);}
+const p=(id,players,win,game='g')=>({id,date:'2026-01-01',dateTime:'2026-01-01T'+id,gameId:game,playerIds:players,playerCount:players.length,participants:players.map(id=>({id,result:id===win?'win':'loss'})),cooperative:false,results:{teams:false},duration:60,weight:null,rating:null,mechanics:[],categories:[]});
+const plays=[p('01',['a','b'],'a'),p('02',['a','c'],'a','h'),p('03',['b','c'],'c','i')];
+const rule={...DEFAULT_AWARDS[0],scope:'all',minPlays:1};const comp={isEligible:()=>true,couples:{couples:[{name:'AB',active:true,type:'couple',playerIds:['a','b']}]}};
+assert.equal(awardRanking({...rule,metric:'losses',direction:'asc'},plays,0,comp)[0].value,0);
+for(const [aggregation,value] of [['union',3],['intersection',1],['min',2]])assert.equal(awardRanking({...rule,competitor:'couple',metric:'uniqueGames',aggregation},plays,0,comp)[0].value,value);
+assert.equal(awardRanking({...rule,competitor:'couple',metric:'winrate',aggregation:'combined'},plays,0,comp)[0].value,.5);
+assert.equal(awardRanking({...rule,competitor:'couple',metric:'plays',aggregation:'min',participation:'together'},plays,0,comp)[0].value,1);
+assert.equal(awardRanking({...rule,metric:'averageWeight'},plays,0,comp).length,0);
+console.log('Cenários sintéticos OK; partidas:',store.plays.length,'posições alteradas:',changed);

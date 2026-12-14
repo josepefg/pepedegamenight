@@ -1,5 +1,5 @@
 import { store } from './data.js';
-import { eligibility, validateEligibility } from './eligibility.js?v=34.2';
+import { eligibility, validateEligibility } from './eligibility.js?v=34.3';
 import { couples, validateCouples } from './couples.js';
 
 import { applyFilters } from './filters.js';
