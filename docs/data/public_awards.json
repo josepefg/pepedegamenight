@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "seasons": [
+    {
+      "id": "df99b180-305d-49a2-b1ec-8e4879ce8e89",
+      "name": "Game Time Awards 2026",
+      "start": "2026-01-01",
+      "end": "2026-11-30",
+      "publishedAt": "2026-12-14T22:47:01.629Z",
+      "awards": [
+        {
+          "id": "marathon",
+          "name": "Marathon Gamer",
+          "icon": "⏳",
+          "category": "fame",
+          "description": "Premia o casal ou solo que mais dedicou tempo aos jogos de tabuleiro.",
+          "metric": "totalHours",
+          "rows": [
+            {
+              "rank": 1,
+              "player": "Lucas e Ane",
+              "context": "Lucas: 63,75 / Raiane: 58,63",
+              "value": 58.63333333333333
+            }
+          ]
+        },
+        {
+          "id": "explorer",
+          "name": "The Explorer",
+          "icon": "🎲",
+          "category": "fame",
+          "description": "Reconhece o casal ou solo que explorou a maior variedade de jogos diferentes.",
+          "metric": "uniqueGames",
+          "rows": [
+            {
+              "rank": 1,
+              "player": "Letícia e Davi",
+              "context": "Letícia Rocha: 45 / Davi Pinheiro: 51",
+              "value": 45
+            }
+          ]
+        },
+        {
+          "id": "ba0e73eb-0eaf-4cb6-9f11-e911442d1621",
+          "name": "Teste",
+          "icon": "🎯",
+          "category": "fame",
+          "description": "testestestestes",
+          "metric": "winrate",
+          "rows": [
+            {
+              "rank": 1,
+              "player": "Alessandro",
+              "context": "",
+              "value": 0.3684210526315789
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
