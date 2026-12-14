@@ -1,4 +1,4 @@
-import { isEligible } from './eligibility.js?v=30';
+import { isEligible } from './eligibility.js?v=31';
 import { couples } from './couples.js';
 import { aggregatePlayers, aggregateAdjustedWinrate, aggregateGames, summarize } from './statistics.js';
 import { playerName, gameName } from './data.js';
@@ -12,7 +12,9 @@ export function streaks(plays,id) {
  }
  return {winStreak,lossStreak};
 }
-export function awardRanking(award,plays,min=0) {
+export function awardRanking(award,plays,min=0,competition={}) {
+ const eligiblePlayer=competition.isEligible??isEligible;
+ const registry=competition.couples??couples;
  const competitive=plays.filter(p=>!p.cooperative&&p.playerCount>=2);
  const selected=award.scope==='cooperative'?plays.filter(p=>p.cooperative&&p.playerCount>=2):award.scope==='all'?plays:competitive;
  let rows=[];
@@ -31,7 +33,7 @@ export function awardRanking(award,plays,min=0) {
   const metric=award.metric;
   const eligible=r=>r&&(metric==='totalHours'?r.timedPlays:metric==='averageWeight'?r.weightCoverage:['wins','losses','winrate','loserate','winStreak','lossStreak'].includes(metric)?r.known:r.plays)>=award.minPlays&&Number.isFinite(r[metric]);
   const grouped=[];
-  for(const c of couples.couples.filter(c=>c.active&&c.playerIds.every(isEligible)&&(c.type!=='solo'||award.allowSolo!==false))){
+  for(const c of registry.couples.filter(c=>c.active&&c.playerIds.every(eligiblePlayer)&&(c.type!=='solo'||award.allowSolo!==false))){
    const members=c.playerIds.map(id=>byId.get(id));
    if(!members.every(eligible)||!c.playerIds.every(id=>(totals.get(id)?.plays||0)>=min))continue;
    const values=members.map(r=>metric==='totalHours'?selected.filter(p=>p.playerIds.includes(r.playerId)).reduce((n,p)=>n+(p.duration??0),0)/60:r[metric]);
@@ -43,7 +45,7 @@ export function awardRanking(award,plays,min=0) {
  }
  const totals=aggregatePlayers(plays);
  const metric=award.metric;
- rows=rows.filter(r=> isEligible(r.playerId) && (totals.get(r.playerId)?.plays||0)>=min && (metric==='averageWeight'?r.weightCoverage:['winrate','loserate','wins','losses','winStreak','lossStreak','performanceIndex','lossIndex'].includes(metric)?r.known:r.plays)>=award.minPlays && Number.isFinite(r[metric]) && r[metric]>0);
+ rows=rows.filter(r=> eligiblePlayer(r.playerId) && (totals.get(r.playerId)?.plays||0)>=min && (metric==='averageWeight'?r.weightCoverage:['winrate','loserate','wins','losses','winStreak','lossStreak','performanceIndex','lossIndex'].includes(metric)?r.known:r.plays)>=award.minPlays && Number.isFinite(r[metric]) && r[metric]>0);
  rows.sort((a,b)=>(award.direction==='asc'?1:-1)*(a[metric]-b[metric])||a.player.localeCompare(b.player));
  let rank=0,previous;return rows.map((r,i)=>{if(r[metric]!==previous)rank=i+1;previous=r[metric];return {...r,rank,value:r[metric]};});
 }
