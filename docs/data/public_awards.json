@@ -6,7 +6,7 @@
       "name": "Game Time Awards 2026",
       "start": "2026-01-01",
       "end": "2026-11-30",
-      "publishedAt": "2026-12-14T23:03:16.777Z",
+      "publishedAt": "2026-12-14T23:06:03.957Z",
       "awards": [
         {
           "id": "marathon",
@@ -15,25 +15,29 @@
           "category": "fame",
           "description": "Premia o casal ou solo que mais dedicou tempo aos jogos de tabuleiro.",
           "metric": "totalHours",
+          "competitor": "couple",
           "podiumComplete": true,
           "rows": [
             {
               "rank": 1,
               "player": "Lucas e Ane",
               "context": "Lucas: 63,75 / Raiane: 58,63",
-              "value": 58.63333333333333
+              "value": 58.63333333333333,
+              "competitorKey": "[\"8\",\"9\"]"
             },
             {
               "rank": 2,
               "player": "Letícia e Davi",
               "context": "Letícia Rocha: 42,6 / Davi Pinheiro: 54,15",
-              "value": 42.6
+              "value": 42.6,
+              "competitorKey": "[\"53\",\"56\"]"
             },
             {
               "rank": 3,
               "player": "Liege e Bruno",
               "context": "Liege: 28,02 / Bruno Silveira: 27,43",
-              "value": 27.433333333333334
+              "value": 27.433333333333334,
+              "competitorKey": "[\"13\",\"14\"]"
             }
           ]
         },
@@ -44,25 +48,29 @@
           "category": "fame",
           "description": "Reconhece o casal ou solo que explorou a maior variedade de jogos diferentes.",
           "metric": "uniqueGames",
+          "competitor": "couple",
           "podiumComplete": true,
           "rows": [
             {
               "rank": 1,
               "player": "Letícia e Davi",
               "context": "Letícia Rocha: 45 / Davi Pinheiro: 51",
-              "value": 45
+              "value": 45,
+              "competitorKey": "[\"53\",\"56\"]"
             },
             {
               "rank": 2,
               "player": "Lucas e Ane",
               "context": "Lucas: 39 / Raiane: 36",
-              "value": 36
+              "value": 36,
+              "competitorKey": "[\"8\",\"9\"]"
             },
             {
               "rank": 3,
               "player": "Liege e Bruno",
               "context": "Liege: 28 / Bruno Silveira: 28",
-              "value": 28
+              "value": 28,
+              "competitorKey": "[\"13\",\"14\"]"
             }
           ]
         },
@@ -73,25 +81,29 @@
           "category": "fame",
           "description": "testestestestes",
           "metric": "winrate",
+          "competitor": "individual",
           "podiumComplete": true,
           "rows": [
             {
               "rank": 1,
               "player": "Alessandro",
               "context": "",
-              "value": 0.3684210526315789
+              "value": 0.3684210526315789,
+              "competitorKey": "[\"61\"]"
             },
             {
               "rank": 2,
               "player": "Liege",
               "context": "",
-              "value": 0.34375
+              "value": 0.34375,
+              "competitorKey": "[\"13\"]"
             },
             {
               "rank": 3,
               "player": "Lucas",
               "context": "",
-              "value": 0.3404255319148936
+              "value": 0.3404255319148936,
+              "competitorKey": "[\"8\"]"
             }
           ]
         }
@@ -102,7 +114,7 @@
       "name": "Game Time Awards 2026 - teste",
       "start": "2026-01-01",
       "end": "2026-12-12",
-      "publishedAt": "2026-12-14T23:03:19.144Z",
+      "publishedAt": "2026-12-14T23:06:06.877Z",
       "awards": [
         {
           "id": "champion",
@@ -111,25 +123,29 @@
           "category": "fame",
           "description": "Premia o jogador com mais vitórias competitivas.",
           "metric": "wins",
+          "competitor": "individual",
           "podiumComplete": true,
           "rows": [
             {
               "rank": 1,
               "player": "Letícia Rocha",
               "context": "",
-              "value": 16
+              "value": 16,
+              "competitorKey": "[\"53\"]"
             },
             {
               "rank": 1,
               "player": "Lucas",
               "context": "",
-              "value": 16
+              "value": 16,
+              "competitorKey": "[\"8\"]"
             },
             {
               "rank": 3,
               "player": "Davi Pinheiro",
               "context": "",
-              "value": 13
+              "value": 13,
+              "competitorKey": "[\"56\"]"
             }
           ]
         },
@@ -140,25 +156,29 @@
           "category": "fame",
           "description": "Premia o jogador com a maior proporção entre vitórias obtidas e esperadas, considerando o número de participantes.",
           "metric": "performanceIndex",
+          "competitor": "individual",
           "podiumComplete": true,
           "rows": [
             {
               "rank": 1,
               "player": "Lucas",
               "context": "",
-              "value": 129.45205479452054
+              "value": 129.45205479452054,
+              "competitorKey": "[\"8\"]"
             },
             {
               "rank": 2,
               "player": "Letícia Rocha",
               "context": "",
-              "value": 74.36553216604369
+              "value": 74.36553216604369,
+              "competitorKey": "[\"53\"]"
             },
             {
               "rank": 3,
               "player": "Davi Pinheiro",
               "context": "",
-              "value": 57.83985835136731
+              "value": 57.83985835136731,
+              "competitorKey": "[\"56\"]"
             }
           ]
         },
@@ -169,6 +189,7 @@
           "category": "fame",
           "description": "Reconhece o jogador com a maior taxa de vitórias competitivas em um jogo específico.",
           "metric": "winrate",
+          "competitor": "individual",
           "podiumComplete": true,
           "rows": []
         },
@@ -179,31 +200,36 @@
           "category": "fame",
           "description": "Premia a maior sequência consecutiva de vitórias competitivas.",
           "metric": "winStreak",
+          "competitor": "individual",
           "podiumComplete": true,
           "rows": [
             {
               "rank": 1,
               "player": "Liege",
               "context": "",
-              "value": 4
+              "value": 4,
+              "competitorKey": "[\"13\"]"
             },
             {
               "rank": 2,
               "player": "Alessandro",
               "context": "",
-              "value": 3
+              "value": 3,
+              "competitorKey": "[\"61\"]"
             },
             {
               "rank": 2,
               "player": "Lucas",
               "context": "",
-              "value": 3
+              "value": 3,
+              "competitorKey": "[\"8\"]"
             },
             {
               "rank": 2,
               "player": "Raiane",
               "context": "",
-              "value": 3
+              "value": 3,
+              "competitorKey": "[\"9\"]"
             }
           ]
         },
@@ -214,25 +240,29 @@
           "category": "fame",
           "description": "Reconhece o jogador com a maior complexidade média dos jogos disputados.",
           "metric": "averageWeight",
+          "competitor": "individual",
           "podiumComplete": true,
           "rows": [
             {
               "rank": 1,
               "player": "Raiane",
               "context": "",
-              "value": 1.4565881720430105
+              "value": 1.4565881720430105,
+              "competitorKey": "[\"9\"]"
             },
             {
               "rank": 2,
               "player": "Bruno Silveira",
               "context": "",
-              "value": 1.4380384615384614
+              "value": 1.4380384615384614,
+              "competitorKey": "[\"14\"]"
             },
             {
               "rank": 3,
               "player": "Liege",
               "context": "",
-              "value": 1.4374124999999998
+              "value": 1.4374124999999998,
+              "competitorKey": "[\"13\"]"
             }
           ]
         },
@@ -243,25 +273,29 @@
           "category": "fame",
           "description": "Premia o casal ou solo que mais dedicou tempo aos jogos de tabuleiro.",
           "metric": "totalHours",
+          "competitor": "couple",
           "podiumComplete": true,
           "rows": [
             {
               "rank": 1,
               "player": "Lucas e Ane",
               "context": "Lucas: 63,75 / Raiane: 58,63",
-              "value": 58.63333333333333
+              "value": 58.63333333333333,
+              "competitorKey": "[\"8\",\"9\"]"
             },
             {
               "rank": 2,
               "player": "Letícia e Davi",
               "context": "Letícia Rocha: 42,6 / Davi Pinheiro: 54,15",
-              "value": 42.6
+              "value": 42.6,
+              "competitorKey": "[\"53\",\"56\"]"
             },
             {
               "rank": 3,
               "player": "Liege e Bruno",
               "context": "Liege: 28,02 / Bruno Silveira: 27,43",
-              "value": 27.433333333333334
+              "value": 27.433333333333334,
+              "competitorKey": "[\"13\",\"14\"]"
             }
           ]
         },
@@ -272,25 +306,29 @@
           "category": "fame",
           "description": "Reconhece o casal ou solo que explorou a maior variedade de jogos diferentes.",
           "metric": "uniqueGames",
+          "competitor": "couple",
           "podiumComplete": true,
           "rows": [
             {
               "rank": 1,
               "player": "Letícia e Davi",
               "context": "Letícia Rocha: 45 / Davi Pinheiro: 51",
-              "value": 45
+              "value": 45,
+              "competitorKey": "[\"53\",\"56\"]"
             },
             {
               "rank": 2,
               "player": "Lucas e Ane",
               "context": "Lucas: 39 / Raiane: 36",
-              "value": 36
+              "value": 36,
+              "competitorKey": "[\"8\",\"9\"]"
             },
             {
               "rank": 3,
               "player": "Liege e Bruno",
               "context": "Liege: 28 / Bruno Silveira: 28",
-              "value": 28
+              "value": 28,
+              "competitorKey": "[\"13\",\"14\"]"
             }
           ]
         },
@@ -301,25 +339,29 @@
           "category": "fame",
           "description": "Premia o casal ou solo com mais vitórias cooperativas.",
           "metric": "wins",
+          "competitor": "couple",
           "podiumComplete": true,
           "rows": [
             {
               "rank": 1,
               "player": "Lucas e Ane",
               "context": "Lucas: 47 / Raiane: 43",
-              "value": 43
+              "value": 43,
+              "competitorKey": "[\"8\",\"9\"]"
             },
             {
               "rank": 2,
               "player": "Letícia e Davi",
               "context": "Letícia Rocha: 16 / Davi Pinheiro: 22",
-              "value": 16
+              "value": 16,
+              "competitorKey": "[\"53\",\"56\"]"
             },
             {
               "rank": 3,
               "player": "Liege e Bruno",
               "context": "Liege: 8 / Bruno Silveira: 7",
-              "value": 7
+              "value": 7,
+              "competitorKey": "[\"13\",\"14\"]"
             }
           ]
         },
@@ -330,25 +372,29 @@
           "category": "shame",
           "description": "Premia o jogador com mais derrotas competitivas.",
           "metric": "losses",
+          "competitor": "individual",
           "podiumComplete": true,
           "rows": [
             {
               "rank": 1,
               "player": "Davi Pinheiro",
               "context": "",
-              "value": 52
+              "value": 52,
+              "competitorKey": "[\"56\"]"
             },
             {
               "rank": 2,
               "player": "Letícia Rocha",
               "context": "",
-              "value": 49
+              "value": 49,
+              "competitorKey": "[\"53\"]"
             },
             {
               "rank": 3,
               "player": "Raiane",
               "context": "",
-              "value": 33
+              "value": 33,
+              "competitorKey": "[\"9\"]"
             }
           ]
         },
@@ -359,25 +405,29 @@
           "category": "shame",
           "description": "Reconhece o jogador com a maior proporção entre derrotas obtidas e esperadas, considerando o número de participantes.",
           "metric": "lossIndex",
+          "competitor": "individual",
           "podiumComplete": true,
           "rows": [
             {
               "rank": 1,
               "player": "Davi Pinheiro",
               "context": "",
-              "value": 112.78868532553558
+              "value": 112.78868532553558,
+              "competitorKey": "[\"56\"]"
             },
             {
               "rank": 2,
               "player": "Letícia Rocha",
               "context": "",
-              "value": 107.7758548666229
+              "value": 107.7758548666229,
+              "competitorKey": "[\"53\"]"
             },
             {
               "rank": 3,
               "player": "Lucas",
               "context": "",
-              "value": 91.48514851485149
+              "value": 91.48514851485149,
+              "competitorKey": "[\"8\"]"
             }
           ]
         },
@@ -388,31 +438,36 @@
           "category": "shame",
           "description": "Premia a maior sequência consecutiva de derrotas competitivas.",
           "metric": "lossStreak",
+          "competitor": "individual",
           "podiumComplete": true,
           "rows": [
             {
               "rank": 1,
               "player": "Raiane",
               "context": "",
-              "value": 14
+              "value": 14,
+              "competitorKey": "[\"9\"]"
             },
             {
               "rank": 2,
               "player": "Bruno Silveira",
               "context": "",
-              "value": 11
+              "value": 11,
+              "competitorKey": "[\"14\"]"
             },
             {
               "rank": 3,
               "player": "Davi Pinheiro",
               "context": "",
-              "value": 10
+              "value": 10,
+              "competitorKey": "[\"56\"]"
             },
             {
               "rank": 3,
               "player": "Letícia Rocha",
               "context": "",
-              "value": 10
+              "value": 10,
+              "competitorKey": "[\"53\"]"
             }
           ]
         },
@@ -423,25 +478,29 @@
           "category": "shame",
           "description": "Premia o jogador com a maior proporção de derrotas competitivas.",
           "metric": "loserate",
+          "competitor": "individual",
           "podiumComplete": true,
           "rows": [
             {
               "rank": 1,
               "player": "Bruno Silveira",
               "context": "",
-              "value": 0.8125
+              "value": 0.8125,
+              "competitorKey": "[\"14\"]"
             },
             {
               "rank": 2,
               "player": "Raiane",
               "context": "",
-              "value": 0.8048780487804879
+              "value": 0.8048780487804879,
+              "competitorKey": "[\"9\"]"
             },
             {
               "rank": 3,
               "player": "Davi Pinheiro",
               "context": "",
-              "value": 0.8
+              "value": 0.8,
+              "competitorKey": "[\"56\"]"
             }
           ]
         },
@@ -452,25 +511,29 @@
           "category": "shame",
           "description": "Reconhece o jogador com mais derrotas em um jogo específico.",
           "metric": "losses",
+          "competitor": "individual",
           "podiumComplete": true,
           "rows": [
             {
               "rank": 1,
               "player": "Davi Pinheiro",
               "context": "Kluster",
-              "value": 5
+              "value": 5,
+              "competitorKey": "[\"56\"]"
             },
             {
               "rank": 2,
               "player": "Davi Pinheiro",
               "context": "Coup: Deluxe Edition",
-              "value": 4
+              "value": 4,
+              "competitorKey": "[\"56\"]"
             },
             {
               "rank": 2,
               "player": "Letícia Rocha",
               "context": "Coup: Deluxe Edition",
-              "value": 4
+              "value": 4,
+              "competitorKey": "[\"53\"]"
             }
           ]
         },
@@ -481,25 +544,29 @@
           "category": "shame",
           "description": "Premia a maior sequência de derrotas em um mesmo jogo competitivo.",
           "metric": "lossStreak",
+          "competitor": "individual",
           "podiumComplete": true,
           "rows": [
             {
               "rank": 1,
               "player": "Davi Pinheiro",
               "context": "Coup: Deluxe Edition",
-              "value": 4
+              "value": 4,
+              "competitorKey": "[\"56\"]"
             },
             {
               "rank": 1,
               "player": "Davi Pinheiro",
               "context": "Kluster",
-              "value": 4
+              "value": 4,
+              "competitorKey": "[\"56\"]"
             },
             {
               "rank": 1,
               "player": "Letícia Rocha",
               "context": "Coup: Deluxe Edition",
-              "value": 4
+              "value": 4,
+              "competitorKey": "[\"53\"]"
             }
           ]
         },
@@ -510,25 +577,29 @@
           "category": "shame",
           "description": "Premia o casal ou solo com mais derrotas cooperativas.",
           "metric": "losses",
+          "competitor": "couple",
           "podiumComplete": true,
           "rows": [
             {
               "rank": 1,
               "player": "Lucas e Ane",
               "context": "Lucas: 19 / Raiane: 15",
-              "value": 15
+              "value": 15,
+              "competitorKey": "[\"8\",\"9\"]"
             },
             {
               "rank": 2,
               "player": "Letícia e Davi",
               "context": "Letícia Rocha: 11 / Davi Pinheiro: 14",
-              "value": 11
+              "value": 11,
+              "competitorKey": "[\"53\",\"56\"]"
             },
             {
               "rank": 3,
               "player": "Liege e Bruno",
               "context": "Liege: 6 / Bruno Silveira: 6",
-              "value": 6
+              "value": 6,
+              "competitorKey": "[\"13\",\"14\"]"
             }
           ]
         },
@@ -539,25 +610,29 @@
           "category": "shame",
           "description": "Reconhece o jogador que mais perdeu diante de um mesmo adversário vencedor.",
           "metric": "losses",
+          "competitor": "individual",
           "podiumComplete": true,
           "rows": [
             {
               "rank": 1,
               "player": "Davi Pinheiro",
               "context": "Josepe Franco Gerent",
-              "value": 19
+              "value": 19,
+              "competitorKey": "[\"56\"]"
             },
             {
               "rank": 1,
               "player": "Letícia Rocha",
               "context": "Josepe Franco Gerent",
-              "value": 19
+              "value": 19,
+              "competitorKey": "[\"53\"]"
             },
             {
               "rank": 3,
               "player": "Davi Pinheiro",
               "context": "Denise Soledade Jornada",
-              "value": 15
+              "value": 15,
+              "competitorKey": "[\"56\"]"
             }
           ]
         },
@@ -568,25 +643,29 @@
           "category": "fame",
           "description": "testestestestes",
           "metric": "winrate",
+          "competitor": "individual",
           "podiumComplete": true,
           "rows": [
             {
               "rank": 1,
               "player": "Alessandro",
               "context": "",
-              "value": 0.3684210526315789
+              "value": 0.3684210526315789,
+              "competitorKey": "[\"61\"]"
             },
             {
               "rank": 2,
               "player": "Liege",
               "context": "",
-              "value": 0.34375
+              "value": 0.34375,
+              "competitorKey": "[\"13\"]"
             },
             {
               "rank": 3,
               "player": "Lucas",
               "context": "",
-              "value": 0.3404255319148936
+              "value": 0.3404255319148936,
+              "competitorKey": "[\"8\"]"
             }
           ]
         },
@@ -597,25 +676,29 @@
           "category": "fame",
           "description": "teste2",
           "metric": "performanceIndex",
+          "competitor": "individual",
           "podiumComplete": true,
           "rows": [
             {
               "rank": 1,
               "player": "Alessandro",
               "context": "",
-              "value": 130.43478260869566
+              "value": 130.43478260869566,
+              "competitorKey": "[\"61\"]"
             },
             {
               "rank": 2,
               "player": "Lucas",
               "context": "",
-              "value": 129.45205479452054
+              "value": 129.45205479452054,
+              "competitorKey": "[\"8\"]"
             },
             {
               "rank": 3,
               "player": "Liege",
               "context": "",
-              "value": 120.00000000000001
+              "value": 120.00000000000001,
+              "competitorKey": "[\"13\"]"
             }
           ]
         }
