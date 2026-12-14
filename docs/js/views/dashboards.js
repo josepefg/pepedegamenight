@@ -172,6 +172,8 @@ export function renderPlayerProfile(ctx) {
         ["Horas jogadas", formatNumber(summary.totalHours, 1)],
         ["Vitórias", summary.wins],
         ["Derrotas", summary.losses],
+        ["Neutras", summary.neutral],
+        ["Desconhecidas", summary.unknown],
         ["Loserate", pct(summary.loserate)],
         ["Índice de derrotas", formatNumber(adjusted?.lossIndex, 1)],
         ["Winrate geral", pct(summary.winrate)],

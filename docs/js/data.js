@@ -1,3 +1,4 @@
+import { loadReviews } from "./reviews.js";
 import { normalizeResults } from "./results.js";
 import { GAME_OVERRIDES } from "./game-overrides.js";
 
@@ -116,8 +117,8 @@ function normalizePlay(play) {
   const metadata = gameMetadata(gameId);
 
   const participants = getParticipants(play);
-  const cooperative = GAME_OVERRIDES[gameId]?.cooperative ?? asBoolean(game?.cooperative);
-  const results = normalizeResults(play, game, participants, cooperative);
+  const results = normalizeResults(play, game, participants);
+  const cooperative = results.cooperative;
 
   const weight = asNumber(metadata?.weight);
 
@@ -155,7 +156,7 @@ function normalizePlay(play) {
     playerCount: participants.length,
 
     winnerIds: participants
-      .filter(p => p.winner)
+      .filter(p => p.result === "win")
       .map(p => p.id),
 
     mechanics: uniqueStrings(
@@ -223,7 +224,12 @@ export async function loadData() {
 
   await loadMetadata();
 
-  store.plays = data.plays.filter(p => !asBoolean(p.ignored)).map(
+  await loadReviews();
+  rebuildPlays();
+  return store;
+}
+export function rebuildPlays(){
+  store.plays = store.raw.plays.filter(p => !asBoolean(p.ignored)).map(
     normalizePlay
   );
 

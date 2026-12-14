@@ -22,6 +22,7 @@ export function createStats() {
     wins: 0,
     losses: 0,
     known: 0,
+    neutral: 0,
 
     minutes: 0,
     timedPlays: 0,
@@ -71,6 +72,7 @@ export function addPlay(
     stats.competitive++;
   }
 
+  if (participant?.result === "neutral") stats.neutral++;
   if (participant?.result === "win") stats.wins++;
   if (participant?.result === "loss") stats.losses++;
   if (["win", "loss"].includes(participant?.result)) stats.known++;
@@ -93,7 +95,8 @@ export function summarize(stats) {
 
     losses: stats.losses,
     known: stats.known,
-    unknown: stats.plays - stats.known,
+    neutral: stats.neutral,
+    unknown: stats.plays - stats.known - stats.neutral,
     loserate: stats.known ? stats.losses / stats.known : null,
     winrate: stats.known
       ? stats.wins / stats.known
@@ -366,7 +369,7 @@ export function aggregateAdjustedWinrate(
       const stats = result.get(player.id);
 
       stats.plays++;
-      stats.wins += Number(player.winner);
+      stats.wins += Number(player.result === "win");
 
       stats.expectedWins += probability;
 

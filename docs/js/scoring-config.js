@@ -1,0 +1,1 @@
+export const SCORING_SETTINGS = Object.fromEntries(Array.from({length:15},(_,i)=>[i,{cooperative:i===0||i===7||i===8?null:(i>=4&&i<=6)||i>=12,scoring:i===0||i===7?null:i===8?'none':['highest','lowest','none'][(i<=6?i-1:i-9)%3],hasWinner:i<7}]));

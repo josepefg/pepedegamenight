@@ -183,9 +183,10 @@ export function applyFilters(
   );
 
   const auditPlays = baseBeforeQuality.filter(play => passesAdvancedFilters(play, f));
-  const excluded = new Set();
+  const excluded = new Set(baseBeforeQuality.filter(p=>p.results.review?.status=== "invalidated"));
   if (f.qualityMode === "noErrors" || f.qualityMode === "clean") {
     for (const issue of audit(baseBeforeQuality)) {
+      if (["validated","corrected"].includes(issue.status)) continue;
       if (issue.severity === "Erro" || (f.qualityMode === "clean" && issue.severity === "Alerta")) excluded.add(issue.play);
     }
   }

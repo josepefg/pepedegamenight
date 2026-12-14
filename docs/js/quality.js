@@ -1,3 +1,4 @@
+import { staleReview } from "./reviews.js";
 import { store } from './data.js';
 import { GAME_OVERRIDES } from './game-overrides.js';
 import { asBoolean, sid } from './utils.js';
@@ -6,21 +7,23 @@ export function audit(plays, source=store){
  const rows=[];
  for(const p of plays){
  const g=source.gamesById.get(p.gameId), raw=p.raw.playerScores||[], n=p.playerCount,k=p.winnerIds.length;
- const add=(type,severity,issue,fix)=>rows.push({play:p,type,severity,issue,fix});
+ const add=(type,severity,issue,fix)=>rows.push({play:p,type,severity,issue,fix,status:p.results.review?.issue===issue?p.results.review.status:"pending"});
  if(!g) add('integrity','Erro','Jogo inexistente','Revisar gameRefId.');
  if(!p.id||counts.get(p.id)>1) add('integrity','Erro','ID ausente ou duplicado','Revisar registros duplicados.');
  if(raw.length!==n||p.playerIds.some(id=>!source.playersById.has(id))) add('integrity','Erro','Participante duplicado ou inexistente','Revisar participantes.');
+ if(staleReview(p.raw)) add('result','Alerta','Revisão desatualizada','Revisar novamente.');
  if(!p.results.valid) add('result','Erro','Resultado indeterminado','Conferir vencedores no BGStats.');
  if(p.results.presumedLoss) add('result','Alerta','Derrota cooperativa presumida','Confirmar derrota coletiva.');
- if(GAME_OVERRIDES[p.gameId] && asBoolean(g?.cooperative)!==p.cooperative) add('classification','Exceção','Classificação corrigida pelo site','Corrigir cadastro no BGStats se aplicável.');
+ if(p.results.corrected) add('classification','Exceção','Classificação corrigida pelo site','Corrigir cadastro no BGStats se aplicável.');
  if(!p.cooperative&&k>1) add('multiple','Alerta','Múltiplos vencedores; fora do ajuste','Confirmar vitória compartilhada ou equipes.');
  if(p.results.teams){const teams=p.participants.map(x=>x.team);add('teams',teams.some(t=>!t)||new Set(teams).size<2?'Alerta':'Exceção','Partida em equipes; fora do ajuste','Conferir composição das equipes.');}
- if(!p.cooperative&&!p.results.teams&&p.participants.some(x=>x.rank>0&&((x.winner&&x.rank!==1)||(!x.winner&&x.rank===1)))) add('score','Alerta','Classificação diverge do vencedor','Conferir classificação e desempate.');
- if(g&&!asBoolean(g.noPoints)&&p.participants.some(x=>x.score==null)) add('score','Alerta','Pontuação ausente ou não numérica','Conferir se o jogo utiliza pontos.');
+ if(!p.results.neutral&&!p.cooperative&&!p.results.teams&&k>0&&!asBoolean(p.raw.manualWinner)&&p.participants.some(x=>x.rank>0&&((x.winner&&x.rank!==1)||(!x.winner&&x.rank===1)))) add('score','Alerta','Classificação diverge do vencedor','Conferir classificação e desempate.');
+ if(g&&p.results.scoring!=="none"&&p.participants.some(x=>x.score==null)) add('score','Alerta','Pontuação ausente ou não numérica','Conferir se o jogo utiliza pontos.');
  if(p.duration==null) add('duration','Alerta','Duração ausente','Conferir duração.');
  else if(p.duration>720||(g?.maxPlayTime>0&&p.duration>3*g.maxPlayTime)) add('duration','Alerta','Duração atípica','Conferir duração; partidas longas podem ser legítimas.');
  if(!p.hasMetadata) add('bgg','Alerta','Metadados BGG ausentes','Atualizar integração BGG.');
  }
+ for(const p of plays){const r=p.results.review;if(r&&!rows.some(x=>x.play===p&&x.issue===r.issue))rows.push({play:p,type:"result",severity:"Exceção",issue:r.issue,fix:r.reason,status:r.status});}
  return rows;
 }
 export function coverageForAward(a,plays,id,gameId){

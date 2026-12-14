@@ -356,7 +356,7 @@ function render() {
 
   const ctx = {
     ...result,
-    filters
+    filters, refresh: render
   };
 
   el("status").textContent =

@@ -101,6 +101,8 @@ export function renderPlayers(ctx) {
       numberColumn("Tempo total (h)", "totalHours", 1),
       numberColumn("Vitórias", "wins"),
       numberColumn("Derrotas", "losses"),
+      numberColumn("Neutras", "neutral"),
+      numberColumn("Desconhecidas", "unknown"),
       percentColumn("Loserate", "loserate"),
       percentColumn("Winrate", "winrate")
     ],
@@ -118,6 +120,7 @@ function gameDetails(rows) {
       { title: "Partidas", data: "plays" },
       { title: "Vitórias", data: "wins" },
       { title: "Derrotas", data: "losses" },
+      { title: "Neutras", data: "neutral" },
       { title: "Loserate", data: "loserate", format: pct },
       {
         title: "Winrate",
@@ -218,6 +221,8 @@ export function renderGamePlayer(ctx) {
       numberColumn("Partidas no jogo", "plays"),
       numberColumn("Vitórias no jogo", "wins"),
       numberColumn("Derrotas", "losses"),
+      numberColumn("Neutras", "neutral"),
+      numberColumn("Desconhecidas", "unknown"),
       percentColumn("Loserate", "loserate"),
       percentColumn("Winrate no jogo", "winrate"),
       numberColumn("Partidas total (jogador)", "totalPlays"),
@@ -225,6 +230,6 @@ export function renderGamePlayer(ctx) {
       numberColumn("Tempo médio (min)", "averageMinutes", 1)
     ],
 
-    order: [[7, "desc"]]
+    order: [[9, "desc"]]
   });
 }
