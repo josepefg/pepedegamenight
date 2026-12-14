@@ -1,4 +1,5 @@
-import {fetchPublication} from './publication.js?v=38';
+import {medalTable} from './medals.js?v=39';
+import {fetchPublication} from './publication.js?v=39';
 const root=document.getElementById('published');
 const node=(tag,t,p=root)=>{const n=document.createElement(tag);n.textContent=t;p.append(n);return n;};
 const format=(metric,v)=>['winrate','loserate'].includes(metric)?(v*100).toLocaleString('pt-BR',{maximumFractionDigits:2})+'%':v.toLocaleString('pt-BR',{maximumFractionDigits:2});
@@ -7,6 +8,7 @@ try {
  const seasons=[...d.seasons].sort((a,b)=>b.end.localeCompare(a.end)||b.publishedAt.localeCompare(a.publishedAt));
  if(!seasons.length)node('p','Nenhuma premiação publicada até o momento.');
  else {
+ const medalPanel=node('section','');medalPanel.className='panel';node('h2','Quadro de medalhas',medalPanel);const ml=node('label','Período ',medalPanel), ms=node('select','',ml);for(const [v,t] of [['all','Todas as temporadas'],...seasons.map(s=>[s.id,s.name])]){const o=node('option',t,ms);o.value=v;}const mc=node('select','',node('label',' Categoria ',medalPanel));for(const [v,t] of [['fame','Hall da Fama'],['shame','Hall da Vergonha']]){const o=node('option',t,mc);o.value=v;}const mt=node('select','',node('label',' Concorrente ',medalPanel));for(const [v,t] of [['individual','Individual'],['couple','Casal / solo']]){const o=node('option',t,mt);o.value=v;}const mb=node('div','',medalPanel);function drawMedals(){mb.replaceChildren();const {rows,incomplete,unclassified}=medalTable(ms.value==='all'?seasons:seasons.filter(s=>s.id===ms.value),mc.value,mt.value);if(incomplete||unclassified)node('p','Histórico parcial: republique temporadas antigas para completar pódios e tipos de concorrente.',mb);if(!rows.length){node('p','Nenhuma medalha disponível nesta seleção.',mb);return;}const wrap=node('div','',mb);wrap.className='table-scroll';const table=node('table','',wrap);table.className='detail-table';const head=node('tr','',node('thead','',table));for(const t of ['Pos.','Concorrente','🥇 Ouro','🥈 Prata','🥉 Bronze','Total'])node('th',t,head);const body=node('tbody','',table);for(const r of rows){const tr=node('tr','',body);for(const v of [r.rank,r.name,r.gold,r.silver,r.bronze,r.total])node('td',String(v),tr);}}ms.onchange=mc.onchange=mt.onchange=drawMedals;drawMedals();
  const controls=node('section','');controls.className='panel history-controls';
  const label=node('label','Temporada ',controls);const select=node('select','',label);
  for(const s of seasons){const o=node('option',`${s.name} (${s.start} a ${s.end})`,select);o.value=s.id;}
