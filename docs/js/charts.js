@@ -1,5 +1,5 @@
 
-import { section } from "./ui.js";
+import { section } from "./ui.js?v=40.1";
 
 const instances = [];
 

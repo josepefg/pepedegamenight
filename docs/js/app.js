@@ -1,11 +1,11 @@
 
 
-import { CONFIG } from "./config.js";
+import { CONFIG } from "./config.js?v=40.1";
 
 import {
   store,
   loadData
-} from "./data.js?v=35.2";
+} from "./data.js?v=40.1";
 
 import {
   filters,
@@ -13,27 +13,27 @@ import {
   updateFilters,
   applyFilters,
   getFilterOptions
-} from "./filters.js?v=35.2";
+} from "./filters.js?v=40.1";
 
 import {
   el,
   sid,
   asNumber
-} from "./utils.js";
+} from "./utils.js?v=40.1";
 
 import {
   clearView,
   notice
-} from "./ui.js";
+} from "./ui.js?v=40.1";
 
-import { clearCharts } from "./charts.js";
+import { clearCharts } from "./charts.js?v=40.1";
 
 import {
   renderPlays,
   renderPlayers,
   renderGames,
   renderGamePlayer
-} from "./views/general.js?v=35.2";
+} from "./views/general.js?v=40.1";
 
 import {
   renderMechanics,
@@ -41,18 +41,18 @@ import {
   renderCategories,
   renderCategoryPlayer,
   renderDesigners
-} from "./views/characteristics.js";
+} from "./views/characteristics.js?v=40.1";
 
 import {
   renderComplexity,
   renderRatings,
   renderAdjustedWinrate
-} from "./views/advanced.js";
+} from "./views/advanced.js?v=40.1";
 
 import {
   renderPlayerProfile,
   renderTimeline
-} from "./views/dashboards.js";
+} from "./views/dashboards.js?v=40.1";
 
 const VIEWS = {
   partidas: renderPlays,

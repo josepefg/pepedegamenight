@@ -1,7 +1,7 @@
 
-import { CONFIG } from "./config.js";
-import { el, escapeHTML, pct } from "./utils.js";
-import { metadataCoverage } from "./data.js?v=35.2";
+import { CONFIG } from "./config.js?v=40.1";
+import { el, escapeHTML, pct } from "./utils.js?v=40.1";
+import { metadataCoverage } from "./data.js?v=40.1";
 
 let table = null;
 
@@ -30,7 +30,7 @@ export function textColumn(title, data) {
     title,
     data,
     defaultContent: "—",
-    render: DataTable.render.text()
+    render: (value, type) => type === "display" ? escapeHTML(value ?? "—") : value
   };
 }
 
@@ -195,6 +195,26 @@ export function renderTable({
       ]
     : columns;
 
+  if (typeof globalThis.DataTable !== "function" || !globalThis.jQuery) {
+    wrapper.before(Object.assign(document.createElement("p"), {className:"notice", textContent:"Biblioteca de tabelas indisponível. Exibindo tabela básica com busca e ordenação."}));
+    const search = document.createElement("input"); search.type="search"; search.placeholder="Buscar registros"; search.setAttribute("aria-label","Buscar registros"); wrapper.before(search);
+    const head=node.createTHead().insertRow(), body=node.createTBody();
+    let sorting=order.map(x=>[...x]);
+    const value=(r,c)=>r[c.data];
+    const display=(r,c)=>c.render ? c.render(value(r,c),"display",r) : value(r,c);
+    const draw=()=>{
+      body.replaceChildren();
+      const q=search.value.toLocaleLowerCase("pt-BR");
+      const list=rows.filter(r=>columns.some(c=>String(value(r,c)??"").toLocaleLowerCase("pt-BR").includes(q))).sort((a,b)=>{
+        for(const [i,dir] of sorting){const x=value(a,columns[i]),y=value(b,columns[i]);const d=x==null? (y==null?0:1):y==null?-1:typeof x==="number"&&typeof y==="number"?x-y:String(x).localeCompare(String(y),"pt-BR",{numeric:true});if(d)return dir==="desc"?-d:d;}return 0;
+      });
+      for(const r of list){const tr=body.insertRow();if(details){const cell=tr.insertCell(),button=document.createElement("button");button.textContent="+";cell.append(button);let child;button.onclick=()=>{if(child){child.remove();child=null;button.textContent="+";}else{child=body.insertRow(tr.sectionRowIndex+1);const td=child.insertCell();td.colSpan=columns.length+1;td.append(details(r));button.textContent="−";}};}
+        for(const c of columns){const td=tr.insertCell();const v=display(r,c);const decoder=document.createElement("textarea");decoder.innerHTML=String(v??"—");td.textContent=decoder.value;}}
+    };
+    if(details)head.append(document.createElement("th"));
+    columns.forEach((c,i)=>{const th=document.createElement("th"),b=document.createElement("button");b.textContent=c.title;b.onclick=()=>{sorting=[[i,sorting[0]?.[0]===i&&sorting[0][1]==="asc"?"desc":"asc"]];draw();};th.append(b);head.append(th);});
+    search.oninput=draw;draw();return null;
+  }
   table = new DataTable(node, {
     data: rows,
     columns: finalColumns,

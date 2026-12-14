@@ -1,8 +1,8 @@
-import { loadReviews } from "./reviews.js";
-import { normalizeResults } from "./results.js?v=35.2";
-import { GAME_OVERRIDES } from "./game-overrides.js";
+import { loadReviews } from "./reviews.js?v=40.1";
+import { normalizeResults } from "./results.js?v=40.1";
+import { GAME_OVERRIDES } from "./game-overrides.js?v=40.1";
 
-import { CONFIG } from "./config.js";
+import { CONFIG } from "./config.js?v=40.1";
 
 import {
   sid,
@@ -16,7 +16,7 @@ import {
   yearOf,
   monthOf,
   quarterOf
-} from "./utils.js";
+} from "./utils.js?v=40.1";
 
 export const store = {
   raw: null,
@@ -36,7 +36,8 @@ export const store = {
 
 async function fetchJSON(path) {
   const response = await fetch(path, {
-    cache: "no-store"
+    cache: "no-store",
+    signal: AbortSignal.timeout(30000)
   });
 
   if (!response.ok) {
@@ -198,7 +199,7 @@ export async function loadData() {
     CONFIG.paths.bgstats
   );
 
-  if (!Array.isArray(data?.plays)) {
+  if (![data?.plays, data?.players, data?.games, data?.locations].every(Array.isArray)) {
     throw new Error(
       "Exportação BGStats inválida"
     );

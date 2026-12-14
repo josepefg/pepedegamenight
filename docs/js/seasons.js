@@ -1,10 +1,10 @@
-import {buildFrozen,validateFrozen} from './frozen-results.js?v=35.2';
-import { store } from './data.js?v=35.2';
-import { eligibility, validateEligibility } from './eligibility.js?v=35.2';
-import { couples, validateCouples } from './couples.js';
+import {buildFrozen,validateFrozen} from './frozen-results.js?v=40.1';
+import { store } from './data.js?v=40.1';
+import { eligibility, validateEligibility } from './eligibility.js?v=40.1';
+import { couples, validateCouples } from './couples.js?v=40.1';
 
-import { applyFilters } from './filters.js?v=35.2';
-import { CONFIG } from './config.js';
+import { applyFilters } from './filters.js?v=40.1';
+import { CONFIG } from './config.js?v=40.1';
 const KEY='game-time-seasons-v1';
 export let seasons={version:1,selectedId:null,seasons:[]};
 export let seasonWarning='';

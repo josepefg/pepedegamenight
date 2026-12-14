@@ -1,7 +1,7 @@
-import { isEligible } from '../docs/js/eligibility.js?v=34.3';
-import { couples } from '../docs/js/couples.js';
-import { aggregatePlayers, aggregateAdjustedWinrate, aggregateGames, summarize } from '../docs/js/statistics.js';
-import { playerName, gameName } from '../docs/js/data.js?v=35.2';
+import { isEligible } from '../docs/js/eligibility.js?v=40.1';
+import { couples } from '../docs/js/couples.js?v=40.1';
+import { aggregatePlayers, aggregateAdjustedWinrate, aggregateGames, summarize } from '../docs/js/statistics.js?v=40.1';
+import { playerName, gameName } from '../docs/js/data.js?v=40.1';
 export function streaks(plays,id) {
  let winStreak=0,lossStreak=0,w=0,l=0;
  for(const p of [...plays].sort((a,b)=>a.dateTime.localeCompare(b.dateTime)||a.id.localeCompare(b.id))) {

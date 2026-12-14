@@ -1,7 +1,7 @@
-import { couples, coupleWarning, saveCouple, saveCouples, resetLocalCouples } from '../couples.js';
-import { store, playerName } from '../data.js?v=35.2';
-import { notice } from '../ui.js';
-import { el } from '../utils.js';
+import { couples, coupleWarning, saveCouple, saveCouples, resetLocalCouples } from '../couples.js?v=40.1';
+import { store, playerName } from '../data.js?v=40.1';
+import { notice } from '../ui.js?v=40.1';
+import { el } from '../utils.js?v=40.1';
 export function renderCouples(){
  const root=el('viewContent');let editing=null;
  const node=(tag,text,parent)=>{const n=document.createElement(tag);if(text)n.textContent=text;parent?.append(n);return n;};

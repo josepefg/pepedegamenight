@@ -3,7 +3,7 @@ import {
   store,
   playerName,
   gameName
-} from "../data.js?v=35.2";
+} from "../data.js?v=40.1";
 
 import {
   aggregatePlayers,
@@ -17,28 +17,28 @@ import {
   summarize,
   createStats,
   addPlay
-} from "../statistics.js";
+} from "../statistics.js?v=40.1";
 
-import { CONFIG } from "../config.js";
+import { CONFIG } from "../config.js?v=40.1";
 
 import {
   el,
   pct,
   mean
-} from "../utils.js";
+} from "../utils.js?v=40.1";
 
 import {
   metricCards,
   notice,
   section,
   formatNumber
-} from "../ui.js";
+} from "../ui.js?v=40.1";
 
 import {
   createChart,
   rankingChart,
   clearCharts
-} from "../charts.js";
+} from "../charts.js?v=40.1";
 
 let selectedPlayer = "";
 let selectedPeriod = "year";

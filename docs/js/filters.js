@@ -1,10 +1,10 @@
-import { audit } from "./quality.js?v=35.2";
+import { audit } from "./quality.js?v=40.1";
 
-import { CONFIG } from "./config.js";
+import { CONFIG } from "./config.js?v=40.1";
 
 import {
   matchesSelection
-} from "./utils.js";
+} from "./utils.js?v=40.1";
 
 export const filters = structuredClone(
   CONFIG.defaults

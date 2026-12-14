@@ -1,11 +1,11 @@
-import {registry,validateAwards,saveAwards,defaults} from '../award-registry.js?v=35.2';
-import {makeZip} from '../zip-export.js';
-import {store,metadataCoverage} from '../data.js?v=35.2';
-import {reviews,validate as validateReviews,importReviews} from '../reviews.js';
-import {couples,validateCouples,saveCouples} from '../couples.js';
-import {eligibility,validateEligibility,saveEligibility} from '../eligibility.js?v=35.2';
-import {seasons,validateSeasons,saveSeasons} from '../seasons.js?v=35.2';
-import {simpleTable,notice} from '../ui.js';
+import {registry,validateAwards,saveAwards,defaults} from '../award-registry.js?v=40.1';
+import {makeZip} from '../zip-export.js?v=40.1';
+import {store,metadataCoverage} from '../data.js?v=40.1';
+import {reviews,validate as validateReviews,importReviews} from '../reviews.js?v=40.1';
+import {couples,validateCouples,saveCouples} from '../couples.js?v=40.1';
+import {eligibility,validateEligibility,saveEligibility} from '../eligibility.js?v=40.1';
+import {seasons,validateSeasons,saveSeasons} from '../seasons.js?v=40.1';
+import {simpleTable,notice} from '../ui.js?v=40.1';
 const sources=()=>[
  ['reviews.json','Revisões',reviews,validateReviews,importReviews,'game-time-reviews-v1'],
  ['couples.json','Casais e solo',couples,validateCouples,saveCouples,'game-time-couples-v1'],
