@@ -1,5 +1,5 @@
 import {filterAward} from './award-rules.js';
-import { isEligible } from './eligibility.js?v=34';
+import { isEligible } from './eligibility.js?v=34.2';
 import { couples } from './couples.js';
 import { aggregatePlayers, aggregateAdjustedWinrate, aggregateGames, summarize } from './statistics.js';
 import { playerName, gameName } from './data.js';
@@ -13,7 +13,8 @@ export function streaks(plays,id) {
  }
  return {winStreak,lossStreak};
 }
-export function awardRanking(award,plays,min=0,competition={}) {
+export function awardRanking(award,plays,min=0,competition={},diagnostics=null) {
+ const reject=(name,reason)=>diagnostics?.push({name,reason});
  const eligiblePlayer=competition.isEligible??isEligible;
  const registry=competition.couples??couples;
  plays=filterAward(award,plays);
@@ -25,6 +26,7 @@ export function awardRanking(award,plays,min=0,competition={}) {
  const collect=(subset,context='')=>[...aggregatePlayers(subset)].map(([id,s])=>({playerId:id,player:playerName(id),context,...summarize(s),...streaks(subset,id),...extra(subset,id)}));
  if(award.scope==='adjusted') rows=aggregateAdjustedWinrate(selected).rows.map(r=>({...r,known:r.plays}));
  else if(award.scope==='game') {for(const [id] of aggregateGames(selected)) rows.push(...collect(selected.filter(p=>p.gameId===id),gameName(id)).map(r=>({...r,gameId:id})));}
+ else if(['mechanic','category'].includes(award.scope)){const field=award.scope==='mechanic'?'mechanics':'categories';for(const key of new Set(selected.flatMap(p=>p[field])))rows.push(...collect(selected.filter(p=>p[field].includes(key)),key));}
  else if(award.scope==='opponent') {
   const map=new Map();
   for(const p of selected.filter(p=>!p.results.teams)) for(const loser of p.participants.filter(x=>x.result==='loss')) for(const winner of p.participants.filter(x=>x.result==='win')) {
@@ -38,10 +40,12 @@ export function awardRanking(award,plays,min=0,competition={}) {
   const eligible=r=>r&&sample(r)>=award.minPlays&&Number.isFinite(r[metric]);
   const grouped=[];
   for(const c of registry.couples.filter(c=>c.active&&c.playerIds.every(eligiblePlayer)&&(c.type!=='solo'||award.allowSolo!==false))){
-   const members=c.playerIds.map(id=>byId.get(id));
-   if(!members.every(eligible)||!c.playerIds.every(id=>(totals.get(id)?.plays||0)>=min))continue;
-   const values=members.map(r=>metric==='totalHours'?selected.filter(p=>p.playerIds.includes(r.playerId)).reduce((n,p)=>n+(p.duration??0),0)/60:r[metric]);
-   let value;switch(award.aggregation){case 'min':value=Math.min(...values);break;case 'max':value=Math.max(...values);break;case 'avg':value=values.reduce((a,b)=>a+b,0)/values.length;break;case 'sum':value=values.reduce((a,b)=>a+b,0);break;default:throw Error('Agregação não suportada');}
+   const subset=award.participation==='together'?selected.filter(p=>c.playerIds.every(id=>p.playerIds.includes(id))):selected;
+   const memberMap=award.participation==='together'?new Map(collect(subset).map(r=>[r.playerId,r])):byId;
+   const members=c.playerIds.map(id=>memberMap.get(id));
+   if(!members.every(eligible)||!c.playerIds.every(id=>(totals.get(id)?.plays||0)>=min)){reject(c.name,'Amostra insuficiente ou indicador indisponível');continue;}
+   const values=members.map(r=>metric==='totalHours'?subset.filter(p=>p.playerIds.includes(r.playerId)).reduce((n,p)=>n+(p.duration??0),0)/60:r[metric]);
+   let value;switch(award.aggregation){case 'min':value=Math.min(...values);break;case 'max':value=Math.max(...values);break;case 'avg':value=values.reduce((a,b)=>a+b,0)/values.length;break;case 'sum':value=values.reduce((a,b)=>a+b,0);break;case 'combined':value=members.reduce((n,r)=>n+r[award.metric==='winrate'?'wins':'losses'],0)/members.reduce((n,r)=>n+r.known,0);break;case 'union':case 'intersection':{const sets=c.playerIds.map(id=>new Set(subset.filter(p=>p.playerIds.includes(id)).flatMap(p=>({uniqueGames:[p.gameId],mechanicsCount:p.mechanics,categoriesCount:p.categories,days:p.date?[p.date]:[],opponents:p.playerIds.filter(x=>x!==id)})[metric])));value=award.aggregation==='union'?new Set(sets.flatMap(x=>[...x])).size:[...sets[0]].filter(x=>sets.every(t=>t.has(x))).length;break;}default:throw Error('Agregação não suportada');}
    if(value<=0&&award.direction!=='asc')continue;
    grouped.push({player:c.name,playerIds:c.playerIds,context:members.map((r,i)=>`${r.player}: ${Number(values[i].toFixed(2)).toLocaleString('pt-BR')}`).join(' / '),value});
   }
@@ -49,6 +53,7 @@ export function awardRanking(award,plays,min=0,competition={}) {
  }
  const totals=aggregatePlayers(plays);
  const metric=award.metric;
+ for(const r of rows){if(!eligiblePlayer(r.playerId))reject(r.player,'Inelegível');else if((totals.get(r.playerId)?.plays||0)<min||sample(r)<award.minPlays)reject(r.player,'Amostra insuficiente');else if(!Number.isFinite(r[metric]))reject(r.player,'Indicador indisponível');}
  rows=rows.filter(r=> eligiblePlayer(r.playerId) && (totals.get(r.playerId)?.plays||0)>=min && sample(r)>=award.minPlays && Number.isFinite(r[metric]) && (r[metric]>0||award.direction==='asc'));
  rows.sort((a,b)=>(award.direction==='asc'?1:-1)*(a[metric]-b[metric])||a.player.localeCompare(b.player));
  let rank=0,previous;return rows.map((r,i)=>{if(r[metric]!==previous)rank=i+1;previous=r[metric];return {...r,rank,value:r[metric]};});
