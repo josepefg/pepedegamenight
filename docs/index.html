@@ -1,43 +1,455 @@
-<!doctype html>
-<html lang="pt-BR">
+
+<!DOCTYPE html>
+<html lang="pt-BR" data-bs-theme="dark">
+
 <head>
-  <meta charset="utf-8" />
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
   <title>Game Time – Estatísticas</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="icon" href="./favicon.ico">
-  <link rel="stylesheet" href="https://cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css">
-  <link rel="stylesheet" href="style.css?v=1">
+
+  <link
+    rel="icon"
+    href="./favicon.ico"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="./style.css?v=20"
+  >
 </head>
+
 <body>
-<main class="wrap">
-  <h1>Game Time – Estatísticas</h1>
-  <div class="toolbar">
-    <div class="tabs" style="flex-wrap:wrap">
-      <button id="btnPartidas" class="btn">Partidas</button>
-      <button id="btnJogadores" class="btn active">Jogadores</button>
-      <button id="btnJogos" class="btn">Jogos</button>
-      <button id="btnJogoJogador" class="btn">Jogo x Jogador</button>
-      <button id="btnMecanicas" class="btn">Mecânicas</button>
-      <button id="btnMecanicaJogador" class="btn">Mecânicas x Jogador</button>
+
+  <main class="app-container">
+
+    <header class="app-header">
+
+      <div class="brand">
+
+        <img
+          src="./favicon.ico"
+          alt=""
+          class="brand-icon"
+        >
+
+        <div>
+          <h1>Game Time</h1>
+          <p>Estatísticas de Board Games</p>
+        </div>
+
+      </div>
+
+      <span
+        id="metadataStatus"
+        class="metadata-status"
+      >
+        Carregando...
+      </span>
+
+    </header>
+
+    <!-- NAVEGAÇÃO -->
+
+    <nav
+      id="mainNavigation"
+      class="main-navigation"
+      aria-label="Grupos de análises"
+    ></nav>
+
+    <nav
+      id="subNavigation"
+      class="sub-navigation"
+      aria-label="Abas de análises"
+    ></nav>
+
+    <!-- FILTROS -->
+
+    <section
+      id="filtersPanel"
+      class="filters-panel"
+    >
+
+      <div class="filter-heading">
+
+        <h2>Filtros</h2>
+
+        <div class="filter-actions">
+
+          <button
+            id="btnDefaults"
+            type="button"
+            class="secondary-btn"
+          >
+            Restaurar padrão
+          </button>
+
+          <button
+            id="btnClear"
+            type="button"
+            class="secondary-btn"
+          >
+            Limpar filtros
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="filters-grid">
+
+        <div class="filter-field">
+
+          <label for="fYear">Ano</label>
+
+          <select
+            id="fYear"
+            multiple
+            size="3"
+          ></select>
+
+        </div>
+
+        <div class="filter-field">
+
+          <label for="fLocation">Local</label>
+
+          <select
+            id="fLocation"
+            multiple
+            size="3"
+          ></select>
+
+        </div>
+
+        <div class="filter-field">
+
+          <label for="fPlayers">Jogadores</label>
+
+          <select
+            id="fPlayers"
+            multiple
+            size="3"
+          ></select>
+
+          <div class="inline-options">
+
+            <label>
+              <input
+                type="radio"
+                name="plMode"
+                value="OR"
+                checked
+              >
+              OU
+            </label>
+
+            <label>
+              <input
+                type="radio"
+                name="plMode"
+                value="AND"
+              >
+              E
+            </label>
+
+          </div>
+
+        </div>
+
+        <div class="filter-field">
+
+          <label>Tipo de jogo</label>
+
+          <label class="checkbox-option">
+            <input
+              type="checkbox"
+              id="fIncludeCompetitive"
+              checked
+            >
+            Competitivos
+          </label>
+
+          <label class="checkbox-option">
+            <input
+              type="checkbox"
+              id="fIncludeCoop"
+              checked
+            >
+            Cooperativos
+          </label>
+
+        </div>
+
+        <div class="filter-field">
+
+          <label for="fMinPlays">
+            Mínimo de partidas
+          </label>
+
+          <input
+            id="fMinPlays"
+            type="number"
+            min="0"
+            step="1"
+            value="0"
+          >
+
+        </div>
+
+      </div>
+
+      <p class="filter-help">
+        Nenhuma seleção equivale a todos.
+        Utilize Ctrl ou Shift para selecionar múltiplos itens.
+      </p>
+
+      <!-- FILTROS AVANÇADOS -->
+
+      <details class="advanced-filters">
+
+        <summary>Filtros avançados</summary>
+
+        <div class="filters-grid">
+
+          <div class="filter-field">
+
+            <label for="fMechanics">Mecânicas</label>
+
+            <select
+              id="fMechanics"
+              multiple
+              size="5"
+            ></select>
+
+            <div class="inline-options">
+
+              <label>
+                <input
+                  type="radio"
+                  name="mechMode"
+                  value="OR"
+                  checked
+                >
+                OU
+              </label>
+
+              <label>
+                <input
+                  type="radio"
+                  name="mechMode"
+                  value="AND"
+                >
+                E
+              </label>
+
+            </div>
+
+          </div>
+
+          <div class="filter-field">
+
+            <label for="fCategories">Categorias</label>
+
+            <select
+              id="fCategories"
+              multiple
+              size="5"
+            ></select>
+
+            <div class="inline-options">
+
+              <label>
+                <input
+                  type="radio"
+                  name="catMode"
+                  value="OR"
+                  checked
+                >
+                OU
+              </label>
+
+              <label>
+                <input
+                  type="radio"
+                  name="catMode"
+                  value="AND"
+                >
+                E
+              </label>
+
+            </div>
+
+          </div>
+
+          <div class="filter-field">
+
+            <label for="fDesigners">Designers</label>
+
+            <select
+              id="fDesigners"
+              multiple
+              size="5"
+            ></select>
+
+          </div>
+
+          <div class="filter-field">
+
+            <label for="fGames">Jogos</label>
+
+            <select
+              id="fGames"
+              multiple
+              size="5"
+            ></select>
+
+          </div>
+
+          <div class="filter-field">
+
+            <label for="fMinWeight">
+              Complexidade mínima
+            </label>
+
+            <input
+              id="fMinWeight"
+              type="number"
+              min="1"
+              max="5"
+              step="0.1"
+              placeholder="1,0"
+            >
+
+            <label for="fMaxWeight">
+              Complexidade máxima
+            </label>
+
+            <input
+              id="fMaxWeight"
+              type="number"
+              min="1"
+              max="5"
+              step="0.1"
+              placeholder="5,0"
+            >
+
+          </div>
+
+          <div class="filter-field">
+
+            <label for="fMinRating">
+              Rating mínimo BGG
+            </label>
+
+            <input
+              id="fMinRating"
+              type="number"
+              min="0"
+              max="10"
+              step="0.1"
+              placeholder="Todos"
+            >
+
+          </div>
+
+          <div class="filter-field">
+
+            <label for="fMinPlayers">
+              Mín. jogadores na partida
+            </label>
+
+            <input
+              id="fMinPlayers"
+              type="number"
+              min="1"
+              step="1"
+              placeholder="Todos"
+            >
+
+            <label for="fMaxPlayers">
+              Máx. jogadores na partida
+            </label>
+
+            <input
+              id="fMaxPlayers"
+              type="number"
+              min="1"
+              step="1"
+              placeholder="Todos"
+            >
+
+          </div>
+
+        </div>
+
+      </details>
+
+    </section>
+
+    <!-- CONTEÚDO -->
+
+    <div class="view-heading">
+
+      <h2 id="viewTitle"></h2>
+
+      <span
+        id="status"
+        role="status"
+      >
+        Carregando...
+      </span>
+
     </div>
-    <div class="filters">
-      <div class="group"><label class="lbl" for="fLocation">Local</label><select id="fLocation" class="sel" multiple size="1"></select></div>
-      <div class="group"><label class="lbl" for="fYear">Ano</label><select id="fYear" class="sel"><option value="">Todos</option></select></div>
-      <div class="group"><label class="lbl" for="fPlayers">Jogadores</label><select id="fPlayers" class="sel" multiple size="1"></select><div class="tog"><label><input type="radio" name="plMode" value="OR" checked> OU</label><label><input type="radio" name="plMode" value="AND"> E</label></div></div>
-      <div class="group"><label class="lbl">Tipo de jogo</label><div class="row" style="gap:14px"><label class="tog" style="gap:8px"><input id="fIncludeCompetitive" type="checkbox" checked> Competitivos</label><label class="tog" style="gap:8px"><input id="fIncludeCoop" type="checkbox" checked> Cooperativos</label></div></div>
-      <div class="group"><label class="lbl" for="fMechanics">Mecânicas</label><select id="fMechanics" class="sel" multiple size="1" disabled></select><div class="tog"><label><input type="radio" name="mechMode" value="OR" checked disabled> OU</label><label><input type="radio" name="mechMode" value="AND" disabled> E</label></div></div>
-      <div class="group"><label class="lbl" for="fMinPlays">Mín. partidas</label><input id="fMinPlays" class="num" type="number" min="0" step="1" placeholder="ex: 10"></div>
-      <div class="group actions"><button id="btnClear" class="btn">Limpar filtros</button></div>
-    </div>
-    <span id="status" class="status">Carregando…</span>
-  </div>
-  <p id="mechanicsNotice" role="status" hidden></p>
-  <table id="tabela" class="display" style="width:100%"></table>
-  <footer style="margin-top:20px"><small>Metadados: <a href="https://boardgamegeek.com/">BoardGameGeek</a></small></footer>
-</main>
-<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-<script src="https://cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
-<script src="app.js?v=13"></script>
-<script src="mechanics.js?v=1"></script>
+
+    <div id="viewContent"></div>
+
+    <!-- RODAPÉ -->
+
+    <footer class="app-footer">
+
+      <span>
+        Game Time · Dados exportados do BGStats
+      </span>
+
+      <span>
+        Metadados:
+        <a
+          href="https://boardgamegeek.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          BoardGameGeek
+        </a>
+      </span>
+
+    </footer>
+
+  </main>
+
+  <!-- BIBLIOTECAS -->
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <script src="https://cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+
+  <!-- APLICAÇÃO -->
+
+  <script
+    type="module"
+    src="./js/app.js?v=20"
+  ></script>
+
 </body>
 </html>
