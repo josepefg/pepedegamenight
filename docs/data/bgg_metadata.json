@@ -19967,6 +19967,42 @@
     "weight": 1.6667,
     "year_published": 2025
   },
+  "451648": {
+    "bayesian_rating": 0.0,
+    "bgg_id": 451648,
+    "categories": [
+      "Card Game",
+      "Humor",
+      "Party Game"
+    ],
+    "designers": [
+      "Otaviano Barneschi Filho"
+    ],
+    "image": "https://cf.geekdo-images.com/2Pa2YXVMDcfcKIKLVrLlsg__original/img/ilA7wInB8tsgpqpXDqH0amntq4E=/0x0/filters:format(jpeg)/pic9026642.jpg",
+    "max_players": 8,
+    "max_playtime": 20,
+    "mechanics": [
+      "Predictive Bid",
+      "Score-and-Reset Game",
+      "Take That",
+      "Trick-taking",
+      "Turn Order: Progressive"
+    ],
+    "min_players": 3,
+    "min_playtime": 15,
+    "name": "BugÔ",
+    "playing_time": 20,
+    "publishers": [
+      "Bucaneiros Jogos"
+    ],
+    "rank": null,
+    "rating": 7.23913,
+    "thumbnail": "https://cf.geekdo-images.com/2Pa2YXVMDcfcKIKLVrLlsg__small/img/FqTdDNTfL-aAAJAjLp0ze_q5ji8=/fit-in/200x150/filters:strip_icc()/pic9026642.jpg",
+    "updated_at": "2026-12-14T18:25:35.934585+00:00",
+    "users_rated": 23,
+    "weight": 1.0,
+    "year_published": 2025
+  },
   "451663": {
     "bayesian_rating": 0.0,
     "bgg_id": 451663,
@@ -20338,6 +20374,37 @@
     "weight": 0.0,
     "year_published": 2025
   },
+  "467449": {
+    "bayesian_rating": 0.0,
+    "bgg_id": 467449,
+    "categories": [
+      "Card Game",
+      "Expansion for Base-game",
+      "Humor",
+      "Party Game"
+    ],
+    "designers": [
+      "Otaviano Barneschi Filho"
+    ],
+    "image": "https://cf.geekdo-images.com/tLWOAesMFZGpb1p3livbgA__original/img/-dNLxdxT2m-LSf9eMToPQavQqKE=/0x0/filters:format(jpeg)/pic9485174.jpg",
+    "max_players": 8,
+    "max_playtime": 0,
+    "mechanics": [],
+    "min_players": 3,
+    "min_playtime": 0,
+    "name": "BugÔ: Mini Expansion",
+    "playing_time": 0,
+    "publishers": [
+      "Bucaneiros Jogos"
+    ],
+    "rank": null,
+    "rating": 0.0,
+    "thumbnail": "https://cf.geekdo-images.com/tLWOAesMFZGpb1p3livbgA__small/img/wVeG2E7c2iAClmyr3AtVveNhDl0=/fit-in/200x150/filters:strip_icc()/pic9485174.jpg",
+    "updated_at": "2026-12-14T18:25:35.934636+00:00",
+    "users_rated": 0,
+    "weight": 0.0,
+    "year_published": 2025
+  },
   "469673": {
     "bayesian_rating": 5.76236,
     "bgg_id": 469673,
@@ -20371,6 +20438,40 @@
     "updated_at": "2026-12-14T17:56:19.839139+00:00",
     "users_rated": 281,
     "weight": 2.0,
+    "year_published": 2026
+  },
+  "472110": {
+    "bayesian_rating": 0.0,
+    "bgg_id": 472110,
+    "categories": [
+      "Card Game",
+      "Deduction",
+      "Expansion for Base-game",
+      "Music",
+      "Party Game"
+    ],
+    "designers": [],
+    "image": "https://cf.geekdo-images.com/no6V09fKXgVatPdk0I0tOg__original/img/Bfd11libuyNQY1orfgSIVkAxmsM=/0x0/filters:format(png)/pic9627280.png",
+    "max_players": 20,
+    "max_playtime": 45,
+    "mechanics": [
+      "Acting",
+      "Deduction",
+      "Singing"
+    ],
+    "min_players": 4,
+    "min_playtime": 15,
+    "name": "LaLaLa: Expansão Rock",
+    "playing_time": 45,
+    "publishers": [
+      "Party Games Brasil"
+    ],
+    "rank": null,
+    "rating": 8.16667,
+    "thumbnail": "https://cf.geekdo-images.com/no6V09fKXgVatPdk0I0tOg__small/img/067Pyo7c-s_8Nk0rDBtxIfKazIw=/fit-in/200x150/filters:strip_icc()/pic9627280.png",
+    "updated_at": "2026-12-14T18:25:35.934664+00:00",
+    "users_rated": 3,
+    "weight": 0.0,
     "year_published": 2026
   },
   "479034": {
