@@ -1,3 +1,4 @@
+import { renderFame, renderShame, renderQuality } from "./views/awards.js";
 
 import { CONFIG } from "./config.js";
 
@@ -54,6 +55,7 @@ import {
 } from "./views/dashboards.js";
 
 const VIEWS = {
+  fama: renderFame, vergonha: renderShame, qualidade: renderQuality,
   partidas: renderPlays,
   jogadores: renderPlayers,
   jogos: renderGames,

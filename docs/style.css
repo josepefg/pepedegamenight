@@ -629,3 +629,7 @@ table.dataTable tbody tr:hover {
     font-size: 19px;
   }
 }
+.award-card { border: 1px solid #475569; border-radius: 12px; padding: 18px; margin: 12px 0; }
+.award-card h3 { color: #eab308; margin: 0 0 8px; }
+.award-card details { margin-top: 12px; }
+.award-card summary { cursor: pointer; }

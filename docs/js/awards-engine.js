@@ -1,0 +1,31 @@
+import { aggregatePlayers, aggregateAdjustedWinrate, aggregateGames, summarize } from './statistics.js';
+import { playerName, gameName } from './data.js';
+export function streaks(plays,id) {
+ let winStreak=0,lossStreak=0,w=0,l=0;
+ for(const p of [...plays].sort((a,b)=>a.dateTime.localeCompare(b.dateTime)||a.id.localeCompare(b.id))) {
+  const r=p.participants.find(x=>x.id===id)?.result;
+  if(!r) continue;
+  w=r==='win'?w+1:0; l=r==='loss'?l+1:0;
+  winStreak=Math.max(w,winStreak); lossStreak=Math.max(l,lossStreak);
+ }
+ return {winStreak,lossStreak};
+}
+export function awardRanking(award,plays,min=0) {
+ const competitive=plays.filter(p=>!p.cooperative&&p.playerCount>=2);
+ const selected=award.scope==='cooperative'?plays.filter(p=>p.cooperative&&p.playerCount>=2):award.scope==='all'?plays:competitive;
+ let rows=[];
+ const collect=(subset,context='')=>[...aggregatePlayers(subset)].map(([id,s])=>({playerId:id,player:playerName(id),context,...summarize(s),...streaks(subset,id)}));
+ if(award.scope==='adjusted') rows=aggregateAdjustedWinrate(selected).rows.map(r=>({...r,known:r.plays}));
+ else if(award.scope==='game') {for(const [id] of aggregateGames(selected)) rows.push(...collect(selected.filter(p=>p.gameId===id),gameName(id)));}
+ else if(award.scope==='opponent') {
+  const map=new Map();
+  for(const p of selected.filter(p=>!p.results.teams)) for(const loser of p.participants.filter(x=>x.result==='loss')) for(const winner of p.participants.filter(x=>x.result==='win')) {
+   const key=JSON.stringify([loser.id,winner.id]); const r=map.get(key)||{playerId:loser.id,player:playerName(loser.id),context:playerName(winner.id),losses:0,plays:0,known:0};r.losses++;r.plays++;r.known++;map.set(key,r);
+  } rows=[...map.values()];
+ } else rows=collect(selected);
+ const totals=aggregatePlayers(plays);
+ const metric=award.metric;
+ rows=rows.filter(r=> (totals.get(r.playerId)?.plays||0)>=min && (metric==='averageWeight'?r.weightCoverage:['winrate','loserate','wins','losses','winStreak','lossStreak','performanceIndex','lossIndex'].includes(metric)?r.known:r.plays)>=award.minPlays && Number.isFinite(r[metric]) && r[metric]>0);
+ rows.sort((a,b)=>(award.direction==='asc'?1:-1)*(a[metric]-b[metric])||a.player.localeCompare(b.player));
+ let rank=0,previous;return rows.map((r,i)=>{if(r[metric]!==previous)rank=i+1;previous=r[metric];return {...r,rank,value:r[metric]};});
+}

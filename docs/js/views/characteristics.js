@@ -45,6 +45,8 @@ function playerDetails(rows) {
       { title: "Partidas", data: "plays" },
       { title: "Jogos diferentes", data: "uniqueGames" },
       { title: "Vitórias", data: "wins" },
+      { title: "Derrotas", data: "losses" },
+      { title: "Loserate", data: "loserate", format: pct },
       {
         title: "Winrate",
         data: "winrate",
@@ -134,6 +136,8 @@ export function renderCharacteristics(
         numberColumn("Partidas", "plays"),
         numberColumn("Jogos diferentes", "uniqueGames"),
         numberColumn("Vitórias", "wins"),
+      numberColumn("Derrotas", "losses"),
+      percentColumn("Loserate", "loserate"),
         percentColumn("Winrate", "winrate"),
         numberColumn("Tempo (h)", "totalHours", 1),
         numberColumn("Partidas total", "totalPlays"),

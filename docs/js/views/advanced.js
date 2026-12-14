@@ -79,9 +79,9 @@ export function renderComplexity(ctx) {
           plays: playerStats?.plays ?? 0,
           wins: playerStats?.wins ?? 0,
 
-          winrate: playerStats?.plays
-            ? playerStats.wins / playerStats.plays
-            : null
+          losses: playerStats?.losses ?? 0,
+          loserate: playerStats?.known ? playerStats.losses / playerStats.known : null,
+          winrate: playerStats?.known ? playerStats.wins / playerStats.known : null
         };
       });
 
@@ -96,6 +96,8 @@ export function renderComplexity(ctx) {
       numberColumn("Partidas com weight", "plays"),
       numberColumn("Partidas total", "totalPlays"),
       numberColumn("Complexidade média", "averageWeight", 2),
+      numberColumn("Derrotas", "losses"),
+      percentColumn("Loserate", "loserate"),
       numberColumn("Mediana", "medianWeight", 2),
       numberColumn("Mínima", "minWeight", 2),
       numberColumn("Máxima", "maxWeight", 2),
@@ -112,6 +114,8 @@ export function renderComplexity(ctx) {
         { title: "Complexidade", data: "band" },
         { title: "Partidas", data: "plays" },
         { title: "Vitórias", data: "wins" },
+      { title: "Derrotas", data: "losses" },
+      { title: "Loserate", data: "loserate", format: pct },
         {
           title: "Winrate",
           data: "winrate",
@@ -285,7 +289,7 @@ export function renderAdjustedWinrate(ctx) {
   notice(
     "Índice 100 representa o desempenho esperado sob chances iguais. " +
     "O Z-score é exploratório e não controla a habilidade dos adversários " +
-    "nem identifica todos os jogos em equipe."
+    "e exclui jogos em equipe identificados."
   );
 
   renderTable({
@@ -296,6 +300,11 @@ export function renderAdjustedWinrate(ctx) {
       numberColumn("Partidas elegíveis", "plays"),
       numberColumn("Partidas total", "totalPlays"),
       numberColumn("Vitórias", "wins"),
+      numberColumn("Derrotas", "losses"),
+      percentColumn("Loserate", "loserate"),
+      numberColumn("Derrotas esperadas", "expectedLosses", 2),
+      percentColumn("Loserate esperado", "expectedLoserate"),
+      numberColumn("Índice de derrotas", "lossIndex", 1),
       numberColumn("Vitórias esperadas", "expectedWins", 2),
       percentColumn("Winrate real", "actualWinrate"),
       percentColumn("Winrate esperado", "expectedWinrate"),
@@ -305,7 +314,7 @@ export function renderAdjustedWinrate(ctx) {
       textColumn("Classificação", "classification")
     ],
 
-    order: [[8, "desc"]]
+    order: [[13, "desc"]]
   });
 
   const reliable = rows.filter(

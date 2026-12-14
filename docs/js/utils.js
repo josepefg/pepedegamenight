@@ -155,6 +155,9 @@ export function getParticipants(play) {
         asBoolean(score.winner) ||
         Boolean(existing?.winner),
 
+      winnerKnown: [true, false, 0, 1, "true", "false", "0", "1"].includes(score.winner),
+      rank: asNumber(score.rank),
+      team: sid(score.team),
       score: asNumber(score.score)
     });
   }

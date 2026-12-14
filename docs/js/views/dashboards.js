@@ -171,6 +171,9 @@ export function renderPlayerProfile(ctx) {
         ["Jogos diferentes", summary.uniqueGames],
         ["Horas jogadas", formatNumber(summary.totalHours, 1)],
         ["Vitórias", summary.wins],
+        ["Derrotas", summary.losses],
+        ["Loserate", pct(summary.loserate)],
+        ["Índice de derrotas", formatNumber(adjusted?.lossIndex, 1)],
         ["Winrate geral", pct(summary.winrate)],
         ["Winrate competitivo", pct(competitiveStats.winrate)],
         ["Sucesso cooperativo", pct(cooperativeStats.winrate)],
@@ -286,8 +289,8 @@ export function renderPlayerProfile(ctx) {
         return {
           name,
           plays: stats?.plays ?? 0,
-          winrate: stats?.plays
-            ? stats.wins / stats.plays * 100
+          winrate: stats?.known
+            ? stats.wins / stats.known * 100
             : null
         };
       })
@@ -572,8 +575,8 @@ export function renderTimeline(ctx) {
         data: competitiveStats.map(stats => {
           const player = stats.get(id);
 
-          return player?.plays
-            ? player.wins / player.plays * 100
+          return player?.known
+            ? player.wins / player.known * 100
             : null;
         })
       }))

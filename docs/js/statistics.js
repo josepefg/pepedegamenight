@@ -20,6 +20,8 @@ export function createStats() {
   return {
     plays: 0,
     wins: 0,
+    losses: 0,
+    known: 0,
 
     minutes: 0,
     timedPlays: 0,
@@ -69,9 +71,9 @@ export function addPlay(
     stats.competitive++;
   }
 
-  if (participant?.winner) {
-    stats.wins++;
-  }
+  if (participant?.result === "win") stats.wins++;
+  if (participant?.result === "loss") stats.losses++;
+  if (["win", "loss"].includes(participant?.result)) stats.known++;
 
   if (play.weight != null) {
     stats.weights.push(play.weight);
@@ -89,8 +91,12 @@ export function summarize(stats) {
     plays: stats.plays,
     wins: stats.wins,
 
-    winrate: stats.plays
-      ? stats.wins / stats.plays
+    losses: stats.losses,
+    known: stats.known,
+    unknown: stats.plays - stats.known,
+    loserate: stats.known ? stats.losses / stats.known : null,
+    winrate: stats.known
+      ? stats.wins / stats.known
       : null,
 
     uniqueGames: stats.games.size,
@@ -333,9 +339,7 @@ export function aggregateAdjustedWinrate(
     // com dois ou mais jogadores e um vencedor.
 
     const eligible =
-      !play.cooperative &&
-      n >= 2 &&
-      play.winnerIds.length === 1;
+      play.results.probability != null;
 
     if (!eligible) {
       excludedPlays++;
@@ -344,7 +348,7 @@ export function aggregateAdjustedWinrate(
 
     eligiblePlays++;
 
-    const probability = 1 / n;
+    const probability = play.results.probability;
 
     for (const player of play.participants) {
       if (!result.has(player.id)) {
@@ -392,6 +396,11 @@ export function aggregateAdjustedWinrate(
     return {
       ...s,
 
+      losses: s.plays - s.wins,
+      expectedLosses: s.plays - s.expectedWins,
+      loserate: 1 - actualWinrate,
+      expectedLoserate: 1 - expectedWinrate,
+      lossIndex: round((s.plays-s.wins)/(s.plays-s.expectedWins)*100, 1),
       actualWinrate,
       expectedWinrate,
 

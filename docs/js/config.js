@@ -73,6 +73,7 @@ export const CONFIG = {
   ],
 
   navigation: [
+    {id:"awards",label:"Premiações",views:[["fama","Hall da Fama"],["vergonha","Hall da Vergonha"],["qualidade","Qualidade dos Dados"]]},
     {
       id: "general",
       label: "Estatísticas gerais",
@@ -100,7 +101,7 @@ export const CONFIG = {
       views: [
         ["complexidade", "Complexidade x Jogador"],
         ["rating", "Rating BGG"],
-        ["winrate_ajustado", "Winrate ajustado"]
+        ["winrate_ajustado", "Desempenho ajustado"]
       ]
     },
     {
