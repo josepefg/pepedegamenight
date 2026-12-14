@@ -2,7 +2,7 @@
 import {
   playerName,
   gameName
-} from "../data.js";
+} from "../data.js?v=35.2";
 
 import {
   aggregatePlayers,

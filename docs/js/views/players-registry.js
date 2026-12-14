@@ -1,5 +1,5 @@
-import { eligibility, eligibilityWarning, isEligible, setEligible, saveEligibility, resetEligibility } from '../eligibility.js?v=35';
-import { store, playerName } from '../data.js';
+import { eligibility, eligibilityWarning, isEligible, setEligible, saveEligibility, resetEligibility } from '../eligibility.js?v=35.2';
+import { store, playerName } from '../data.js?v=35.2';
 import { couples } from '../couples.js';
 import { notice } from '../ui.js';
 import { el } from '../utils.js';

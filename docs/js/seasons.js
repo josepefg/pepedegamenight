@@ -1,9 +1,9 @@
-import {buildFrozen,validateFrozen} from './frozen-results.js?v=35';
-import { store } from './data.js';
-import { eligibility, validateEligibility } from './eligibility.js?v=35';
+import {buildFrozen,validateFrozen} from './frozen-results.js?v=35.2';
+import { store } from './data.js?v=35.2';
+import { eligibility, validateEligibility } from './eligibility.js?v=35.2';
 import { couples, validateCouples } from './couples.js';
 
-import { applyFilters } from './filters.js';
+import { applyFilters } from './filters.js?v=35.2';
 import { CONFIG } from './config.js';
 const KEY='game-time-seasons-v1';
 export let seasons={version:1,selectedId:null,seasons:[]};
@@ -27,4 +27,4 @@ export function reopenSeason(id){const next=structuredClone(seasons);const s=nex
 export async function resetSeasons(){localStorage.removeItem(KEY);await loadSeasons({local:false});}
 export function seasonContext(s,plays=store.plays){const scoped=plays.filter(p=>p.date&&p.date>=s.start&&p.date<=s.end);const f={...structuredClone(CONFIG.defaults),years:[],locations:s.locations,players:[],qualityMode:s.qualityMode};return {...applyFilters(scoped,f),filters:f,competition:{isEligible:id=>s.playerIds.includes(String(id))&&!s.eligibility.inactivePlayerIds.includes(String(id)),couples:s.couples}};}
 
-export async function freezeSeason(id,awards){const original=seasons.seasons.find(s=>s.id===id);if(original?.status!=='closed')throw Error('Encerre a temporada antes de congelar.');const frozen=await buildFrozen(original,seasonContext(original),awards);if(seasons.seasons.find(s=>s.id===id)!==original)throw Error('Temporada alterada durante o cálculo.');const next=structuredClone(seasons);const s=next.seasons.find(s=>s.id===id);s.status='frozen';s.frozen=frozen;saveSeasons(next);return frozen;}
+export async function freezeSeason(id,awards){const original=seasons.seasons.find(s=>s.id===id);if(original?.status!=='closed')throw Error('Encerre a temporada antes de congelar.');const ctx=seasonContext(original);const pending=ctx.filteredPlays.filter(p=>p.results.unresolvedModality);if(pending.length)throw Error(`${pending.length} partidas com conflito de modalidade não resolvido. Revise em Qualidade dos Dados antes de congelar.`);const frozen=await buildFrozen(original,ctx,awards);if(seasons.seasons.find(s=>s.id===id)!==original)throw Error('Temporada alterada durante o cálculo.');const next=structuredClone(seasons);const s=next.seasons.find(s=>s.id===id);s.status='frozen';s.frozen=frozen;saveSeasons(next);return frozen;}

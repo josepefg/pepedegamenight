@@ -5,7 +5,7 @@ import { CONFIG } from "./config.js";
 import {
   store,
   loadData
-} from "./data.js";
+} from "./data.js?v=35.2";
 
 import {
   filters,
@@ -13,7 +13,7 @@ import {
   updateFilters,
   applyFilters,
   getFilterOptions
-} from "./filters.js";
+} from "./filters.js?v=35.2";
 
 import {
   el,
@@ -33,7 +33,7 @@ import {
   renderPlayers,
   renderGames,
   renderGamePlayer
-} from "./views/general.js?v=35";
+} from "./views/general.js?v=35.2";
 
 import {
   renderMechanics,

@@ -1,4 +1,4 @@
-import { audit } from "./quality.js";
+import { audit } from "./quality.js?v=35.2";
 
 import { CONFIG } from "./config.js";
 

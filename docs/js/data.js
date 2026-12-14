@@ -1,5 +1,5 @@
 import { loadReviews } from "./reviews.js";
-import { normalizeResults } from "./results.js";
+import { normalizeResults } from "./results.js?v=35.2";
 import { GAME_OVERRIDES } from "./game-overrides.js";
 
 import { CONFIG } from "./config.js";

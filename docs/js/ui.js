@@ -1,7 +1,7 @@
 
 import { CONFIG } from "./config.js";
 import { el, escapeHTML, pct } from "./utils.js";
-import { metadataCoverage } from "./data.js";
+import { metadataCoverage } from "./data.js?v=35.2";
 
 let table = null;
 

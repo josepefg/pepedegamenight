@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import {loadData,store} from '../docs/js/data.js';
+import {loadData,store} from '../docs/js/data.js?v=35.2';
 import {DEFAULT_AWARDS} from '../docs/js/awards-config.js';
 import {awardRanking} from '../docs/js/awards-engine.js';
 import {awardRanking as reference} from './reference-engine.mjs';

@@ -7,7 +7,7 @@ import {
   summarize
 } from "../statistics.js";
 
-import { gameName } from "../data.js";
+import { gameName } from "../data.js?v=35.2";
 
 import { pct } from "../utils.js";
 

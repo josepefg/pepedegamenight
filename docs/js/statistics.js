@@ -10,7 +10,7 @@ import {
 
 import {
   playerName
-} from "./data.js";
+} from "./data.js?v=35.2";
 
 /* =========================
    ESTRUTURA ESTATÍSTICA

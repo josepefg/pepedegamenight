@@ -1,5 +1,5 @@
 import {validateRule} from './award-rules.js';
-import {DEFAULT_AWARDS} from './awards-config.js?v=35';
+import {DEFAULT_AWARDS} from './awards-config.js?v=35.2';
 export const KEY='game-time-awards-v1';
 export const defaults=()=>({version:1,awards:structuredClone(DEFAULT_AWARDS)});
 export let registry=defaults();

@@ -5,7 +5,7 @@ import {
   playerName,
   gameName,
   gameMetadata
-} from "../data.js";
+} from "../data.js?v=35.2";
 
 import {
   aggregatePlayers,

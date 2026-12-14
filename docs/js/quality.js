@@ -1,5 +1,5 @@
 import { staleReview } from "./reviews.js";
-import { store } from './data.js';
+import { store } from './data.js?v=35.2';
 import { GAME_OVERRIDES } from './game-overrides.js';
 import { asBoolean, sid } from './utils.js';
 export function audit(plays, source=store){
@@ -14,7 +14,11 @@ export function audit(plays, source=store){
  if(staleReview(p.raw)) add('result','Alerta','Revisão desatualizada','Revisar novamente.');
  if(!p.results.valid) add('result','Erro','Resultado indeterminado','Conferir vencedores no BGStats.');
  if(p.results.presumedLoss) add('result','Alerta','Derrota cooperativa presumida','Confirmar derrota coletiva.');
- if(p.results.corrected) add('classification','Exceção','Classificação corrigida pelo site','Corrigir cadastro no BGStats se aplicável.');
+ if(p.results.modalityConflict) {
+ const mode=v=>v?'cooperativo':'competitivo';
+ add('modality',p.results.unresolvedModality?'Alerta':'Exceção',`Conflito de modalidade: jogo ${mode(p.results.gameCooperative)}, partida ${mode(p.results.declaredCooperative)}`,p.results.unresolvedModality?'Modo do jogo usado provisoriamente. Confirme a modalidade explicitamente ou corrija no BGStats.':'Modalidade definida por regra ou revisão explícita.');
+ }
+ if(p.results.corrected&&!p.results.unresolvedModality) add('classification','Exceção','Classificação corrigida pelo site','Corrigir cadastro no BGStats se aplicável.');
  if(!p.cooperative&&k>1) add('multiple','Alerta','Múltiplos vencedores; fora do ajuste','Confirmar vitória compartilhada ou equipes.');
  if(p.results.teams){const teams=p.participants.map(x=>x.team);add('teams',teams.some(t=>!t)||new Set(teams).size<2?'Alerta':'Exceção','Partida em equipes; fora do ajuste','Conferir composição das equipes.');}
  if(!p.results.neutral&&!p.cooperative&&!p.results.teams&&k>0&&!asBoolean(p.raw.manualWinner)&&p.participants.some(x=>x.rank>0&&((x.winner&&x.rank!==1)||(!x.winner&&x.rank===1)))) add('score','Alerta','Classificação diverge do vencedor','Conferir classificação e desempate.');

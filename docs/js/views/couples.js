@@ -1,5 +1,5 @@
 import { couples, coupleWarning, saveCouple, saveCouples, resetLocalCouples } from '../couples.js';
-import { store, playerName } from '../data.js';
+import { store, playerName } from '../data.js?v=35.2';
 import { notice } from '../ui.js';
 import { el } from '../utils.js';
 export function renderCouples(){
