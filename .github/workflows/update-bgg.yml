@@ -1,3 +1,4 @@
+
 name: Update BGG and Deploy Pages
 
 on:
@@ -32,20 +33,32 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Check BGG token
+        id: check-token
+        env:
+          BGG_API_TOKEN: ${{ secrets.BGG_API_TOKEN }}
+        run: |
+          if [ -z "$BGG_API_TOKEN" ]; then
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Token BGG ainda nao configurado."
+          else
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Configure Python
+        if: steps.check-token.outputs.available == 'true'
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Update BGG metadata
+        id: update-metadata
+        if: steps.check-token.outputs.available == 'true'
+        continue-on-error: true
+        timeout-minutes: 30
         env:
           BGG_API_TOKEN: ${{ secrets.BGG_API_TOKEN }}
         run: |
-          if [ -z "$BGG_API_TOKEN" ]; then
-            echo "::warning::Token BGG ainda não configurado."
-            exit 0
-          fi
-
           if [ "${{ github.event_name }}" = "push" ]; then
             python scripts/update_bgg.py
           else
@@ -53,6 +66,8 @@ jobs:
           fi
 
       - name: Commit metadata
+        if: steps.update-metadata.outcome == 'success'
+        continue-on-error: true
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -66,6 +81,9 @@ jobs:
               git push origin HEAD:main
             fi
           fi
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
