@@ -1,4 +1,4 @@
-import { renderFame, renderShame, renderQuality } from "./views/awards.js";
+
 
 import { CONFIG } from "./config.js";
 
@@ -55,7 +55,6 @@ import {
 } from "./views/dashboards.js";
 
 const VIEWS = {
-  fama: renderFame, vergonha: renderShame, qualidade: renderQuality,
   partidas: renderPlays,
   jogadores: renderPlayers,
   jogos: renderGames,
@@ -105,7 +104,8 @@ const RADIO_FIELDS = [
   ["catMode", "categoryMode"]
 ];
 
-let activeGroup = CONFIG.navigation.find(
+let navigation = CONFIG.navigation.filter(g => g.id !== "awards");
+let activeGroup = navigation.find(
   group => group.views.some(
     ([id]) => id === filters.view
   )
@@ -134,7 +134,7 @@ function buildNavigation() {
   main.replaceChildren();
   sub.replaceChildren();
 
-  for (const group of CONFIG.navigation) {
+  for (const group of navigation) {
     main.append(
       makeButton(
         group.label,
@@ -151,7 +151,7 @@ function buildNavigation() {
     );
   }
 
-  const group = CONFIG.navigation.find(
+  const group = navigation.find(
     item => item.id === activeGroup
   );
 
@@ -469,4 +469,15 @@ async function init() {
   }
 }
 
-init();
+export async function startApp({adminViews = null} = {}) {
+  if (adminViews) {
+    Object.assign(VIEWS, adminViews);
+    navigation = [
+      {id:"awards", label:"Premiações", views:[["fama","Hall da Fama"],["vergonha","Hall da Vergonha"]]},
+      {id:"quality", label:"Qualidade dos dados", views:[["qualidade","Auditoria e revisões"]]}
+    ];
+    activeGroup = "awards";
+    filters.view = "fama";
+  }
+  await init();
+}

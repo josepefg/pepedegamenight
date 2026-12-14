@@ -1,8 +1,8 @@
 
 export const CONFIG = {
   paths: {
-    bgstats: "data/bgstats.json",
-    bgg: "data/bgg_metadata.json"
+    bgstats: new URL("../data/bgstats.json", import.meta.url).href,
+    bgg: new URL("../data/bgg_metadata.json", import.meta.url).href
   },
 
   defaults: {
@@ -74,7 +74,6 @@ export const CONFIG = {
   ],
 
   navigation: [
-    {id:"awards",label:"Premiações",views:[["fama","Hall da Fama"],["vergonha","Hall da Vergonha"],["qualidade","Qualidade dos Dados"]]},
     {
       id: "general",
       label: "Estatísticas gerais",
