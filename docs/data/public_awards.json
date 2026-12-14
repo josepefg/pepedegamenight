@@ -6,7 +6,7 @@
       "name": "Game Time Awards 2026",
       "start": "2026-01-01",
       "end": "2026-11-30",
-      "publishedAt": "2026-12-14T22:47:01.629Z",
+      "publishedAt": "2026-12-14T22:54:12.380Z",
       "awards": [
         {
           "id": "marathon",
@@ -15,12 +15,25 @@
           "category": "fame",
           "description": "Premia o casal ou solo que mais dedicou tempo aos jogos de tabuleiro.",
           "metric": "totalHours",
+          "podiumComplete": true,
           "rows": [
             {
               "rank": 1,
               "player": "Lucas e Ane",
               "context": "Lucas: 63,75 / Raiane: 58,63",
               "value": 58.63333333333333
+            },
+            {
+              "rank": 2,
+              "player": "Letícia e Davi",
+              "context": "Letícia Rocha: 42,6 / Davi Pinheiro: 54,15",
+              "value": 42.6
+            },
+            {
+              "rank": 3,
+              "player": "Liege e Bruno",
+              "context": "Liege: 28,02 / Bruno Silveira: 27,43",
+              "value": 27.433333333333334
             }
           ]
         },
@@ -31,12 +44,25 @@
           "category": "fame",
           "description": "Reconhece o casal ou solo que explorou a maior variedade de jogos diferentes.",
           "metric": "uniqueGames",
+          "podiumComplete": true,
           "rows": [
             {
               "rank": 1,
               "player": "Letícia e Davi",
               "context": "Letícia Rocha: 45 / Davi Pinheiro: 51",
               "value": 45
+            },
+            {
+              "rank": 2,
+              "player": "Lucas e Ane",
+              "context": "Lucas: 39 / Raiane: 36",
+              "value": 36
+            },
+            {
+              "rank": 3,
+              "player": "Liege e Bruno",
+              "context": "Liege: 28 / Bruno Silveira: 28",
+              "value": 28
             }
           ]
         },
@@ -47,12 +73,25 @@
           "category": "fame",
           "description": "testestestestes",
           "metric": "winrate",
+          "podiumComplete": true,
           "rows": [
             {
               "rank": 1,
               "player": "Alessandro",
               "context": "",
               "value": 0.3684210526315789
+            },
+            {
+              "rank": 2,
+              "player": "Liege",
+              "context": "",
+              "value": 0.34375
+            },
+            {
+              "rank": 3,
+              "player": "Lucas",
+              "context": "",
+              "value": 0.3404255319148936
             }
           ]
         }
