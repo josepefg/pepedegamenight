@@ -1,0 +1,93 @@
+name: Update BGG and Deploy Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "docs/**"
+      - "scripts/update_bgg.py"
+      - ".github/workflows/update-bgg.yml"
+
+  schedule:
+    - cron: "0 6 * * 1"
+
+  workflow_dispatch:
+
+concurrency:
+  group: game-time-pages
+  cancel-in-progress: false
+
+jobs:
+
+  update-bgg:
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Update BGG metadata
+        env:
+          BGG_API_TOKEN: ${{ secrets.BGG_API_TOKEN }}
+        run: |
+          if [ -z "$BGG_API_TOKEN" ]; then
+            echo "::warning::Token BGG ainda não configurado."
+            exit 0
+          fi
+
+          if [ "${{ github.event_name }}" = "push" ]; then
+            python scripts/update_bgg.py
+          else
+            python scripts/update_bgg.py --refresh
+          fi
+
+      - name: Commit metadata
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          if [ -f docs/data/bgg_metadata.json ]; then
+            git add docs/data/bgg_metadata.json
+
+            if ! git diff --cached --quiet; then
+              git commit -m "Update BGG metadata"
+              git pull --rebase origin main
+              git push origin HEAD:main
+            fi
+          fi
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy:
+
+    needs: update-bgg
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
