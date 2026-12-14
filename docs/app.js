@@ -600,5 +600,5 @@ async function init() {
   }
 }
 
-init();
+
 
