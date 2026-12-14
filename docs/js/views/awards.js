@@ -3,8 +3,8 @@ import { reviews, saveReview, undoReview, saveRule, removeRule, importReviews } 
 import { rebuildPlays } from "../data.js";
 import { audit, coverageForAward } from '../quality.js';
 import { store, playerName } from '../data.js';
-import { AWARDS } from '../awards-config.js?v=32';
-import { awardRanking } from '../awards-engine.js?v=32';
+import { AWARDS } from '../awards-config.js?v=32.1';
+import { awardRanking } from '../awards-engine.js?v=32.1';
 import { notice, simpleTable, renderTable, textColumn, numberColumn } from '../ui.js';
 import { el, pct } from '../utils.js';
 function renderAwards(ctx,category){
