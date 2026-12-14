@@ -2,12 +2,12 @@ import { reviews, saveReview, undoReview, saveRule, removeRule, importReviews } 
 import { rebuildPlays } from "../data.js";
 import { audit, coverageForAward } from '../quality.js';
 import { store, playerName } from '../data.js';
-import { AWARDS } from '../awards-config.js?v=29';
-import { awardRanking } from '../awards-engine.js?v=29';
+import { AWARDS } from '../awards-config.js?v=30';
+import { awardRanking } from '../awards-engine.js?v=30';
 import { notice, simpleTable, renderTable, textColumn, numberColumn } from '../ui.js';
 import { el, pct } from '../utils.js';
 function renderAwards(ctx,category){
- notice('Premiações calculadas sobre as partidas filtradas, incluindo todos os participantes dessas partidas. Empates compartilham posição.');
+ notice('Premiações calculadas sobre as partidas filtradas, incluindo todos os participantes dessas partidas nos cálculos. Somente concorrentes ativos são classificados; casais exigem todos os integrantes ativos. Empates compartilham posição.');
  for(const a of AWARDS.filter(x=>x.category===category)){
   const rows=awardRanking(a,ctx.filteredPlays,ctx.filters.minPlays);
   const card=document.createElement('section');card.className='award-card';

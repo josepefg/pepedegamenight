@@ -1,4 +1,4 @@
-import { login, logout, sessionExpiry } from './auth.js?v=29';
+import { login, logout, sessionExpiry } from './auth.js?v=30';
 const el=id=>document.getElementById(id);
 const end=()=>{logout();location.reload();};
 let started=false;
@@ -7,11 +7,12 @@ async function openAdmin(){
  started=true;el('loginPanel').hidden=true;el('adminPanel').hidden=false;
  setTimeout(end,Math.max(0,sessionExpiry()-Date.now()));
  try{
-  const [{startApp},{renderFame,renderShame,renderQuality}]=await Promise.all([import('../js/app.js?v=29'),import('../js/views/awards.js?v=29')]);
+  const [{startApp},{renderFame,renderShame,renderQuality}]=await Promise.all([import('../js/app.js?v=30'),import('../js/views/awards.js?v=30')]);
   if(!sessionExpiry()){end();return;}
-  const [{loadCouples},{renderCouples}]=await Promise.all([import('../js/couples.js'),import('../js/views/couples.js?v=29')]);
-  await loadCouples();
-  await startApp({adminViews:{fama:renderFame,vergonha:renderShame,qualidade:renderQuality,casais:renderCouples}});
+  const [{loadCouples},{renderCouples}]=await Promise.all([import('../js/couples.js'),import('../js/views/couples.js?v=30')]);
+  const [{loadEligibility},{renderPlayerRegistry}]=await Promise.all([import('../js/eligibility.js?v=30'),import('../js/views/players-registry.js?v=30')]);
+  await Promise.all([loadCouples(),loadEligibility()]);
+  await startApp({adminViews:{fama:renderFame,vergonha:renderShame,qualidade:renderQuality,casais:renderCouples,elegibilidade:renderPlayerRegistry}});
  }catch(e){el('status').textContent='Erro ao iniciar administração: '+e.message;console.error(e);}
 }
 el('logoutButton').onclick=end;
