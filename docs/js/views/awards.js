@@ -2,8 +2,8 @@ import { reviews, saveReview, undoReview, saveRule, removeRule, importReviews } 
 import { rebuildPlays } from "../data.js";
 import { audit, coverageForAward } from '../quality.js';
 import { store, playerName } from '../data.js';
-import { AWARDS } from '../awards-config.js?v=28';
-import { awardRanking } from '../awards-engine.js?v=28';
+import { AWARDS } from '../awards-config.js?v=29';
+import { awardRanking } from '../awards-engine.js?v=29';
 import { notice, simpleTable, renderTable, textColumn, numberColumn } from '../ui.js';
 import { el, pct } from '../utils.js';
 function renderAwards(ctx,category){
@@ -12,7 +12,15 @@ function renderAwards(ctx,category){
   const rows=awardRanking(a,ctx.filteredPlays,ctx.filters.minPlays);
   const card=document.createElement('section');card.className='award-card';
   const title=document.createElement('h3');title.textContent=`${a.icon} ${a.name}`;card.append(title);
-  const desc=document.createElement('p');desc.textContent=`${a.competitor==='couple'?'Casal / solo | Agregação: '+a.aggregation:'Individual'} | Indicador: ${a.metric} | Escopo: ${a.scope} | Mínimo: ${a.minPlays}`;card.append(desc);
+  const desc=document.createElement('p');desc.className='award-description';desc.textContent=a.description;card.append(desc);
+  const metrics={wins:'Número de vitórias',losses:'Número de derrotas',performanceIndex:'Índice de vitórias ajustado',lossIndex:'Índice de derrotas ajustado',winrate:'Taxa de vitórias',loserate:'Taxa de derrotas',winStreak:'Sequência de vitórias',lossStreak:'Sequência de derrotas',averageWeight:'Complexidade média BGG',totalHours:'Horas jogadas',uniqueGames:'Jogos distintos'};
+  const scopes={competitive:'Partidas competitivas',cooperative:'Partidas cooperativas',all:'Todas as modalidades',adjusted:'Partidas elegíveis ao ajuste',game:'Por jogo competitivo',opponent:'Por adversário vencedor (sem equipes)'};
+  const methods={min:'Menor valor dos integrantes',max:'Maior valor dos integrantes',avg:'Média dos integrantes',sum:'Soma dos integrantes'};
+  const criteria=document.createElement('p');criteria.className='award-criteria';
+  const minimum=a.metric==='totalHours'?'partidas com duração':a.metric==='averageWeight'?'partidas com complexidade BGG':a.scope==='adjusted'?'partidas elegíveis ao ajuste':'partidas com resultado válido';
+  criteria.textContent=`${a.competitor==='couple'?'Casal / solo':'Individual'} · ${metrics[a.metric]??a.metric} · ${scopes[a.scope]??a.scope} · Mínimo: ${a.minPlays} ${a.metric==='uniqueGames'?'partidas':minimum}${a.competitor==='couple'?' por integrante':''}.`;
+  card.append(criteria);
+  if(a.competitor==='couple'){const rule=document.createElement('p');rule.className='award-criteria';rule.textContent=`Regra do casal: ${methods[a.aggregation]??a.aggregation}. Para solo, vale o próprio resultado.`;card.append(rule);}
   const fmt=v=>['winrate','loserate'].includes(a.metric)?pct(v):Number(v.toFixed(2)).toLocaleString('pt-BR');
   const winner=document.createElement('strong');winner.textContent=rows.length?rows.filter(r=>r.rank===1).map(r=>`${r.player}${r.context?' — '+r.context:''} (${fmt(r.value)})`).join(' / '):'Sem concorrentes elegíveis';card.append(winner);
   for(const r of rows.filter(r=>r.rank===1)){for(const id of r.playerIds??[r.playerId]){const c=coverageForAward(a,ctx.filteredPlays,id,r.gameId);const line=document.createElement('p');line.textContent=`${playerName(id)}: cobertura ${c.valid}/${c.total} (${c.total?pct(c.valid/c.total):'—'}); ${c.total-c.valid} fora do cálculo de cobertura.`;card.append(line);}}
