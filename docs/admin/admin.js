@@ -1,4 +1,4 @@
-import { login, logout, sessionExpiry } from './auth.js?v=33';
+import { login, logout, sessionExpiry } from './auth.js?v=34';
 const el=id=>document.getElementById(id);
 const end=()=>{logout();location.reload();};
 let started=false;
@@ -7,17 +7,17 @@ async function openAdmin(){
  started=true;el('loginPanel').hidden=true;el('adminPanel').hidden=false;
  setTimeout(end,Math.max(0,sessionExpiry()-Date.now()));
  try{
-  const [{startApp},{renderFame,renderShame,renderQuality}]=await Promise.all([import('../js/app.js?v=33'),import('../js/views/awards.js?v=33')]);
+  const [{startApp},{renderFame,renderShame,renderQuality}]=await Promise.all([import('../js/app.js?v=34'),import('../js/views/awards.js?v=34')]);
   if(!sessionExpiry()){end();return;}
-  const [{loadCouples},{renderCouples}]=await Promise.all([import('../js/couples.js'),import('../js/views/couples.js?v=33')]);
-  const [{loadEligibility},{renderPlayerRegistry}]=await Promise.all([import('../js/eligibility.js?v=33'),import('../js/views/players-registry.js?v=33')]);
+  const [{loadCouples},{renderCouples}]=await Promise.all([import('../js/couples.js'),import('../js/views/couples.js?v=34')]);
+  const [{loadEligibility},{renderPlayerRegistry}]=await Promise.all([import('../js/eligibility.js?v=34'),import('../js/views/players-registry.js?v=34')]);
   await Promise.all([loadCouples(),loadEligibility()]);
-  const [{loadSeasons},{renderSeasons}]=await Promise.all([import('../js/seasons.js?v=33'),import('../js/views/seasons.js?v=33')]);
-  const {loadAwards}=await import('../js/award-registry.js?v=33');
+  const [{loadSeasons},{renderSeasons}]=await Promise.all([import('../js/seasons.js?v=34'),import('../js/views/seasons.js?v=34')]);
+  const {loadAwards}=await import('../js/award-registry.js?v=34');
   await loadAwards();
   await loadSeasons();
-  const {renderAwardRegistry}=await import('../js/views/award-registry.js?v=33');
-  const {renderDataCenter}=await import('../js/views/data-center.js?v=33');
+  const {renderAwardRegistry}=await import('../js/views/award-registry.js?v=34');
+  const {renderDataCenter}=await import('../js/views/data-center.js?v=34');
   await startApp({adminViews:{fama:renderFame,vergonha:renderShame,qualidade:renderQuality,casais:renderCouples,elegibilidade:renderPlayerRegistry,temporadas:renderSeasons,dados:renderDataCenter,premios:renderAwardRegistry}});
  }catch(e){el('status').textContent='Erro ao iniciar administração: '+e.message;console.error(e);}
 }

@@ -1,10 +1,10 @@
-import { selectedSeason, seasons, selectSeason, seasonContext } from '../seasons.js?v=33';
+import { selectedSeason, seasons, selectSeason, seasonContext } from '../seasons.js?v=34';
 import { reviews, saveReview, undoReview, saveRule, removeRule, importReviews } from "../reviews.js";
 import { rebuildPlays } from "../data.js";
 import { audit, coverageForAward } from '../quality.js';
 import { store, playerName } from '../data.js';
-import { registry } from '../award-registry.js?v=33';
-import { awardRanking } from '../awards-engine.js?v=33';
+import { registry } from '../award-registry.js?v=34';
+import { awardRanking } from '../awards-engine.js?v=34';
 import { notice, simpleTable, renderTable, textColumn, numberColumn } from '../ui.js';
 import { el, pct } from '../utils.js';
 function renderAwards(ctx,category){
