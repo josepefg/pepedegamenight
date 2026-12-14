@@ -12,7 +12,7 @@ async function openAdmin(){
   const [{loadCouples},{renderCouples}]=await Promise.all([import('../js/couples.js'),import('../js/views/couples.js?v=35.2')]);
   const [{loadEligibility},{renderPlayerRegistry}]=await Promise.all([import('../js/eligibility.js?v=35.2'),import('../js/views/players-registry.js?v=35.2')]);
   await Promise.all([loadCouples(),loadEligibility()]);
-  const [{loadSeasons},{renderSeasons}]=await Promise.all([import('../js/seasons.js?v=35.2'),import('../js/views/seasons.js?v=36')]);
+  const [{loadSeasons},{renderSeasons}]=await Promise.all([import('../js/seasons.js?v=35.2'),import('../js/views/seasons.js?v=37')]);
   const {loadAwards}=await import('../js/award-registry.js?v=35.2');
   await loadAwards();
   await loadSeasons();

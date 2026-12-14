@@ -1,3 +1,4 @@
+import {renderPublication} from './publication-admin.js?v=37';
 import { seasons, seasonWarning, saveSeasons, saveSeason, selectSeason, snapshot, reopenSeason, resetSeasons, seasonContext, freezeSeason } from '../seasons.js?v=35.2';
 import { store, playerName, locationName } from '../data.js?v=35.2';
 import { registry } from '../award-registry.js?v=35.2';
@@ -10,6 +11,7 @@ export function renderSeasons(){
  const statuses={draft:'Rascunho',active:'Em andamento',closed:'Encerrada',frozen:'Congelada'};
  function draw(){root.replaceChildren();notice('Temporadas usam período, locais, qualidade e cadastros próprios. Encerrar bloqueia edição. Congelar preserva os rankings oficiais. Filtros gerais não afetam temporadas.',root);if(seasonWarning)notice(seasonWarning,root);
  const toolbar=node('section','',root);toolbar.className='panel';button('Nova temporada',()=>{const y=new Date().getFullYear();editing={id:crypto.randomUUID(),name:`Game Time Awards ${y}`,start:`${y}-01-01`,end:`${y}-12-31`,ceremony:'',status:'draft',locations:[],qualityMode:'all',awardIds:registry.awards.filter(a=>a.active).map(a=>a.id),notes:'',...snapshot()};draw();},toolbar);
+ button('Publicação oficial',renderPublication,toolbar);
  button('Exportar seasons.json',()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(seasons,null,2)],{type:'application/json'}));const a=node('a','');a.href=u;a.download='seasons.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);},toolbar);
  const file=node('input','',toolbar);file.type='file';file.accept='.json';file.hidden=true;button('Importar JSON',()=>file.click(),toolbar);file.onchange=async()=>{try{if(file.files[0]&&confirm('Substituir todas as temporadas locais?')){saveSeasons(JSON.parse(await file.files[0].text()));editing=null;draw();}}catch(e){alert(e.message);}};
  button('Recarregar do GitHub',async()=>{if(confirm('Descartar alterações locais?')){await resetSeasons();editing=null;draw();}},toolbar);

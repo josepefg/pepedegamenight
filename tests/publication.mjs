@@ -1,0 +1,4 @@
+import assert from 'node:assert/strict';
+import {projectSeason,updatePublication,validatePublication} from '../docs/js/publication.js';
+const s={id:'a',name:'2026',start:'2026-01-01',end:'2026-11-30',status:'frozen',notes:'private',frozen:{results:[{award:{id:'x',name:'Winrate',category:'fame',metric:'winrate'},rows:[{rank:1,player:'A',value:.4,playerIds:['1']},{rank:1,player:'B',value:.4},{rank:3,player:'C',value:.3}]}]}};
+const p=projectSeason(s);assert.equal(p.awards[0].rows.length,2);assert(!JSON.stringify(p).includes('private'));assert(!JSON.stringify(p).includes('playerIds'));assert.throws(()=>projectSeason({...s,status:'closed'}));let d=updatePublication({version:1,seasons:[]},s);d=updatePublication(d,{...s,id:'b'});d=updatePublication(d,s);assert.equal(d.seasons.length,2);assert.equal(validatePublication(d),d);assert.equal(s.frozen.results[0].rows.length,3);console.log('Publication tests passed');
