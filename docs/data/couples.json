@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "couples": [
+    {
+      "id": "f1cdc324-f292-49a3-b2b7-fa7930d5e339",
+      "name": "Mi e Alê",
+      "type": "couple",
+      "playerIds": [
+        "60",
+        "61"
+      ],
+      "active": true
+    },
+    {
+      "id": "f6aa17d6-275d-49a6-b294-df3617761f3b",
+      "name": "Lucas e Ane",
+      "type": "couple",
+      "playerIds": [
+        "8",
+        "9"
+      ],
+      "active": true
+    },
+    {
+      "id": "1760367e-de2b-4a69-ac16-6ade033ad06e",
+      "name": "Letícia e Davi",
+      "type": "couple",
+      "playerIds": [
+        "53",
+        "56"
+      ],
+      "active": true
+    },
+    {
+      "id": "07d1f5a5-a216-48ef-9d28-057534bb91f6",
+      "name": "Liege e Bruno",
+      "type": "couple",
+      "playerIds": [
+        "13",
+        "14"
+      ],
+      "active": true
+    }
+  ]
+}
