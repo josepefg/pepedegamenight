@@ -1,4 +1,4 @@
-import { AUTH_CONFIG } from './auth-config.js?v=34.3';
+import { AUTH_CONFIG } from './auth-config.js?v=35';
 const KEY='game-time-admin-v1';
 export async function hashPassword(password){
  const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(password));

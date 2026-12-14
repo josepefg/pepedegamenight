@@ -1,9 +1,9 @@
 import {metrics,scopes,bounds,validateRule} from '../award-rules.js';
-import {awardRanking} from '../awards-engine.js?v=34.3';
+import {awardRanking} from '../awards-engine.js?v=35';
 import {store} from '../data.js';
-import {selectedSeason,seasonContext} from '../seasons.js?v=34.3';
-import {registry,warning,templates,saveAwards,resetAwards} from '../award-registry.js?v=34.3';
-import {seasons} from '../seasons.js?v=34.3';
+import {selectedSeason,seasonContext} from '../seasons.js?v=35';
+import {registry,warning,templates,saveAwards,resetAwards} from '../award-registry.js?v=35';
+import {seasons} from '../seasons.js?v=35';
 import {notice} from '../ui.js';
 export function renderAwardRegistry(ctx){
  const root=document.getElementById('viewContent');let editing=null;

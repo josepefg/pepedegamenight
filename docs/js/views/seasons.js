@@ -1,14 +1,14 @@
-import { seasons, seasonWarning, saveSeasons, saveSeason, selectSeason, snapshot, reopenSeason, resetSeasons, seasonContext } from '../seasons.js?v=34.3';
+import { seasons, seasonWarning, saveSeasons, saveSeason, selectSeason, snapshot, reopenSeason, resetSeasons, seasonContext, freezeSeason } from '../seasons.js?v=35';
 import { store, playerName, locationName } from '../data.js';
-import { registry } from '../award-registry.js?v=34.3';
+import { registry } from '../award-registry.js?v=35';
 import { el } from '../utils.js';
 import { notice } from '../ui.js';
 export function renderSeasons(){
  const root=el('viewContent');let editing=null;
  const node=(tag,text,parent)=>{const n=document.createElement(tag);n.textContent=text;parent?.append(n);return n;};
  const button=(text,fn,parent)=>{const b=node('button',text,parent);b.type='button';b.onclick=async()=>{try{await fn();}catch(e){alert(e.message);}};return b;};
- const statuses={draft:'Rascunho',active:'Em andamento',closed:'Encerrada'};
- function draw(){root.replaceChildren();notice('Temporadas usam período, locais, qualidade e cadastros próprios. Encerrar bloqueia edição, mas não congela resultados. Filtros gerais não afetam temporadas.',root);if(seasonWarning)notice(seasonWarning,root);
+ const statuses={draft:'Rascunho',active:'Em andamento',closed:'Encerrada',frozen:'Congelada'};
+ function draw(){root.replaceChildren();notice('Temporadas usam período, locais, qualidade e cadastros próprios. Encerrar bloqueia edição. Congelar preserva os rankings oficiais. Filtros gerais não afetam temporadas.',root);if(seasonWarning)notice(seasonWarning,root);
  const toolbar=node('section','',root);toolbar.className='panel';button('Nova temporada',()=>{const y=new Date().getFullYear();editing={id:crypto.randomUUID(),name:`Game Time Awards ${y}`,start:`${y}-01-01`,end:`${y}-12-31`,ceremony:'',status:'draft',locations:[],qualityMode:'all',awardIds:registry.awards.filter(a=>a.active).map(a=>a.id),notes:'',...snapshot()};draw();},toolbar);
  button('Exportar seasons.json',()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(seasons,null,2)],{type:'application/json'}));const a=node('a','');a.href=u;a.download='seasons.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);},toolbar);
  const file=node('input','',toolbar);file.type='file';file.accept='.json';file.hidden=true;button('Importar JSON',()=>file.click(),toolbar);file.onchange=async()=>{try{if(file.files[0]&&confirm('Substituir todas as temporadas locais?')){saveSeasons(JSON.parse(await file.files[0].text()));editing=null;draw();}}catch(e){alert(e.message);}};
@@ -23,6 +23,6 @@ export function renderSeasons(){
  button('Sincronizar jogadores e casais com cadastros globais',()=>{if(confirm('Substituir elegibilidade e composição desta temporada pelos cadastros atuais?')){Object.assign(editing,snapshot());draw();}},p);
  const notes=node('textarea','',p);notes.placeholder='Observações';notes.value=editing.notes;notes.oninput=()=>editing.notes=notes.value;
  button('Salvar',()=>{if(editing.status==='closed'&&!confirm('Encerrar e bloquear edição desta temporada?'))return;saveSeason(editing);editing=null;draw();},p);button('Cancelar',()=>{editing=null;draw();},p);}
- for(const s of seasons.seasons){const p=node('section','',root);p.className='panel';node('h3',s.name,p);const ctx=seasonContext(s);node('p',`${statuses[s.status]} | ${s.start} a ${s.end} | ${ctx.filteredPlays.length} partidas | ${s.awardIds.length} prêmios | ${s.playerIds.filter(ctx.competition.isEligible).length} jogadores elegíveis`,p);node('p',s.notes,p);button(seasons.selectedId===s.id?'Desselecionar':'Selecionar para premiações',()=>{selectSeason(seasons.selectedId===s.id?null:s.id);draw();},p);if(s.status==='closed')button('Reabrir',()=>{if(confirm('Reabrir temporada encerrada?')){reopenSeason(s.id);draw();}},p);else button('Editar',()=>{editing=structuredClone(s);draw();},p);}
+ for(const s of seasons.seasons){const p=node('section','',root);p.className='panel';node('h3',s.name,p);const ctx=seasonContext(s);node('p',`${statuses[s.status]} | ${s.start} a ${s.end} | ${s.frozen?.playCount??ctx.filteredPlays.length} partidas | ${s.awardIds.length} prêmios | ${s.playerIds.filter(ctx.competition.isEligible).length} jogadores elegíveis`,p);node('p',s.notes,p);button(seasons.selectedId===s.id?'Desselecionar':'Selecionar para premiações',()=>{selectSeason(seasons.selectedId===s.id?null:s.id);draw();},p);if(s.status==='frozen'){node('p',`Resultados oficiais: ${s.frozen.createdAt} | Motor ${s.frozen.engine}`,p);}else if(s.status==='closed'){button('Congelar resultados',async()=>{if(confirm('Congelar definitivamente os rankings atuais? Confira os resultados e exporte um backup antes.')){await freezeSeason(s.id,registry.awards);draw();}},p);button('Reabrir',()=>{if(confirm('Reabrir temporada encerrada?')){reopenSeason(s.id);draw();}},p);}else button('Editar',()=>{editing=structuredClone(s);draw();},p);}
  }draw();
 }

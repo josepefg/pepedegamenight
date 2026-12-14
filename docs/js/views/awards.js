@@ -1,16 +1,16 @@
 import {metrics as ruleMetrics,scopes as ruleScopes} from '../award-rules.js';
-import { selectedSeason, seasons, selectSeason, seasonContext } from '../seasons.js?v=34.3';
+import { selectedSeason, seasons, selectSeason, seasonContext } from '../seasons.js?v=35';
 import { reviews, saveReview, undoReview, saveRule, removeRule, importReviews } from "../reviews.js";
 import { rebuildPlays } from "../data.js";
 import { audit, coverageForAward } from '../quality.js';
 import { store, playerName } from '../data.js';
-import { registry } from '../award-registry.js?v=34.3';
-import { awardRanking } from '../awards-engine.js?v=34.3';
+import { registry } from '../award-registry.js?v=35';
+import { awardRanking } from '../awards-engine.js?v=35';
 import { notice, simpleTable, renderTable, textColumn, numberColumn } from '../ui.js';
 import { el, pct } from '../utils.js';
 function renderAwards(ctx,category){
  const selector=document.createElement('select');selector.setAttribute('aria-label','Temporada');for(const [id,name] of [['','Simulação com filtros gerais'],...seasons.seasons.map(s=>[s.id,s.name])]){const o=document.createElement('option');o.value=id;o.textContent=name;selector.append(o);}selector.value=seasons.selectedId??'';selector.onchange=()=>{selectSeason(selector.value||null);ctx.refresh();};el('viewContent').append(selector);
- const season=selectedSeason();if(season){const scoped=seasonContext(season);ctx={...ctx,...scoped};notice(`${season.name}: ${season.start} a ${season.end} | ${ctx.filteredPlays.length} partidas. Filtros gerais ignorados; resultados dinâmicos, inclusive após encerramento.`);}
+ const season=selectedSeason();if(season?.status==='frozen'){notice(`Resultados oficiais congelados em ${season.frozen.createdAt}. ${season.frozen.playCount} partidas. Filtros e cadastros atuais não alteram estes rankings.`);for(const {award:a,rows} of season.frozen.results.filter(r=>r.award.category===category)){const card=document.createElement('section');card.className='award-card';const add=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;card.append(n);return n;};add('h3',`${a.icon} ${a.name}`);add('p',a.description);const fmt=v=>['winrate','loserate'].includes(a.metric)?pct(v):Number(v.toFixed(2)).toLocaleString('pt-BR');add('strong',rows.length?rows.filter(r=>r.rank===1).map(r=>`${r.player}${r.context?' — '+r.context:''} (${fmt(r.value)})`).join(' / '):'Sem concorrentes elegíveis');const d=add('details','');const summary=document.createElement('summary');summary.textContent='Ranking oficial completo';d.append(summary,simpleTable([{title:'Posição',data:'rank'},{title:'Concorrente',data:'player'},{title:'Contexto',data:'context'},{title:'Valor',data:'value',format:fmt}],rows));el('viewContent').append(card);}return;}if(season){const scoped=seasonContext(season);ctx={...ctx,...scoped};notice(`${season.name}: ${season.start} a ${season.end} | ${ctx.filteredPlays.length} partidas. Filtros gerais ignorados; resultados dinâmicos, inclusive após encerramento.`);}
  notice('Premiações calculadas sobre as partidas filtradas, incluindo todos os participantes dessas partidas nos cálculos. Somente concorrentes ativos são classificados; casais exigem todos os integrantes ativos. Empates compartilham posição.');
  if(season&&season.awardIds.some(id=>!registry.awards.some(a=>a.id===id)))notice('Há prêmios vinculados ausentes do cadastro. Confira a Central de Dados.');
  for(const a of registry.awards.filter(x=>x.category===category&&(season?season.awardIds.includes(x.id):x.active))){

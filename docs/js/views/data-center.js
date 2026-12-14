@@ -1,10 +1,10 @@
-import {registry,validateAwards,saveAwards,defaults} from '../award-registry.js?v=34.3';
+import {registry,validateAwards,saveAwards,defaults} from '../award-registry.js?v=35';
 import {makeZip} from '../zip-export.js';
 import {store,metadataCoverage} from '../data.js';
 import {reviews,validate as validateReviews,importReviews} from '../reviews.js';
 import {couples,validateCouples,saveCouples} from '../couples.js';
-import {eligibility,validateEligibility,saveEligibility} from '../eligibility.js?v=34.3';
-import {seasons,validateSeasons,saveSeasons} from '../seasons.js?v=34.3';
+import {eligibility,validateEligibility,saveEligibility} from '../eligibility.js?v=35';
+import {seasons,validateSeasons,saveSeasons} from '../seasons.js?v=35';
 import {simpleTable,notice} from '../ui.js';
 const sources=()=>[
  ['reviews.json','Revisões',reviews,validateReviews,importReviews,'game-time-reviews-v1'],
@@ -42,6 +42,6 @@ export function renderDataCenter(){
  button('Exportar tudo para o GitHub (ZIP)',()=>downloadBlob('game-time-cadastros.zip',makeZip(Object.fromEntries(sources().map(([file,,data])=>['docs/data/'+file,JSON.stringify(data,null,2)+'\n'])))),panel);
  button('Backup completo dos cadastros',()=>download('game-time-backup.json',{version:1,createdAt:new Date().toISOString(),files:Object.fromEntries(sources().map(s=>[s[0],s[2]]))}),panel);
  const input=node('input','',panel);input.type='file';input.accept='.json,application/json';input.hidden=true;
- button('Restaurar backup',()=>input.click(),panel);input.onchange=async()=>{try{if(!input.files[0])return;const backup=JSON.parse(await input.files[0].text());if(backup.version!==1||!backup.files)throw Error('Backup inválido.');const specs=sources();const next=specs.map(([file,,,validate])=>validate(file==='awards.json'&&!Object.hasOwn(backup.files,file)?defaults():backup.files[file]));if(next.at(-1).seasons.some(s=>s.awardIds.some(id=>!next[3].awards.some(a=>a.id===id))))throw Error('Backup contém temporadas com prêmios ausentes.');if(!confirm('Substituir os cinco cadastros locais? Backups antigos restauram os 16 prêmios padrão. Exporte um backup antes de continuar.'))return;const previous=specs.map(s=>localStorage.getItem(s[5]));try{specs.forEach((s,i)=>s[4](next[i]));}catch(e){specs.forEach((s,i)=>{if(previous[i]===null)localStorage.removeItem(s[5]);else localStorage.setItem(s[5],previous[i]);});alert('Falha na restauração. Recarregando a versão anterior: '+e.message);location.reload();return;}location.reload();}catch(e){alert(e.message);}finally{input.value='';}};
+ button('Restaurar backup',()=>input.click(),panel);input.onchange=async()=>{try{if(!input.files[0])return;const backup=JSON.parse(await input.files[0].text());if(backup.version!==1||!backup.files)throw Error('Backup inválido.');const specs=sources();const next=specs.map(([file,,,validate])=>validate(file==='awards.json'&&!Object.hasOwn(backup.files,file)?defaults():backup.files[file]));if(next.at(-1).seasons.some(s=>s.status!=='frozen'&&s.awardIds.some(id=>!next[3].awards.some(a=>a.id===id))))throw Error('Backup contém temporadas com prêmios ausentes.');if(!confirm('Substituir os cinco cadastros locais? Backups antigos restauram os 16 prêmios padrão. Exporte um backup antes de continuar.'))return;const previous=specs.map(s=>localStorage.getItem(s[5]));try{specs.forEach((s,i)=>s[4](next[i]));}catch(e){specs.forEach((s,i)=>{if(previous[i]===null)localStorage.removeItem(s[5]);else localStorage.setItem(s[5],previous[i]);});alert('Falha na restauração. Recarregando a versão anterior: '+e.message);location.reload();return;}location.reload();}catch(e){alert(e.message);}finally{input.value='';}};
  node('p','O backup inclui somente os cinco cadastros administrativos. Não inclui BGStats, metadados BGG ou credenciais. Para publicar, use Exportar tudo para o GitHub (ZIP), extraia e envie os cinco JSONs para docs/data/; ou exporte individualmente.',panel);compare();
 }

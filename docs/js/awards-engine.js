@@ -1,5 +1,5 @@
 import {filterAward} from './award-rules.js';
-import { isEligible } from './eligibility.js?v=34.3';
+import { isEligible } from './eligibility.js?v=35';
 import { couples } from './couples.js';
 import { aggregatePlayers, aggregateAdjustedWinrate, aggregateGames, summarize } from './statistics.js';
 import { playerName, gameName } from './data.js';
