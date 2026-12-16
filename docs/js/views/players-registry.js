@@ -1,8 +1,8 @@
-import { eligibility, eligibilityWarning, isEligible, setEligible, saveEligibility, resetEligibility } from '../eligibility.js?v=40.4';
-import { store, playerName } from '../data.js?v=40.4';
-import { couples } from '../couples.js?v=40.4';
-import { notice } from '../ui.js?v=40.4';
-import { el } from '../utils.js?v=40.4';
+import { eligibility, eligibilityWarning, isEligible, setEligible, saveEligibility, resetEligibility } from '../eligibility.js?v=40.6';
+import { store, playerName } from '../data.js?v=40.6';
+import { couples } from '../couples.js?v=40.6';
+import { notice } from '../ui.js?v=40.6';
+import { el } from '../utils.js?v=40.6';
 export function renderPlayerRegistry(){
  const root=el('viewContent');let query='',mode='all';
  const node=(tag,text,parent)=>{const n=document.createElement(tag);n.textContent=text;parent?.append(n);return n;};

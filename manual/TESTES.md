@@ -87,3 +87,7 @@ exit=0
 Proteção de congelamento, rollback e falha HTTP: OK
 exit=0
 ```
+
+## v40.6
+
+Com os dados reais fornecidos (1.416 partidas), os oito scripts anteriores executaram sem falha. A referência antiga arredonda o índice ajustado a uma casa decimal e produz um empate artificial no Ultimate Loser; o motor atual mantém a precisão. O novo teste `node --experimental-default-type=module tests/integration-bgg.mjs /caminho/data` verificou 39 rankings congelados, comparando registros independentemente da ordem de empates, e cobertura BGG de 1.416/1.416 partidas. Testes de navegador permanecem pendentes. Os dados reais não integram o pacote.

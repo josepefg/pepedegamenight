@@ -31,3 +31,7 @@ Acesse `/admin/` com as credenciais configuradas. A sessão dura até oito horas
 7. Confira os pódios e medalhas no site público. Exporte os cinco cadastros administrativos para arquivamento. Guarde cópia independente do GitHub.
 
 Publicações antigas devem ser republicadas a partir do snapshot congelado para incluir pódio e identificação de concorrentes. Não recalcule temporadas históricas para esse fim.
+
+## Temporadas de teste (v40.6)
+
+Defina o tipo Teste antes de congelar para impedir publicação pelo sistema. Temporadas antigas sem tipo continuam legadas e exigem confirmação de que são oficiais antes da publicação. Temporadas congeladas não podem ser reclassificadas. O congelamento antes da data final exige confirmação adicional; partidas futuras não entram no snapshot. A proteção é local, não impede edição manual de JSON no GitHub.

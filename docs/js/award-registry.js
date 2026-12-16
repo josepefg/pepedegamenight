@@ -1,6 +1,6 @@
-import {readShared} from './admin-integrity.js?v=40.4';
-import {validateRule} from './award-rules.js?v=40.4';
-import {DEFAULT_AWARDS} from './awards-config.js?v=40.4';
+import {readShared} from './admin-integrity.js?v=40.6';
+import {validateRule} from './award-rules.js?v=40.6';
+import {DEFAULT_AWARDS} from './awards-config.js?v=40.6';
 export const KEY='game-time-awards-v1';
 export const defaults=()=>({version:1,awards:structuredClone(DEFAULT_AWARDS)});
 export let registry=defaults();

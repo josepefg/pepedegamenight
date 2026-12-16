@@ -1,4 +1,4 @@
-import {readShared} from './admin-integrity.js?v=40.4';
+import {readShared} from './admin-integrity.js?v=40.6';
 const KEY='game-time-player-eligibility-v1';
 const empty=()=>({version:1,inactivePlayerIds:[]});
 export let eligibility=empty();

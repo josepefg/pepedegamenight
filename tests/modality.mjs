@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {loadData,store} from '../docs/js/data.js?v=40.4';
-import {normalizeResults} from '../docs/js/results.js?v=40.4';
-import {audit} from '../docs/js/quality.js?v=40.4';
+import {loadData,store} from '../docs/js/data.js?v=40.6';
+import {normalizeResults} from '../docs/js/results.js?v=40.6';
+import {audit} from '../docs/js/quality.js?v=40.6';
 const raw=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));globalThis.localStorage={getItem:()=>null};globalThis.fetch=async p=>String(p).includes('bgstats.json')?{ok:true,json:async()=>raw}:{ok:false,status:404};await loadData();
 const conflicts=store.plays.filter(p=>p.results.modalityConflict);const pending=conflicts.filter(p=>p.results.unresolvedModality);assert.equal(audit(store.plays).filter(r=>r.type==='modality').length,conflicts.length);assert.ok(pending.every(p=>p.cooperative===p.results.gameCooperative));
 const g={id:999,cooperative:true};const ps=()=>[{winner:true,winnerKnown:true},{winner:true,winnerKnown:true}];let r=normalizeResults({scoringSetting:1},g,ps());assert.ok(r.cooperative&&r.unresolvedModality&&r.valid);r=normalizeResults({scoringSetting:9},g,ps().map(p=>({...p,winner:false})));assert.ok(r.cooperative&&r.neutral);r=normalizeResults({scoringSetting:1},{id:460,cooperative:false},ps());assert.ok(r.cooperative&&!r.unresolvedModality);console.log('Conflitos:',conflicts.length,'pendentes:',pending.length);for(const name of ['Lucas','Alessandro','Liege']){const player=store.players.find(p=>p.name.toLowerCase()===name.toLowerCase());if(!player)continue;const id=String(player.id);const p=store.plays.filter(p=>p.date>='2026-01-01'&&p.date<='2026-11-30'&&!p.cooperative&&p.playerCount>=2&&p.playerIds.includes(id));const v=p.filter(p=>p.participants.find(x=>x.id===id).result==='win').length;const n=p.filter(p=>['win','loss'].includes(p.participants.find(x=>x.id===id).result)).length;console.log(name,v,n,100*v/n);}

@@ -1,5 +1,5 @@
-import {readShared} from './admin-integrity.js?v=40.4';
-import { store } from './data.js?v=40.4';
+import {readShared} from './admin-integrity.js?v=40.6';
+import { store } from './data.js?v=40.6';
 const KEY='game-time-couples-v1';
 export let couples={version:1,couples:[]};
 export let coupleWarning='';

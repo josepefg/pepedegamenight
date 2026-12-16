@@ -1,16 +1,16 @@
 
-import { CONFIG } from "./config.js?v=40.4";
+import { CONFIG } from "./config.js?v=40.6";
 
 import {
   mean,
   median,
   round,
   hours
-} from "./utils.js?v=40.4";
+} from "./utils.js?v=40.6";
 
 import {
   playerName
-} from "./data.js?v=40.4";
+} from "./data.js?v=40.6";
 
 /* =========================
    ESTRUTURA ESTATÍSTICA

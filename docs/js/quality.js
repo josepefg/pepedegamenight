@@ -1,7 +1,7 @@
-import { staleReview } from "./reviews.js?v=40.4";
-import { store } from './data.js?v=40.4';
-import { GAME_OVERRIDES } from './game-overrides.js?v=40.4';
-import { asBoolean, sid } from './utils.js?v=40.4';
+import { staleReview } from "./reviews.js?v=40.6";
+import { store } from './data.js?v=40.6';
+import { GAME_OVERRIDES } from './game-overrides.js?v=40.6';
+import { asBoolean, sid } from './utils.js?v=40.6';
 export function audit(plays, source=store){
  const counts=new Map(); for(const p of source.plays) counts.set(p.id,(counts.get(p.id)||0)+1);
  const rows=[];

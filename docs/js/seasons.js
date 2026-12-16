@@ -1,11 +1,11 @@
-import {protectFrozen,readShared} from './admin-integrity.js?v=40.4';
-import {buildFrozen,validateFrozen} from './frozen-results.js?v=40.4';
-import { store } from './data.js?v=40.4';
-import { eligibility, validateEligibility } from './eligibility.js?v=40.4';
-import { couples, validateCouples } from './couples.js?v=40.4';
+import {protectFrozen,readShared} from './admin-integrity.js?v=40.6';
+import {buildFrozen,validateFrozen} from './frozen-results.js?v=40.6';
+import { store } from './data.js?v=40.6';
+import { eligibility, validateEligibility } from './eligibility.js?v=40.6';
+import { couples, validateCouples } from './couples.js?v=40.6';
 
-import { applyFilters } from './filters.js?v=40.4';
-import { CONFIG } from './config.js?v=40.4';
+import { applyFilters } from './filters.js?v=40.6';
+import { CONFIG } from './config.js?v=40.6';
 const KEY='game-time-seasons-v1';
 export let seasons={version:1,selectedId:null,seasons:[]};
 export let seasonWarning='';
@@ -15,6 +15,7 @@ export function validateSeasons(d){
  if(d?.version!==1||!Array.isArray(d.seasons))throw Error('Arquivo de temporadas inválido.');
  const ids=new Set();for(const s of d.seasons){
  if(typeof s.id!=='string'||!s.id||ids.has(s.id)||typeof s.name!=='string'||!s.name.trim()||!dateOK(s.start)||!dateOK(s.end)||s.start>s.end||(s.ceremony&&(!dateOK(s.ceremony)||s.ceremony<s.end))||!['draft','active','closed','frozen'].includes(s.status)||!idsOK(s.locations)||!idsOK(s.playerIds)||!idsOK(s.awardIds)||!['all','noErrors','clean'].includes(s.qualityMode)||typeof s.notes!=='string')throw Error('Temporada inválida: '+s.name);
+ if(s.kind!==undefined&&!['official','test'].includes(s.kind))throw Error('Tipo de temporada inválido.');
  if(s.status==='frozen')validateFrozen(s.frozen,s.awardIds);else if(s.frozen)throw Error('Snapshot fora de temporada congelada.');validateEligibility(s.eligibility);validateCouples(s.couples);ids.add(s.id);
  }if(d.selectedId!==null&&!ids.has(d.selectedId))throw Error('Temporada selecionada inválida.');return structuredClone(d);
 }
@@ -28,4 +29,5 @@ export function reopenSeason(id){const next=structuredClone(seasons);const s=nex
 export async function resetSeasons(){const next=await readShared('seasons.json',validateSeasons,()=>({version:1,selectedId:null,seasons:[]}));protectFrozen(seasons,next);localStorage.removeItem(KEY);seasons=next;seasonWarning='';}
 export function seasonContext(s,plays=store.plays){const scoped=plays.filter(p=>p.date&&p.date>=s.start&&p.date<=s.end);const f={...structuredClone(CONFIG.defaults),years:[],locations:s.locations,players:[],qualityMode:s.qualityMode};return {...applyFilters(scoped,f),filters:f,competition:{isEligible:id=>s.playerIds.includes(String(id))&&!s.eligibility.inactivePlayerIds.includes(String(id)),couples:s.couples}};}
 
-export async function freezeSeason(id,awards){const original=seasons.seasons.find(s=>s.id===id);if(original?.status!=='closed')throw Error('Encerre a temporada antes de congelar.');const ctx=seasonContext(original);const pending=ctx.filteredPlays.filter(p=>p.results.unresolvedModality);if(pending.length)throw Error(`${pending.length} partidas com conflito de modalidade não resolvido. Revise em Qualidade dos Dados antes de congelar.`);const frozen=await buildFrozen(original,ctx,awards);if(seasons.seasons.find(s=>s.id===id)!==original)throw Error('Temporada alterada durante o cálculo.');const next=structuredClone(seasons);const s=next.seasons.find(s=>s.id===id);s.status='frozen';s.frozen=frozen;saveSeasons(next);return frozen;}
+export function futureEnd(s,now=new Date()){const today=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');return s.end>today;}
+export async function freezeSeason(id,awards,{allowFuture=false}={}){const original=seasons.seasons.find(s=>s.id===id);if(original?.status!=='closed')throw Error('Encerre a temporada antes de congelar.');const ctx=seasonContext(original);const pending=ctx.filteredPlays.filter(p=>p.results.unresolvedModality);if(pending.length)throw Error(`${pending.length} partidas com conflito de modalidade não resolvido. Revise em Qualidade dos Dados antes de congelar.`);if(futureEnd(original)&&!allowFuture)throw Error('Encerramento futuro: confirme explicitamente antes de congelar.');const frozen=await buildFrozen(original,ctx,awards);if(seasons.seasons.find(s=>s.id===id)!==original)throw Error('Temporada alterada durante o cálculo.');const next=structuredClone(seasons);const s=next.seasons.find(s=>s.id===id);s.status='frozen';s.frozen=frozen;saveSeasons(next);return frozen;}

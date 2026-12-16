@@ -1,5 +1,6 @@
 // Public projection: never includes administrative notes, eligibility or full rankings.
 export function projectSeason(s,now=new Date().toISOString()){
+ if(s.kind==='test')throw Error('Temporada de teste não pode ser publicada.');
  if(s.status!=='frozen'||!s.frozen)throw Error('Congele a temporada antes de publicar.');
  return {id:s.id,name:s.name,start:s.start,end:s.end,publishedAt:now,awards:s.frozen.results.map(({award,rows})=>({id:award.id,name:award.name,icon:award.icon??'🏆',category:award.category,description:award.description??'',metric:award.metric,competitor:award.competitor??'individual',podiumComplete:true,rows:rows.filter(r=>r.rank>=1&&r.rank<=3).map(({rank,player,context,value,playerIds})=>({rank,player,context:context??'',value,...(playerIds?.length&&playerIds.every(x=>x!=null)?{competitorKey:JSON.stringify(playerIds.map(String).sort())}:{})}))}))};
 }

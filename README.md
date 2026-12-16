@@ -1,6 +1,6 @@
-# Game Time — v40.5
+# Game Time — v40.6
 
-Estatísticas de jogos de tabuleiro e premiações, em GitHub Pages. Esta entrega consolida a documentação da v40.4; não altera o motor nem os dados.
+Estatísticas de jogos de tabuleiro e premiações, em GitHub Pages. Esta entrega acrescenta ordenação determinística de empates, tipo de temporada para novos cadastros e confirmação de congelamento antecipado. Não altera fórmulas nem snapshots existentes.
 
 ## Instalação
 

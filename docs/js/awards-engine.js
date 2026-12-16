@@ -1,8 +1,9 @@
-import {filterAward} from './award-rules.js?v=40.4';
-import { isEligible } from './eligibility.js?v=40.4';
-import { couples } from './couples.js?v=40.4';
-import { aggregatePlayers, aggregateAdjustedWinrate, aggregateGames, summarize } from './statistics.js?v=40.4';
-import { playerName, gameName } from './data.js?v=40.4';
+import {filterAward} from './award-rules.js?v=40.6';
+import { isEligible } from './eligibility.js?v=40.6';
+import { couples } from './couples.js?v=40.6';
+import { aggregatePlayers, aggregateAdjustedWinrate, aggregateGames, summarize } from './statistics.js?v=40.6';
+import { playerName, gameName } from './data.js?v=40.6';
+const tieOrder=(a,b)=>a.player.localeCompare(b.player,"pt-BR")||String(a.context??"").localeCompare(String(b.context??""),"pt-BR")||JSON.stringify([a.playerIds??[a.playerId],a.gameId,a.opponentId]).localeCompare(JSON.stringify([b.playerIds??[b.playerId],b.gameId,b.opponentId]));
 export function streaks(plays,id) {
  let winStreak=0,lossStreak=0,w=0,l=0;
  for(const p of [...plays].sort((a,b)=>a.dateTime.localeCompare(b.dateTime)||a.id.localeCompare(b.id))) {
@@ -30,7 +31,7 @@ export function awardRanking(award,plays,min=0,competition={},diagnostics=null) 
  else if(award.scope==='opponent') {
   const map=new Map();
   for(const p of selected.filter(p=>!p.results.teams)) for(const loser of p.participants.filter(x=>x.result==='loss')) for(const winner of p.participants.filter(x=>x.result==='win')) {
-   const key=JSON.stringify([loser.id,winner.id]); const r=map.get(key)||{playerId:loser.id,player:playerName(loser.id),context:playerName(winner.id),losses:0,plays:0,known:0};r.losses++;r.plays++;r.known++;map.set(key,r);
+   const key=JSON.stringify([loser.id,winner.id]); const r=map.get(key)||{playerId:loser.id,player:playerName(loser.id),context:playerName(winner.id),opponentId:winner.id,losses:0,plays:0,known:0};r.losses++;r.plays++;r.known++;map.set(key,r);
   } rows=[...map.values()];
  } else rows=collect(selected);
  if(award.competitor==='couple'){
@@ -49,12 +50,12 @@ export function awardRanking(award,plays,min=0,competition={},diagnostics=null) 
    if(value<=0&&award.direction!=='asc')continue;
    grouped.push({player:c.name,playerIds:c.playerIds,context:members.map((r,i)=>`${r.player}: ${Number(values[i].toFixed(2)).toLocaleString('pt-BR')}`).join(' / '),value});
   }
-  grouped.sort((a,b)=>(award.direction==='asc'?1:-1)*(a.value-b.value)||a.player.localeCompare(b.player));let rank=0,prev;return grouped.map((r,i)=>{if(r.value!==prev)rank=i+1;prev=r.value;return {...r,rank};});
+  grouped.sort((a,b)=>(award.direction==='asc'?1:-1)*(a.value-b.value)||tieOrder(a,b));let rank=0,prev;return grouped.map((r,i)=>{if(r.value!==prev)rank=i+1;prev=r.value;return {...r,rank};});
  }
  const totals=aggregatePlayers(plays);
  const metric=award.metric;
  for(const r of rows){if(!eligiblePlayer(r.playerId))reject(r.player,'Inelegível');else if((totals.get(r.playerId)?.plays||0)<min||sample(r)<award.minPlays)reject(r.player,'Amostra insuficiente');else if(!Number.isFinite(r[metric]))reject(r.player,'Indicador indisponível');}
  rows=rows.filter(r=> eligiblePlayer(r.playerId) && (totals.get(r.playerId)?.plays||0)>=min && sample(r)>=award.minPlays && Number.isFinite(r[metric]) && (r[metric]>0||award.direction==='asc'));
- rows.sort((a,b)=>(award.direction==='asc'?1:-1)*(a[metric]-b[metric])||a.player.localeCompare(b.player));
+ rows.sort((a,b)=>(award.direction==='asc'?1:-1)*(a[metric]-b[metric])||tieOrder(a,b));
  let rank=0,previous;return rows.map((r,i)=>{if(r[metric]!==previous)rank=i+1;previous=r[metric];return {...r,rank,value:r[metric]};});
 }
