@@ -1,3 +1,4 @@
+import {readShared} from './admin-integrity.js?v=40.4';
 const KEY='game-time-player-eligibility-v1';
 const empty=()=>({version:1,inactivePlayerIds:[]});
 export let eligibility=empty();
@@ -15,4 +16,4 @@ export async function loadEligibility({local=true}={}){
 }
 export function saveEligibility(data){const next=validateEligibility(data);localStorage.setItem(KEY,JSON.stringify(next));eligibility=next;}
 export function setEligible(id,active){const ids=new Set(eligibility.inactivePlayerIds);if(active)ids.delete(String(id));else ids.add(String(id));saveEligibility({version:1,inactivePlayerIds:[...ids]});}
-export async function resetEligibility(){localStorage.removeItem(KEY);await loadEligibility({local:false});}
+export async function resetEligibility(){const next=await readShared('player_eligibility.json',validateEligibility,empty);localStorage.removeItem(KEY);eligibility=next;eligibilityWarning='';}

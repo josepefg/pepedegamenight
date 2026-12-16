@@ -1,0 +1,5 @@
+export function stable(x){return Array.isArray(x)?x.map(stable):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,stable(x[k])])):x;}
+export const equal=(a,b)=>JSON.stringify(stable(a))===JSON.stringify(stable(b));
+export function protectFrozen(previous,next){for(const s of previous.seasons.filter(s=>s.status==='frozen')){const found=next.seasons.find(x=>x.id===s.id);if(!found||!equal(s,found))throw Error('A operação removeria ou alteraria a temporada congelada: '+s.name);}}
+export async function readShared(file,validate,empty){const r=await fetch(new URL('../data/'+file,import.meta.url),{cache:'no-store'});if(r.status===404)return empty();if(!r.ok)throw Error('HTTP '+r.status+' — cadastro local preservado');return validate(await r.json());}
+export function restoreStorage(storage,entries){const before=entries.map(([k])=>[k,storage.getItem(k)]);try{for(const [k,v] of entries)storage.setItem(k,JSON.stringify(v));}catch(e){for(const [k,v] of before){if(storage.getItem(k)===v)continue;if(v===null)storage.removeItem(k);else storage.setItem(k,v);}throw e;}}

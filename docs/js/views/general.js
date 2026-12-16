@@ -2,7 +2,7 @@
 import {
   playerName,
   gameName
-} from "../data.js?v=40.3";
+} from "../data.js?v=40.4";
 
 import {
   aggregatePlayers,
@@ -11,9 +11,9 @@ import {
   createStats,
   summarize,
   rankPlayers
-} from "../statistics.js?v=40.3";
+} from "../statistics.js?v=40.4";
 
-import { pct } from "../utils.js?v=40.3";
+import { pct } from "../utils.js?v=40.4";
 
 import {
   renderTable,
@@ -21,7 +21,7 @@ import {
   textColumn,
   numberColumn,
   percentColumn
-} from "../ui.js?v=40.3";
+} from "../ui.js?v=40.4";
 
 /* PARTIDAS */
 

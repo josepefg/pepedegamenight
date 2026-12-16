@@ -1,2 +1,2 @@
-import { startApp } from "./app.js?v=40.3";
+import { startApp } from "./app.js?v=40.4";
 startApp();

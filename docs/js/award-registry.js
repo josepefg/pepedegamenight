@@ -1,5 +1,6 @@
-import {validateRule} from './award-rules.js?v=40.3';
-import {DEFAULT_AWARDS} from './awards-config.js?v=40.3';
+import {readShared} from './admin-integrity.js?v=40.4';
+import {validateRule} from './award-rules.js?v=40.4';
+import {DEFAULT_AWARDS} from './awards-config.js?v=40.4';
 export const KEY='game-time-awards-v1';
 export const defaults=()=>({version:1,awards:structuredClone(DEFAULT_AWARDS)});
 export let registry=defaults();
@@ -14,4 +15,4 @@ export function validateAwards(d){
 }
 export async function loadAwards({local=true}={}){let next=defaults();warning='';try{const r=await fetch(new URL('../data/awards.json',import.meta.url),{cache:'no-store'});if(r.ok)next=validateAwards(await r.json());else if(r.status!==404)throw Error('HTTP '+r.status);}catch(e){warning='GitHub: '+e.message;}if(local)try{const raw=localStorage.getItem(KEY);if(raw)next=validateAwards(JSON.parse(raw));}catch(e){warning+=' Local: '+e.message;}registry=next;}
 export function saveAwards(d){const next=validateAwards(d);localStorage.setItem(KEY,JSON.stringify(next));registry=next;}
-export async function resetAwards(){localStorage.removeItem(KEY);await loadAwards({local:false});}
+export async function resetAwards(){const next=await readShared('awards.json',validateAwards,defaults);localStorage.removeItem(KEY);registry=next;warning='';}

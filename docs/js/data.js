@@ -1,8 +1,8 @@
-import { loadReviews } from "./reviews.js?v=40.3";
-import { normalizeResults } from "./results.js?v=40.3";
-import { GAME_OVERRIDES } from "./game-overrides.js?v=40.3";
+import { loadReviews } from "./reviews.js?v=40.4";
+import { normalizeResults } from "./results.js?v=40.4";
+import { GAME_OVERRIDES } from "./game-overrides.js?v=40.4";
 
-import { CONFIG } from "./config.js?v=40.3";
+import { CONFIG } from "./config.js?v=40.4";
 
 import {
   sid,
@@ -16,7 +16,7 @@ import {
   yearOf,
   monthOf,
   quarterOf
-} from "./utils.js?v=40.3";
+} from "./utils.js?v=40.4";
 
 export const store = {
   raw: null,

@@ -1,7 +1,7 @@
-import { asBoolean } from './utils.js?v=40.3';
-import { SCORING_SETTINGS } from './scoring-config.js?v=40.3';
-import { GAME_OVERRIDES } from './game-overrides.js?v=40.3';
-import { getReview, reviews } from './reviews.js?v=40.3';
+import { asBoolean } from './utils.js?v=40.4';
+import { SCORING_SETTINGS } from './scoring-config.js?v=40.4';
+import { GAME_OVERRIDES } from './game-overrides.js?v=40.4';
+import { getReview, reviews } from './reviews.js?v=40.4';
 export function normalizeResults(play,game,participants){
  const n=participants.length, code=Number(play.scoringSetting??0), setting=SCORING_SETTINGS[code], review=getReview(play);
  const inherited=asBoolean(game?.cooperative);

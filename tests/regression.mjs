@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import {loadData,store} from '../docs/js/data.js?v=40.3';
-import {DEFAULT_AWARDS} from '../docs/js/awards-config.js?v=40.3';
-import {awardRanking} from '../docs/js/awards-engine.js?v=40.3';
+import {loadData,store} from '../docs/js/data.js?v=40.4';
+import {DEFAULT_AWARDS} from '../docs/js/awards-config.js?v=40.4';
+import {awardRanking} from '../docs/js/awards-engine.js?v=40.4';
 import {awardRanking as reference} from './reference-engine.mjs';
 const raw=JSON.parse(fs.readFileSync(process.argv[2]||'docs/data/bgstats.json','utf8'));
 globalThis.localStorage={getItem:()=>null};globalThis.fetch=async p=>String(p).includes('bgstats.json')?{ok:true,json:async()=>raw}:{ok:false,status:404};

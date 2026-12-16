@@ -1,9 +1,9 @@
-import {renderPublication} from './publication-admin.js?v=40.3';
-import { seasons, seasonWarning, saveSeasons, saveSeason, selectSeason, snapshot, reopenSeason, resetSeasons, seasonContext, freezeSeason } from '../seasons.js?v=40.3';
-import { store, playerName, locationName } from '../data.js?v=40.3';
-import { registry } from '../award-registry.js?v=40.3';
-import { el } from '../utils.js?v=40.3';
-import { notice } from '../ui.js?v=40.3';
+import {renderPublication} from './publication-admin.js?v=40.4';
+import { seasons, seasonWarning, saveSeasons, saveSeason, selectSeason, snapshot, reopenSeason, resetSeasons, seasonContext, freezeSeason } from '../seasons.js?v=40.4';
+import { store, playerName, locationName } from '../data.js?v=40.4';
+import { registry } from '../award-registry.js?v=40.4';
+import { el } from '../utils.js?v=40.4';
+import { notice } from '../ui.js?v=40.4';
 export function renderSeasons(){
  const root=el('viewContent');let editing=null;
  const node=(tag,text,parent)=>{const n=document.createElement(tag);n.textContent=text;parent?.append(n);return n;};

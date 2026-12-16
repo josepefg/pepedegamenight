@@ -1,5 +1,5 @@
-import {medalTable} from './medals.js?v=40.3';
-import {fetchPublication} from './publication.js?v=40.3';
+import {medalTable} from './medals.js?v=40.4';
+import {fetchPublication} from './publication.js?v=40.4';
 const root=document.getElementById('published');
 const node=(tag,t,p=root)=>{const n=document.createElement(tag);n.textContent=t;p.append(n);return n;};
 const format=(metric,v)=>['winrate','loserate'].includes(metric)?(v*100).toLocaleString('pt-BR',{maximumFractionDigits:2})+'%':v.toLocaleString('pt-BR',{maximumFractionDigits:2});

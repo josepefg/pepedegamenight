@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {loadData,store} from '../docs/js/data.js?v=40.3';
-import {aggregatePlayers,aggregateAdjustedWinrate,summarize,aggregateGames} from '../docs/js/statistics.js?v=40.3';
-import {normalizeResults} from '../docs/js/results.js?v=40.3';
-import {awardRanking} from '../docs/js/awards-engine.js?v=40.3';
-import {DEFAULT_AWARDS} from '../docs/js/awards-config.js?v=40.3';
-import {saveReview} from '../docs/js/reviews.js?v=40.3';
+import {loadData,store} from '../docs/js/data.js?v=40.4';
+import {aggregatePlayers,aggregateAdjustedWinrate,summarize,aggregateGames} from '../docs/js/statistics.js?v=40.4';
+import {normalizeResults} from '../docs/js/results.js?v=40.4';
+import {awardRanking} from '../docs/js/awards-engine.js?v=40.4';
+import {DEFAULT_AWARDS} from '../docs/js/awards-config.js?v=40.4';
+import {saveReview} from '../docs/js/reviews.js?v=40.4';
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-10,`${a} != ${b}`);
 const storage=new Map();globalThis.localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)};
 const raw=JSON.parse(fs.readFileSync(process.argv[2],'utf8'));

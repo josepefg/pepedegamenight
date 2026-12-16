@@ -1,4 +1,5 @@
-import { store } from './data.js?v=40.3';
+import {readShared} from './admin-integrity.js?v=40.4';
+import { store } from './data.js?v=40.4';
 const KEY='game-time-couples-v1';
 export let couples={version:1,couples:[]};
 export let coupleWarning='';
@@ -19,4 +20,4 @@ export async function loadCouples(){
 }
 export function saveCouples(next){validateCouples(next);localStorage.setItem(KEY,JSON.stringify(next));couples=next;}
 export function saveCouple(c){const next=structuredClone(couples);const i=next.couples.findIndex(x=>x.id===c.id);if(c.active&&c.playerIds.some(id=>!store.playersById.has(id)))throw Error('Jogador não encontrado no BGStats.');if(i<0)next.couples.push(c);else next.couples[i]=c;saveCouples(next);}
-export function resetLocalCouples(){localStorage.removeItem(KEY);couples={version:1,couples:[]};return loadCouples();}
+export async function resetLocalCouples(){const next=await readShared('couples.json',validateCouples,()=>({version:1,couples:[]}));localStorage.removeItem(KEY);couples=next;coupleWarning='';}
