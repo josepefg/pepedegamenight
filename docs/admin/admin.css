@@ -19,3 +19,21 @@
 #adminPanel #viewContent .panel > button { margin: 4px 8px 4px 0; }
 #adminPanel #viewContent .panel > textarea { display: block; margin: 12px 0; }
 #adminPanel #viewContent .panel > label[hidden], [hidden] { display: none !important; }
+
+/* v40.2 — controles administrativos e formulários. */
+.login-panel { width: min(420px, calc(100% - 24px)); }
+#adminPanel button:not(.nav-btn):not(.dt-paging-button), .login-panel button {
+  font: inherit; color: var(--text); background: var(--surface-light); border: 1px solid var(--border); border-radius: 7px; padding: 8px 12px; max-width: 100%; white-space: normal;
+}
+#adminPanel button:not(:disabled):hover, .login-panel button:not(:disabled):hover { border-color: var(--blue); }
+#loginButton { background: var(--blue-dark); color: white; }
+#adminPanel .panel { margin-bottom: 16px; }
+#adminPanel .panel input[type=file] { max-width: 100%; }
+#adminPanel .panel details { overflow-wrap: anywhere; }
+#adminPanel .panel > label > input:not([type=checkbox]):not([type=radio]), #adminPanel .panel > label > select { width: 100%; }
+@media(max-width:600px) {
+  .login-panel { margin: 24px auto; padding: 18px; }
+  #adminPanel button:not(.dt-paging-button), .login-panel button { min-height: 44px; }
+  #adminPanel .panel > button { margin: 4px 4px 4px 0; }
+  #adminPanel .admin-actions { width: 100%; }
+}

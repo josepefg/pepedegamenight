@@ -1,8 +1,8 @@
-import {filterAward} from './award-rules.js?v=40.1';
-import { isEligible } from './eligibility.js?v=40.1';
-import { couples } from './couples.js?v=40.1';
-import { aggregatePlayers, aggregateAdjustedWinrate, aggregateGames, summarize } from './statistics.js?v=40.1';
-import { playerName, gameName } from './data.js?v=40.1';
+import {filterAward} from './award-rules.js?v=40.2';
+import { isEligible } from './eligibility.js?v=40.2';
+import { couples } from './couples.js?v=40.2';
+import { aggregatePlayers, aggregateAdjustedWinrate, aggregateGames, summarize } from './statistics.js?v=40.2';
+import { playerName, gameName } from './data.js?v=40.2';
 export function streaks(plays,id) {
  let winStreak=0,lossStreak=0,w=0,l=0;
  for(const p of [...plays].sort((a,b)=>a.dateTime.localeCompare(b.dateTime)||a.id.localeCompare(b.id))) {

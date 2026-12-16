@@ -1,7 +1,7 @@
 
-import { CONFIG } from "./config.js?v=40.1";
-import { el, escapeHTML, pct } from "./utils.js?v=40.1";
-import { metadataCoverage } from "./data.js?v=40.1";
+import { CONFIG } from "./config.js?v=40.2";
+import { el, escapeHTML, pct } from "./utils.js?v=40.2";
+import { metadataCoverage } from "./data.js?v=40.2";
 
 let table = null;
 
@@ -197,7 +197,8 @@ export function renderTable({
 
   if (typeof globalThis.DataTable !== "function" || !globalThis.jQuery) {
     wrapper.before(Object.assign(document.createElement("p"), {className:"notice", textContent:"Biblioteca de tabelas indisponível. Exibindo tabela básica com busca e ordenação."}));
-    const search = document.createElement("input"); search.type="search"; search.placeholder="Buscar registros"; search.setAttribute("aria-label","Buscar registros"); wrapper.before(search);
+    const search = document.createElement("input"); search.className="fallback-search"; search.type="search"; search.placeholder="Buscar registros"; search.setAttribute("aria-label","Buscar registros"); wrapper.before(search);
+    node.classList.add("fallback-table");
     const head=node.createTHead().insertRow(), body=node.createTBody();
     let sorting=order.map(x=>[...x]);
     const value=(r,c)=>r[c.data];

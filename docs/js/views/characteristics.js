@@ -5,11 +5,11 @@ import {
   playerTotals,
   rankPlayers,
   summarize
-} from "../statistics.js?v=40.1";
+} from "../statistics.js?v=40.2";
 
-import { gameName } from "../data.js?v=40.1";
+import { gameName } from "../data.js?v=40.2";
 
-import { pct } from "../utils.js?v=40.1";
+import { pct } from "../utils.js?v=40.2";
 
 import {
   renderTable,
@@ -19,7 +19,7 @@ import {
   textColumn,
   numberColumn,
   percentColumn
-} from "../ui.js?v=40.1";
+} from "../ui.js?v=40.2";
 
 const DEFINITIONS = {
   mechanics: {

@@ -1,11 +1,11 @@
 
-import { CONFIG } from "../config.js?v=40.1";
+import { CONFIG } from "../config.js?v=40.2";
 
 import {
   playerName,
   gameName,
   gameMetadata
-} from "../data.js?v=40.1";
+} from "../data.js?v=40.2";
 
 import {
   aggregatePlayers,
@@ -14,12 +14,12 @@ import {
   aggregateAdjustedWinrate,
   playerTotals,
   summarize
-} from "../statistics.js?v=40.1";
+} from "../statistics.js?v=40.2";
 
 import {
   asNumber,
   pct
-} from "../utils.js?v=40.1";
+} from "../utils.js?v=40.2";
 
 import {
   renderTable,
@@ -30,9 +30,9 @@ import {
   textColumn,
   numberColumn,
   percentColumn
-} from "../ui.js?v=40.1";
+} from "../ui.js?v=40.2";
 
-import { rankingChart } from "../charts.js?v=40.1";
+import { rankingChart } from "../charts.js?v=40.2";
 
 /* COMPLEXIDADE X JOGADOR */
 

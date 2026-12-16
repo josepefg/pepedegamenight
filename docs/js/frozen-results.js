@@ -1,6 +1,6 @@
-import {awardRanking} from './awards-engine.js?v=40.1';
-import {store} from './data.js?v=40.1';
-import {reviews} from './reviews.js?v=40.1';
+import {awardRanking} from './awards-engine.js?v=40.2';
+import {store} from './data.js?v=40.2';
+import {reviews} from './reviews.js?v=40.2';
 export async function digest(value){const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify(value)));return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');}
 export async function buildFrozen(season,ctx,awards){
  const missing=season.awardIds.filter(id=>!awards.some(a=>a.id===id));if(missing.length)throw Error('Prêmios ausentes: '+missing.join(', '));

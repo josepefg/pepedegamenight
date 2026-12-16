@@ -661,3 +661,55 @@ textarea:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 .podium-entry {display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;padding:4px 0;overflow-wrap:anywhere;}
 .podium-entry span:last-child {margin-left:auto;font-variant-numeric:tabular-nums;}
 .history-note {color:var(--muted);font-size:.85rem;}
+
+/* v40.2 — layout fluido, mantendo as tabelas densas no desktop. */
+.app-header { flex-wrap: wrap; gap: 12px; }
+.brand, .brand > div, .app-header > * { min-width: 0; }
+.brand h1, .panel h3, .metric-value { overflow-wrap: anywhere; }
+.app-header > h1 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); }
+.access-link { display: inline-flex; align-items: center; justify-content: center; }
+a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.inline-options { flex-wrap: wrap; }
+.filter-field small { color: var(--muted); line-height: 1.4; }
+#viewContent, .dashboard-grid > *, .metric-grid > *, .dt-container { min-width: 0; }
+.table-scroll { max-width: 100%; overscroll-behavior-inline: contain; }
+.table-scroll table { font-variant-numeric: tabular-nums; }
+.detail-table td, .detail-table th { overflow-wrap: anywhere; }
+.fallback-search { width: min(100%, 360px); margin-bottom: 12px; }
+.fallback-table { border-collapse: collapse; }
+.fallback-table th, .fallback-table td { border-bottom: 1px solid var(--border); padding: 8px; text-align: left; }
+.fallback-table th button { background: transparent; color: var(--text); border: 0; text-align: left; padding: 6px; }
+.fallback-table tbody tr:hover { background: var(--surface-hover); }
+.medal-panel, .history-controls { margin-bottom: 20px; }
+.medal-panel .history-controls { margin-bottom: 16px; }
+.medal-panel .table-scroll { margin-bottom: 0; }
+.medal-panel th:not(:nth-child(2)), .medal-panel td:not(:nth-child(2)) { text-align: right; white-space: nowrap; }
+.history-content > h3 { margin: 24px 0 12px; }
+.podium-card { display: flex; flex-direction: column; }
+.podium-card > p { line-height: 1.5; color: var(--muted); }
+.podium-entry strong { flex: 1 1 120px; min-width: 0; }
+.podium-entry span:last-child { font-weight: 700; }
+.rank-1 h4 { color: var(--yellow); }
+.rank-2 h4 { color: #cbd5e1; }
+.rank-3 h4 { color: #e1aa7b; }
+@media (max-width: 600px) {
+  .app-header { gap: 10px; margin-bottom: 16px; }
+  .main-navigation, .sub-navigation { flex-wrap: nowrap; overflow-x: auto; padding: 5px 2px 9px; scrollbar-width: thin; }
+  .nav-btn { flex: 0 0 auto; white-space: nowrap; }
+  .nav-btn, .secondary-btn, .access-link { min-height: 44px; }
+  input:not([type=checkbox]):not([type=radio]), select, textarea { font-size: 16px; }
+  input[type=checkbox], input[type=radio] { width: 18px; height: 18px; flex-shrink: 0; }
+  .checkbox-option, .inline-options label { min-height: 36px; }
+  .filters-grid { gap: 12px; }
+  .dashboard-selector { min-width: 0; flex: 1 1 100%; }
+  .table-scroll { padding: 8px; }
+  .dt-container .dt-layout-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .dt-container .dt-layout-cell { min-width: 0; max-width: 100%; }
+  .dt-container .dt-search input { max-width: 100%; margin-left: 0; }
+  .history-controls label { flex-basis: 100%; }
+  .history-grid { gap: 12px; }
+  .medal-panel .detail-table { min-width: 460px; }
+}
+@media (max-width: 380px) { .filters-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; } }
