@@ -20544,6 +20544,35 @@
     "weight": 0.0,
     "year_published": 2026
   },
+  "485859": {
+    "bayesian_rating": 0.0,
+    "bgg_id": 485859,
+    "categories": [
+      "Deduction",
+      "Party Game"
+    ],
+    "designers": [],
+    "image": null,
+    "max_players": 99,
+    "max_playtime": 30,
+    "mechanics": [
+      "Cooperative Game"
+    ],
+    "min_players": 2,
+    "min_playtime": 30,
+    "name": "O Jogo do Ranking",
+    "playing_time": 30,
+    "publishers": [
+      "Party Games Brasil"
+    ],
+    "rank": null,
+    "rating": 0.0,
+    "thumbnail": null,
+    "updated_at": "2026-12-16T15:08:01.625031+00:00",
+    "users_rated": 0,
+    "weight": 0.0,
+    "year_published": 2025
+  },
   "54": {
     "bayesian_rating": 7.10481,
     "bgg_id": 54,
