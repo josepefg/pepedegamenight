@@ -1,16 +1,16 @@
 
-import { CONFIG } from "./config.js?v=40.2";
+import { CONFIG } from "./config.js?v=40.3";
 
 import {
   mean,
   median,
   round,
   hours
-} from "./utils.js?v=40.2";
+} from "./utils.js?v=40.3";
 
 import {
   playerName
-} from "./data.js?v=40.2";
+} from "./data.js?v=40.3";
 
 /* =========================
    ESTRUTURA ESTATÍSTICA
@@ -403,19 +403,16 @@ export function aggregateAdjustedWinrate(
       expectedLosses: s.plays - s.expectedWins,
       loserate: 1 - actualWinrate,
       expectedLoserate: 1 - expectedWinrate,
-      lossIndex: round((s.plays-s.wins)/(s.plays-s.expectedWins)*100, 1),
+      lossIndex: (s.plays-s.wins)/(s.plays-s.expectedWins)*100,
       actualWinrate,
       expectedWinrate,
 
       excessWinrate:
         actualWinrate - expectedWinrate,
 
-      performanceIndex: round(
-        performanceIndex,
-        1
-      ),
+      performanceIndex,
 
-      zScore: round(zScore, 2)
+      zScore
     };
   });
 

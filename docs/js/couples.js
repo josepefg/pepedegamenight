@@ -1,4 +1,4 @@
-import { store } from './data.js?v=40.2';
+import { store } from './data.js?v=40.3';
 const KEY='game-time-couples-v1';
 export let couples={version:1,couples:[]};
 export let coupleWarning='';

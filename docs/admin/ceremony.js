@@ -1,6 +1,6 @@
-import {sessionExpiry} from './auth.js?v=40.2';
-import {loadSeasons,seasons} from '../js/seasons.js?v=40.2';
-import {podium,move,formatValue} from './ceremony-model.js?v=40.2';
+import {sessionExpiry} from './auth.js?v=40.3';
+import {loadSeasons,seasons} from '../js/seasons.js?v=40.3';
+import {podium,move,formatValue} from './ceremony-model.js?v=40.3';
 const el=id=>document.getElementById(id),stage=el('stage');
 const node=(tag,text,parent=stage,cls='')=>{const n=document.createElement(tag);n.textContent=text;n.className=cls;parent.append(n);return n;};
 let season,items=[],index=-1,revealed=false,mode='setup';

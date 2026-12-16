@@ -1,7 +1,7 @@
-import { isEligible } from '../docs/js/eligibility.js?v=40.2';
-import { couples } from '../docs/js/couples.js?v=40.2';
-import { aggregatePlayers, aggregateAdjustedWinrate, aggregateGames, summarize } from '../docs/js/statistics.js?v=40.2';
-import { playerName, gameName } from '../docs/js/data.js?v=40.2';
+import { isEligible } from '../docs/js/eligibility.js?v=40.3';
+import { couples } from '../docs/js/couples.js?v=40.3';
+import { aggregatePlayers, aggregateAdjustedWinrate, aggregateGames, summarize } from '../docs/js/statistics.js?v=40.3';
+import { playerName, gameName } from '../docs/js/data.js?v=40.3';
 export function streaks(plays,id) {
  let winStreak=0,lossStreak=0,w=0,l=0;
  for(const p of [...plays].sort((a,b)=>a.dateTime.localeCompare(b.dateTime)||a.id.localeCompare(b.id))) {
@@ -19,7 +19,7 @@ export function awardRanking(award,plays,min=0,competition={}) {
  const selected=award.scope==='cooperative'?plays.filter(p=>p.cooperative&&p.playerCount>=2):award.scope==='all'?plays:competitive;
  let rows=[];
  const collect=(subset,context='')=>[...aggregatePlayers(subset)].map(([id,s])=>({playerId:id,player:playerName(id),context,...summarize(s),...streaks(subset,id)}));
- if(award.scope==='adjusted') rows=aggregateAdjustedWinrate(selected).rows.map(r=>({...r,known:r.plays}));
+ if(award.scope==='adjusted') rows=aggregateAdjustedWinrate(selected).rows.map(r=>({...r,known:r.plays,performanceIndex:Number(r.performanceIndex.toFixed(1)),lossIndex:Number(r.lossIndex.toFixed(1))}));
  else if(award.scope==='game') {for(const [id] of aggregateGames(selected)) rows.push(...collect(selected.filter(p=>p.gameId===id),gameName(id)).map(r=>({...r,gameId:id})));}
  else if(award.scope==='opponent') {
   const map=new Map();
